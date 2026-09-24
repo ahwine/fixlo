@@ -19,16 +19,24 @@
                 <div class="pt-4 pb-2">
                     <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Devices</p>
                 </div>
-                <a href="#" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Categories</a>
-                <a href="#" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Brands</a>
-                <a href="#" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Devices</a>
+                <a href="{{ route('admin.categories.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Categories</a>
+                <a href="{{ route('admin.brands.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Brands</a>
+                <a href="{{ route('admin.devices.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Devices</a>
+                <a href="{{ route('admin.problems.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Problems</a>
                 
                 <div class="pt-4 pb-2">
                     <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">Content</p>
                 </div>
-                <a href="#" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Repair Guides</a>
-                <a href="#" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Troubleshooting</a>
-                <a href="#" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Service Centers</a>
+                <a href="{{ route('admin.guides.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Repair Guides</a>
+                <a href="{{ route('admin.troubleshoot.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Troubleshooting</a>
+                <a href="{{ route('admin.tools.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Tools</a>
+                <a href="{{ route('admin.parts.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Parts</a>
+                
+                <div class="pt-4 pb-2">
+                    <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">System</p>
+                </div>
+                <a href="{{ route('admin.service-centers.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Service Centers</a>
+                <a href="{{ route('admin.users.index') }}" class="block px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors">Users</a>
             </nav>
             <div class="p-4 border-t border-gray-800">
                 <a href="/" class="flex items-center text-sm text-gray-400 hover:text-white transition-colors">
@@ -47,7 +55,7 @@
                 </div>
                 <div class="flex-1"></div>
                 <div class="flex items-center space-x-4">
-                    <span class="text-sm font-medium text-gray-700">{{ Auth::user()->name }}</span>
+                    <span class="text-sm font-medium text-gray-700">{{ Auth::user()->name ?? 'Admin' }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="text-sm text-gray-500 hover:text-gray-900 transition-colors">Log out</button>

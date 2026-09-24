@@ -12,7 +12,7 @@ class DeviceController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.devices.index');
     }
 
     /**
@@ -20,7 +20,7 @@ class DeviceController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.devices.create');
     }
 
     /**
@@ -42,9 +42,9 @@ class DeviceController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        return view('admin.devices.edit');
     }
 
     /**

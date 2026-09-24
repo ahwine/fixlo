@@ -8,6 +8,13 @@ use Illuminate\Http\Request;
 
 class DeviceController extends Controller
 {
+    public function brand($brand_slug)
+    {
+        $brand = \App\Models\Brand::where("slug", $brand_slug)->firstOrFail();
+        $devices = Device::where("brand_id", $brand->id)->with("category")->paginate(12);
+        return view("devices.brand", compact("brand", "devices"));
+    }
+
     public function index()
     {
         $categories = DeviceCategory::withCount('devices')->get();

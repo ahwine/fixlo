@@ -12,7 +12,7 @@ class RepairGuideController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.guides.index');
     }
 
     /**
@@ -20,7 +20,7 @@ class RepairGuideController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.guides.create');
     }
 
     /**
@@ -42,9 +42,9 @@ class RepairGuideController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        return view('admin.guides.edit');
     }
 
     /**

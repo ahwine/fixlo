@@ -16,6 +16,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/search', [App\Http\Controllers\SearchController::class, 'index']);
+Route::get('/brands/{brand_slug}', [DeviceController::class, 'brand']);
 Route::get('/devices', [DeviceController::class, 'index']);
 Route::get('/devices/{category_slug}', [DeviceController::class, 'category']);
 Route::get('/devices/d/{device_slug}', [DeviceController::class, 'show']);
@@ -47,6 +49,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('brands', BrandController::class);
         Route::resource('devices', AdminDeviceController::class);
         Route::resource('guides', AdminRepairGuideController::class);
+        Route::resource('problems', \App\Http\Controllers\Admin\ProblemController::class);
+        Route::resource('troubleshoot', \App\Http\Controllers\Admin\TroubleshootingController::class);
+        Route::resource('tools', \App\Http\Controllers\Admin\ToolController::class);
+        Route::resource('parts', \App\Http\Controllers\Admin\PartController::class);
+        Route::resource('service-centers', \App\Http\Controllers\Admin\ServiceCenterController::class);
+        Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
     });
 });
 
