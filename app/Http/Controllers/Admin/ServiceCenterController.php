@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use App\Models\Brand;
 
 use App\Http\Controllers\Controller;
 use App\Models\ServiceCenter;
@@ -16,7 +17,8 @@ class ServiceCenterController extends Controller
 
     public function create()
     {
-        return view('admin.service-centers.create');
+        $brands = Brand::all();
+        return view('admin.service-centers.create', compact('brands'));
     }
 
     public function store(Request $request)
@@ -32,8 +34,9 @@ class ServiceCenterController extends Controller
 
     public function edit($id)
     {
-        $item = ServiceCenter::findOrFail($id);
-        return view('admin.service-centers.edit', compact('item'));
+        $item = \App\Models\ServiceCenter::findOrFail($id);
+        $brands = Brand::all();
+        return view('admin.service-centers.edit', compact('item', 'brands'));
     }
 
     public function update(Request $request, $id)
