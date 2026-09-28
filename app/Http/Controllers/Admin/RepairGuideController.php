@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use Illuminate\Support\Str;
 use App\Models\Device;
 
 use App\Models\RepairGuide;
@@ -24,7 +25,11 @@ class RepairGuideController extends Controller
 
     public function store(Request $request)
     {
-        RepairGuide::create($request->all());
+        $data = $request->all();
+        if (empty($data['slug'])) {
+            $data['slug'] = Str::slug($request->name ?? $request->title ?? uniqid());
+        }
+        RepairGuide::create($data);
         return redirect()->route('admin.guides.index')->with('success', 'Created successfully.');
     }
 
@@ -43,7 +48,11 @@ class RepairGuideController extends Controller
     public function update(Request $request, $id)
     {
         $item = RepairGuide::findOrFail($id);
-        $item->update($request->all());
+        $data = $request->all();
+        if (empty($data['slug']) && ($request->filled('name') || $request->filled('title'))) {
+            $data['slug'] = Str::slug($request->name ?? $request->title);
+        }
+        $item->update($data);
         return redirect()->route('admin.guides.index')->with('success', 'Updated successfully.');
     }
 

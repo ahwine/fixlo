@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use Illuminate\Support\Str;
 use App\Models\DeviceCategory;
 
 use App\Http\Controllers\Controller;
@@ -23,7 +24,11 @@ class ProblemController extends Controller
 
     public function store(Request $request)
     {
-        Problem::create($request->all());
+        $data = $request->all();
+        if (empty($data['slug'])) {
+            $data['slug'] = Str::slug($request->name ?? $request->title ?? uniqid());
+        }
+        Problem::create($data);
         return redirect()->route('admin.problems.index')->with('success', 'Created successfully.');
     }
 
@@ -42,7 +47,11 @@ class ProblemController extends Controller
     public function update(Request $request, $id)
     {
         $item = Problem::findOrFail($id);
-        $item->update($request->all());
+        $data = $request->all();
+        if (empty($data['slug']) && ($request->filled('name') || $request->filled('title'))) {
+            $data['slug'] = Str::slug($request->name ?? $request->title);
+        }
+        $item->update($data);
         return redirect()->route('admin.problems.index')->with('success', 'Updated successfully.');
     }
 

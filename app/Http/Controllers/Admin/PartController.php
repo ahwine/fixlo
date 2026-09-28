@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use Illuminate\Support\Str;
 
 use App\Http\Controllers\Controller;
 use App\Models\Part;
@@ -21,7 +22,11 @@ class PartController extends Controller
 
     public function store(Request $request)
     {
-        Part::create($request->all());
+        $data = $request->all();
+        if (empty($data['slug'])) {
+            $data['slug'] = Str::slug($request->name ?? $request->title ?? uniqid());
+        }
+        Part::create($data);
         return redirect()->route('admin.parts.index')->with('success', 'Created successfully.');
     }
 
@@ -39,7 +44,11 @@ class PartController extends Controller
     public function update(Request $request, $id)
     {
         $item = Part::findOrFail($id);
-        $item->update($request->all());
+        $data = $request->all();
+        if (empty($data['slug']) && ($request->filled('name') || $request->filled('title'))) {
+            $data['slug'] = Str::slug($request->name ?? $request->title);
+        }
+        $item->update($data);
         return redirect()->route('admin.parts.index')->with('success', 'Updated successfully.');
     }
 

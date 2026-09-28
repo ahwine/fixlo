@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use Illuminate\Support\Str;
 
 use App\Models\Brand;
 
@@ -22,7 +23,11 @@ class BrandController extends Controller
 
     public function store(Request $request)
     {
-        Brand::create($request->all());
+        $data = $request->all();
+        if (empty($data['slug'])) {
+            $data['slug'] = Str::slug($request->name ?? $request->title ?? uniqid());
+        }
+        Brand::create($data);
         return redirect()->route('admin.brands.index')->with('success', 'Created successfully.');
     }
 
@@ -40,7 +45,11 @@ class BrandController extends Controller
     public function update(Request $request, $id)
     {
         $item = Brand::findOrFail($id);
-        $item->update($request->all());
+        $data = $request->all();
+        if (empty($data['slug']) && ($request->filled('name') || $request->filled('title'))) {
+            $data['slug'] = Str::slug($request->name ?? $request->title);
+        }
+        $item->update($data);
         return redirect()->route('admin.brands.index')->with('success', 'Updated successfully.');
     }
 

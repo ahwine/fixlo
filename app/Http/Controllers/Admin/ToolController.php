@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use Illuminate\Support\Str;
 
 use App\Http\Controllers\Controller;
 use App\Models\Tool;
@@ -21,7 +22,11 @@ class ToolController extends Controller
 
     public function store(Request $request)
     {
-        Tool::create($request->all());
+        $data = $request->all();
+        if (empty($data['slug'])) {
+            $data['slug'] = Str::slug($request->name ?? $request->title ?? uniqid());
+        }
+        Tool::create($data);
         return redirect()->route('admin.tools.index')->with('success', 'Created successfully.');
     }
 
@@ -39,7 +44,11 @@ class ToolController extends Controller
     public function update(Request $request, $id)
     {
         $item = Tool::findOrFail($id);
-        $item->update($request->all());
+        $data = $request->all();
+        if (empty($data['slug']) && ($request->filled('name') || $request->filled('title'))) {
+            $data['slug'] = Str::slug($request->name ?? $request->title);
+        }
+        $item->update($data);
         return redirect()->route('admin.tools.index')->with('success', 'Updated successfully.');
     }
 
