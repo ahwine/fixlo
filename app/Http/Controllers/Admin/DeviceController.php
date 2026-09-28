@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Device;
+use App\Models\Brand;
+use App\Models\DeviceCategory;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -17,7 +19,9 @@ class DeviceController extends Controller
 
     public function create()
     {
-        return view('admin.devices.create');
+        $brands = Brand::all();
+        $categories = DeviceCategory::all();
+        return view('admin.devices.create', compact('brands', 'categories'));
     }
 
     public function store(Request $request)
@@ -34,7 +38,9 @@ class DeviceController extends Controller
     public function edit($id)
     {
         $item = Device::findOrFail($id);
-        return view('admin.devices.edit', compact('item'));
+        $brands = Brand::all();
+        $categories = DeviceCategory::all();
+        return view('admin.devices.edit', compact('item', 'brands', 'categories'));
     }
 
     public function update(Request $request, $id)
