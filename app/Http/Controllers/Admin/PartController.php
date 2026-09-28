@@ -21,7 +21,6 @@ class PartController extends Controller
 
     public function store(Request $request)
     {
-        // Simple logic for testing
         Part::create($request->all());
         return redirect()->route('admin.parts.index')->with('success', 'Created successfully.');
     }
@@ -44,56 +43,6 @@ class PartController extends Controller
         return redirect()->route('admin.parts.index')->with('success', 'Updated successfully.');
     }
 
-    public function destroy($id)
-    {
-        Part::findOrFail($id)->delete();
-        return back()->with('success', 'Deleted successfully.');
-    }
-}
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        return view('admin.parts.create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Part $part)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit($id)
-    {
-        return view('admin.parts.edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Part $part)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy($id)
     {
         Part::findOrFail($id)->delete();

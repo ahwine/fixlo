@@ -22,7 +22,6 @@ class TroubleshootingController extends Controller
 
     public function store(Request $request)
     {
-        // Simple logic for testing
         TroubleshootingFlow::create($request->all());
         return redirect()->route('admin.troubleshoot.index')->with('success', 'Created successfully.');
     }
@@ -45,56 +44,6 @@ class TroubleshootingController extends Controller
         return redirect()->route('admin.troubleshoot.index')->with('success', 'Updated successfully.');
     }
 
-    public function destroy($id)
-    {
-        TroubleshootingFlow::findOrFail($id)->delete();
-        return back()->with('success', 'Deleted successfully.');
-    }
-}
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        return view('admin.troubleshoot.create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit($id)
-    {
-        return view('admin.troubleshoot.edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy($id)
     {
         TroubleshootingFlow::findOrFail($id)->delete();

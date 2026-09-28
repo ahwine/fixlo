@@ -22,7 +22,6 @@ class DeviceController extends Controller
 
     public function store(Request $request)
     {
-        // Simple logic for testing
         Device::create($request->all());
         return redirect()->route('admin.devices.index')->with('success', 'Created successfully.');
     }
@@ -45,56 +44,6 @@ class DeviceController extends Controller
         return redirect()->route('admin.devices.index')->with('success', 'Updated successfully.');
     }
 
-    public function destroy($id)
-    {
-        Device::findOrFail($id)->delete();
-        return back()->with('success', 'Deleted successfully.');
-    }
-}
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        return view('admin.devices.create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit($id)
-    {
-        return view('admin.devices.edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy($id)
     {
         Device::findOrFail($id)->delete();
