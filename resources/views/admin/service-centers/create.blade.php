@@ -1,10 +1,34 @@
 @extends('layouts.admin')
 @section('title', 'Create Service Centers - Admin')
 @section('content')
-<div class="mb-6">
+<div class="mb-6 flex items-center justify-between">
     <h1 class="text-2xl font-bold text-gray-900">Create Service Centers</h1>
+    <a href="{{ route('admin.service-centers.index') }}" class="text-sm text-gray-500 hover:text-blue-600">Back to list</a>
 </div>
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 text-center text-gray-500">
-    Form to create Service Centers goes here.
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <form action="{{ route('admin.service-centers.store') }}" method="POST">
+        @csrf
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Center Name</label>
+                <input type="text" name="name" value="{{ old('name') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Address</label>
+                <textarea name="address" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" rows="3">{{ old('address') }}</textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">City</label>
+                <input type="text" name="city" value="{{ old('city') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Phone</label>
+                <input type="text" name="phone" value="{{ old('phone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            </div>
+            <div class="pt-4">
+                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Save Service Centers</button>
+            </div>
+        </div>
+    </form>
 </div>
 @endsection

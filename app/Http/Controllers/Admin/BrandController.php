@@ -2,18 +2,55 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\Brand;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class BrandController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        return view('admin.brands.index');
+        $items = Brand::paginate(10);
+        return view('admin.brands.index', compact('items'));
     }
+
+    public function create()
+    {
+        return view('admin.brands.create');
+    }
+
+    public function store(Request $request)
+    {
+        // Simple logic for testing
+        Brand::create($request->all());
+        return redirect()->route('admin.brands.index')->with('success', 'Created successfully.');
+    }
+
+    public function show($id)
+    {
+        //
+    }
+
+    public function edit($id)
+    {
+        $item = Brand::findOrFail($id);
+        return view('admin.brands.edit', compact('item'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $item = Brand::findOrFail($id);
+        $item->update($request->all());
+        return redirect()->route('admin.brands.index')->with('success', 'Updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        Brand::findOrFail($id)->delete();
+        return back()->with('success', 'Deleted successfully.');
+    }
+}
 
     /**
      * Show the form for creating a new resource.
@@ -58,8 +95,9 @@ class BrandController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        Brand::findOrFail($id)->delete();
+        return back()->with('success', 'Deleted successfully.');
     }
 }

@@ -8,13 +8,48 @@ use Illuminate\Http\Request;
 
 class ToolController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        return view('admin.tools.index');
+        $items = Tool::paginate(10);
+        return view('admin.tools.index', compact('items'));
     }
+
+    public function create()
+    {
+        return view('admin.tools.create');
+    }
+
+    public function store(Request $request)
+    {
+        // Simple logic for testing
+        Tool::create($request->all());
+        return redirect()->route('admin.tools.index')->with('success', 'Created successfully.');
+    }
+
+    public function show($id)
+    {
+        //
+    }
+
+    public function edit($id)
+    {
+        $item = Tool::findOrFail($id);
+        return view('admin.tools.edit', compact('item'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $item = Tool::findOrFail($id);
+        $item->update($request->all());
+        return redirect()->route('admin.tools.index')->with('success', 'Updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        Tool::findOrFail($id)->delete();
+        return back()->with('success', 'Deleted successfully.');
+    }
+}
 
     /**
      * Show the form for creating a new resource.
@@ -59,8 +94,9 @@ class ToolController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Tool $tool)
+    public function destroy($id)
     {
-        //
+        Tool::findOrFail($id)->delete();
+        return back()->with('success', 'Deleted successfully.');
     }
 }

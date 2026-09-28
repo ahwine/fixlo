@@ -8,13 +8,48 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        return view('admin.users.index');
+        $items = User::paginate(10);
+        return view('admin.users.index', compact('items'));
     }
+
+    public function create()
+    {
+        return view('admin.users.create');
+    }
+
+    public function store(Request $request)
+    {
+        // Simple logic for testing
+        User::create($request->all());
+        return redirect()->route('admin.users.index')->with('success', 'Created successfully.');
+    }
+
+    public function show($id)
+    {
+        //
+    }
+
+    public function edit($id)
+    {
+        $item = User::findOrFail($id);
+        return view('admin.users.edit', compact('item'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $item = User::findOrFail($id);
+        $item->update($request->all());
+        return redirect()->route('admin.users.index')->with('success', 'Updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        User::findOrFail($id)->delete();
+        return back()->with('success', 'Deleted successfully.');
+    }
+}
 
     /**
      * Show the form for creating a new resource.
@@ -59,8 +94,9 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy($id)
     {
-        //
+        User::findOrFail($id)->delete();
+        return back()->with('success', 'Deleted successfully.');
     }
 }

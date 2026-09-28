@@ -2,18 +2,55 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\RepairGuide;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class RepairGuideController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        return view('admin.guides.index');
+        $items = RepairGuide::paginate(10);
+        return view('admin.guides.index', compact('items'));
     }
+
+    public function create()
+    {
+        return view('admin.guides.create');
+    }
+
+    public function store(Request $request)
+    {
+        // Simple logic for testing
+        RepairGuide::create($request->all());
+        return redirect()->route('admin.guides.index')->with('success', 'Created successfully.');
+    }
+
+    public function show($id)
+    {
+        //
+    }
+
+    public function edit($id)
+    {
+        $item = RepairGuide::findOrFail($id);
+        return view('admin.guides.edit', compact('item'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $item = RepairGuide::findOrFail($id);
+        $item->update($request->all());
+        return redirect()->route('admin.guides.index')->with('success', 'Updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        RepairGuide::findOrFail($id)->delete();
+        return back()->with('success', 'Deleted successfully.');
+    }
+}
 
     /**
      * Show the form for creating a new resource.
@@ -58,8 +95,9 @@ class RepairGuideController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        RepairGuide::findOrFail($id)->delete();
+        return back()->with('success', 'Deleted successfully.');
     }
 }
