@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use App\Models\DeviceCategory;
 
 use App\Http\Controllers\Controller;
 use App\Models\Problem;
@@ -16,7 +17,8 @@ class ProblemController extends Controller
 
     public function create()
     {
-        return view('admin.problems.create');
+        $categories = DeviceCategory::all();
+        return view('admin.problems.create', compact('categories'));
     }
 
     public function store(Request $request)
@@ -32,8 +34,9 @@ class ProblemController extends Controller
 
     public function edit($id)
     {
-        $item = Problem::findOrFail($id);
-        return view('admin.problems.edit', compact('item'));
+        $item = \App\Models\Problem::findOrFail($id);
+        $categories = DeviceCategory::all();
+        return view('admin.problems.edit', compact('item', 'categories'));
     }
 
     public function update(Request $request, $id)

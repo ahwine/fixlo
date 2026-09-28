@@ -18,8 +18,13 @@
                 <input type="text" name="slug" value="{{ old('slug') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">Category ID</label>
-                <input type="number" name="device_category_id" value="{{ old('device_category_id') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <label class="block text-sm font-medium text-gray-700">Category</label>
+                <select name="device_category_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    <option value="">-- Select Category --</option>
+                    @foreach($categories as $opt)
+                        <option value="{{ $opt->id }}" {{ old('device_category_id') == $opt->id ? 'selected' : '' }}>{{ $opt->name ?? $opt->title }}</option>
+                    @endforeach
+                </select>
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700">Short Description</label>

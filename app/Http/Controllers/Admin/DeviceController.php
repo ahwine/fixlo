@@ -37,7 +37,7 @@ class DeviceController extends Controller
 
     public function edit($id)
     {
-        $item = Device::findOrFail($id);
+        $item = \App\Models\Device::findOrFail($id);
         $brands = Brand::all();
         $categories = DeviceCategory::all();
         return view('admin.devices.edit', compact('item', 'brands', 'categories'));

@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use App\Models\Device;
 
 use App\Models\RepairGuide;
 
@@ -17,7 +18,8 @@ class RepairGuideController extends Controller
 
     public function create()
     {
-        return view('admin.guides.create');
+        $devices = Device::all();
+        return view('admin.guides.create', compact('devices'));
     }
 
     public function store(Request $request)
@@ -33,8 +35,9 @@ class RepairGuideController extends Controller
 
     public function edit($id)
     {
-        $item = RepairGuide::findOrFail($id);
-        return view('admin.guides.edit', compact('item'));
+        $item = \App\Models\RepairGuide::findOrFail($id);
+        $devices = Device::all();
+        return view('admin.guides.edit', compact('item', 'devices'));
     }
 
     public function update(Request $request, $id)
