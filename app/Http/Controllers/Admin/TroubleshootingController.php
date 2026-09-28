@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use App\Models\Problem;
 use Illuminate\Support\Str;
 
 use App\Models\TroubleshootingFlow;
@@ -18,7 +19,8 @@ class TroubleshootingController extends Controller
 
     public function create()
     {
-        return view('admin.troubleshoot.create');
+        $problems = Problem::all();
+        return view('admin.troubleshoot.create', compact('problems'));
     }
 
     public function store(Request $request)
@@ -38,8 +40,9 @@ class TroubleshootingController extends Controller
 
     public function edit($id)
     {
-        $item = TroubleshootingFlow::findOrFail($id);
-        return view('admin.troubleshoot.edit', compact('item'));
+        $item = \App\Models\TroubleshootingFlow::findOrFail($id);
+        $problems = Problem::all();
+        return view('admin.troubleshoot.edit', compact('item', 'problems'));
     }
 
     public function update(Request $request, $id)

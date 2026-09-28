@@ -11,6 +11,15 @@
         @method('PUT')
         <div class="space-y-4">
             <div>
+    <label class="block text-sm font-medium text-gray-700">Problem (Required)</label>
+    <select name="problem_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+        <option value="">-- Pilih Problem --</option>
+        @foreach($problems as $problem)
+            <option value="{{ $problem->id }}" {{ old('problem_id', $item->problem_id) == $problem->id ? 'selected' : '' }}>{{ $problem->name }}</option>
+        @endforeach
+    </select>
+</div>
+<div>
                 <label class="block text-sm font-medium text-gray-700">Flow Name</label>
                 <input type="text" name="name" value="{{ old('name', $item->name) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
             </div>
