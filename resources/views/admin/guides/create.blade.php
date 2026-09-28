@@ -25,15 +25,28 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700">Difficulty</label>
-                <input type="text" name="difficulty" value="{{ old('difficulty') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="difficulty" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+    <option value="">-- Pilih Tingkat Kesulitan --</option>
+    <option value="easy" {{ old('difficulty') == 'easy' ? 'selected' : '' }}>Easy (Mudah)</option>
+    <option value="moderate" {{ old('difficulty') == 'moderate' ? 'selected' : '' }}>Moderate (Sedang)</option>
+    <option value="advanced" {{ old('difficulty') == 'advanced' ? 'selected' : '' }}>Advanced (Sulit)</option>
+</select>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">Time Required</label>
-                <input type="text" name="time_required" value="{{ old('time_required') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <label class="block text-sm font-medium text-gray-700">Estimasi Waktu</label>
+                <select name="estimated_minutes" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+    <option value="">-- Pilih Estimasi Waktu --</option>
+    <option value="15" {{ old('estimated_minutes') == '15' ? 'selected' : '' }}>15 Menit</option>
+    <option value="30" {{ old('estimated_minutes') == '30' ? 'selected' : '' }}>30 Menit</option>
+    <option value="45" {{ old('estimated_minutes') == '45' ? 'selected' : '' }}>45 Menit</option>
+    <option value="60" {{ old('estimated_minutes') == '60' ? 'selected' : '' }}>1 Jam</option>
+    <option value="120" {{ old('estimated_minutes') == '120' ? 'selected' : '' }}>2 Jam</option>
+    <option value="180" {{ old('estimated_minutes') == '180' ? 'selected' : '' }}>3 Jam+</option>
+</select>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">Introduction</label>
-                <textarea name="introduction" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" rows="3">{{ old('introduction') }}</textarea>
+                <label class="block text-sm font-medium text-gray-700">Summary / Ringkasan</label>
+                <textarea name="summary" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" rows="3">{{ old('introduction') }}</textarea>
             </div>
             <div class="pt-4">
                 <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Save Repair Guides</button>
