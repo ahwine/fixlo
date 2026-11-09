@@ -19,10 +19,10 @@
         
         <!-- Sisi Kiri: Branding Gelap (Sesuai Foto 4) -->
         <div class="hidden lg:flex lg:col-span-5 bg-[#0c1527] text-white p-12 xl:p-16 flex-col justify-between relative overflow-hidden">
-            <!-- Logo Fixlo -->
+            <!-- Logo Fixlo Official -->
             <div>
-                <a href="/" class="text-3xl font-extrabold tracking-tight text-white inline-block">
-                    Fix<span class="text-amber-500">lo</span>
+                <a href="/" class="inline-block hover:opacity-90 transition-opacity">
+                    <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" class="h-9 xl:h-10 w-auto">
                 </a>
             </div>
 
@@ -46,8 +46,8 @@
         <div class="lg:col-span-7 flex flex-col justify-center items-center p-6 sm:p-12 lg:p-16">
             <!-- Mobile Header Logo -->
             <div class="lg:hidden mb-8 text-center">
-                <a href="/" class="text-3xl font-extrabold tracking-tight text-slate-900">
-                    Fix<span class="text-amber-500">lo</span>
+                <a href="/" class="inline-block hover:opacity-90 transition-opacity">
+                    <img src="{{ asset('images/fixlo-logo.png') }}" alt="Fixlo" class="h-9 w-auto mx-auto">
                 </a>
             </div>
 

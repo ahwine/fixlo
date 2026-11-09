@@ -3,10 +3,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16 md:h-20">
             <div class="flex items-center">
-                <!-- Logo -->
+                <!-- Logo Official Fixlo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="/" class="text-2xl font-extrabold tracking-tight text-white">
-                        Fix<span class="text-amber-500">lo</span>
+                    <a href="/" class="flex items-center hover:opacity-90 transition-opacity">
+                        <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" class="h-8 md:h-9 w-auto">
                     </a>
                 </div>
 

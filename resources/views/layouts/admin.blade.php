@@ -10,7 +10,7 @@
         
         <aside class="w-64 bg-gray-900 text-white flex flex-col hidden md:flex flex-shrink-0">
             <div class="h-16 flex items-center px-6 border-b border-gray-800">
-                <a href="/admin" class="text-xl font-bold tracking-tight text-white">Fixlo Admin</a>
+                <a href="/admin" class="flex items-center gap-2"><img src="/images/fixlo-logo-white.png" alt="Fixlo" class="h-7 w-auto"><span class="text-[10px] bg-slate-800 text-slate-300 font-bold px-2 py-0.5 rounded border border-slate-700">Admin</span></a>
             </div>
             <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
                 <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-gray-800 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-800' }} transition-colors">

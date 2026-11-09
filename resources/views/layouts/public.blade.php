@@ -19,10 +19,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20 gap-4">
                 
-                <!-- Logo Fixlo -->
+                <!-- Logo Official Fixlo (Logo + Nama) -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="/" class="text-2xl md:text-3xl font-extrabold tracking-tight text-white hover:opacity-95 transition-opacity">
-                        Fix<span class="text-amber-500">lo</span>
+                    <a href="/" class="flex items-center hover:opacity-90 transition-opacity">
+                        <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" class="h-8 md:h-9 w-auto">
                     </a>
                 </div>
 
@@ -84,8 +84,8 @@
     <footer class="bg-[#0c1527] text-white py-8 border-t border-slate-800 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center space-x-2">
-                <a href="/" class="text-xl font-extrabold tracking-tight text-white">
-                    Fix<span class="text-amber-500">lo</span>
+                <a href="/" class="flex items-center hover:opacity-90 transition-opacity">
+                    <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" class="h-7 w-auto">
                 </a>
             </div>
             <p class="text-sm text-slate-400 font-medium">
