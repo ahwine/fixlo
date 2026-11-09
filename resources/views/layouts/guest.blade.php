@@ -1,30 +1,61 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'Fixlo') }} - Autentikasi</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
+    <!-- Scripts -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="font-sans antialiased text-slate-800 bg-[#f8fafc]">
+    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Sisi Kiri: Branding Gelap (Sesuai Foto 4) -->
+        <div class="hidden lg:flex lg:col-span-5 bg-[#0c1527] text-white p-12 xl:p-16 flex-col justify-between relative overflow-hidden">
+            <!-- Logo Fixlo -->
             <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+                <a href="/" class="text-3xl font-extrabold tracking-tight text-white inline-block">
+                    Fix<span class="text-amber-500">lo</span>
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <!-- Pesan Utama -->
+            <div class="space-y-4 my-auto py-12">
+                <h1 class="text-3xl xl:text-4xl font-extrabold tracking-tight leading-snug">
+                    Simpan riwayat diagnosa dan panduan favoritmu.
+                </h1>
+                <p class="text-slate-400 text-sm xl:text-base leading-relaxed">
+                    Diagnosa tetap gratis tanpa akun. Daftar kalau kamu ingin menyimpan hasilnya.
+                </p>
+            </div>
+
+            <!-- Footer Sisi Kiri -->
+            <div class="text-xs text-slate-500 font-medium">
+                Temukan kerusakan. Perbaiki masalahnya.
+            </div>
+        </div>
+
+        <!-- Sisi Kanan: Formulir Putih -->
+        <div class="lg:col-span-7 flex flex-col justify-center items-center p-6 sm:p-12 lg:p-16">
+            <!-- Mobile Header Logo -->
+            <div class="lg:hidden mb-8 text-center">
+                <a href="/" class="text-3xl font-extrabold tracking-tight text-slate-900">
+                    Fix<span class="text-amber-500">lo</span>
+                </a>
+            </div>
+
+            <div class="w-full max-w-md">
                 {{ $slot }}
             </div>
         </div>
-    </body>
+
+    </div>
+</body>
 </html>

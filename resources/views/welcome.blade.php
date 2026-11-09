@@ -1,74 +1,255 @@
 @extends('layouts.public')
 
+@section('title', 'Fixlo - Temukan Kerusakannya. Perbaiki Masalahnya.')
+
 @section('content')
-<section class="relative bg-white overflow-hidden py-24 sm:py-32">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-6">
-            Understand. Diagnose. <span class="text-blue-600">Repair.</span>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16">
+
+    <!-- Hero Section -->
+    <section class="text-center space-y-4 max-w-3xl mx-auto">
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Temukan kerusakannya.<br>Perbaiki masalahnya.
         </h1>
-        <p class="mt-4 max-w-2xl text-lg text-gray-600 mx-auto mb-10">
-            Guided troubleshooting, repair instructions, and official service center locator for your electronic devices.
+        <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+            Diagnosa gratis, panduan servis mandiri, dan service center resmi dalam satu tempat. Tanpa daftar.
         </p>
-        <div class="max-w-xl mx-auto bg-white p-2 rounded-xl shadow-lg border border-gray-100 flex items-center">
-            <input type="text" placeholder="Search for a device, problem, or guide..." class="w-full border-0 focus:ring-0 px-4 py-3 text-gray-900 placeholder-gray-400 bg-transparent">
-            <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex-shrink-0">
-                Search
-            </button>
-        </div>
-    </div>
-    <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-30 z-0"></div>
-</section>
 
-<section class="py-16 sm:py-24 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold text-gray-900 mb-10 text-center">Browse by Category</h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            @foreach(\App\Models\DeviceCategory::all() as $category)
-                <a href="/devices/{{ $category->slug }}" class="group bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-100 transition-all text-center flex flex-col items-center justify-center aspect-square">
-                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-4 group-hover:bg-blue-100 transition-colors">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                    <h3 class="font-medium text-gray-900 group-hover:text-blue-600 transition-colors">{{ $category->name }}</h3>
+        <!-- 3 Langkah Sederhana -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 text-left">
+            <div class="bg-white border-t-4 border-blue-600 rounded-xl p-4 shadow-sm border-x border-b border-slate-200">
+                <span class="text-blue-600 font-bold text-sm block">01</span>
+                <span class="text-slate-900 font-bold text-sm block mt-1">Pilih perangkat</span>
+            </div>
+            <div class="bg-white border-t-4 border-blue-600 rounded-xl p-4 shadow-sm border-x border-b border-slate-200">
+                <span class="text-blue-600 font-bold text-sm block">02</span>
+                <span class="text-slate-900 font-bold text-sm block mt-1">Kenali masalahnya</span>
+            </div>
+            <div class="bg-white border-t-4 border-blue-600 rounded-xl p-4 shadow-sm border-x border-b border-slate-200">
+                <span class="text-blue-600 font-bold text-sm block">03</span>
+                <span class="text-slate-900 font-bold text-sm block mt-1">Temukan solusi</span>
+            </div>
+        </div>
+
+        <!-- Box Pencarian Nomor Model -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mt-8 text-left">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6">
+                <!-- Sisi Kiri: Input Model -->
+                <div class="flex-1">
+                    <label class="block text-sm font-bold text-slate-900 mb-2">Punya nomor model?</label>
+                    <form action="/search" method="GET" class="flex gap-2">
+                        <input 
+                            type="text" 
+                            name="q" 
+                            placeholder="Contoh: RMX1825" 
+                            class="flex-1 border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none placeholder-slate-400"
+                        >
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition-colors">
+                            Mulai
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Pemisah ATAU -->
+                <div class="text-slate-400 font-bold text-xs uppercase text-center flex items-center justify-center">
+                    <span class="px-2">ATAU</span>
+                </div>
+
+                <!-- Sisi Kanan: Belum Tahu -->
+                <div class="flex-1">
+                    <span class="block text-sm font-bold text-slate-900 mb-1">Belum tahu nomor modelnya?</span>
+                    <p class="text-xs text-slate-500">
+                        jelajahi berdasarkan jenis perangkat di bawah ini.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 Action Cards (Diagnosa, Panduan, Service Center) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Diagnosa Kerusakan</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                    Jawab pertanyaan ya atau tidak, penyebab masalah muncul langsung.
+                </p>
+            </div>
+            <a href="/troubleshoot" class="text-blue-600 hover:text-blue-700 font-semibold text-sm inline-flex items-center gap-1">
+                Mulai diagnosa &rarr;
+            </a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Panduan Servis</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                    Langkah demi langkah dengan foto, daftar alat, dan estimasi waktu.
+                </p>
+            </div>
+            <a href="/repair-guides" class="text-blue-600 hover:text-blue-700 font-semibold text-sm inline-flex items-center gap-1">
+                Lihat panduan &rarr;
+            </a>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Cari Service Center</h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                    Tidak sanggup memperbaiki sendiri? Temukan pusat servis resmi terdekat.
+                </p>
+            </div>
+            <a href="/service-centers" class="text-blue-600 hover:text-blue-700 font-semibold text-sm inline-flex items-center gap-1">
+                Cari terdekat &rarr;
+            </a>
+        </div>
+    </section>
+
+    <!-- Jelajahi Berdasarkan Perangkat -->
+    <section class="space-y-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Jelajahi berdasarkan perangkat</h2>
+        
+        @php
+            $dbCategories = \App\Models\DeviceCategory::withCount('devices')->get();
+        @endphp
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            @if($dbCategories->count() > 0)
+                @foreach($dbCategories as $index => $cat)
+                    <a href="/devices/{{ $cat->slug }}" class="bg-white border {{ $index == 0 ? 'border-blue-600 ring-1 ring-blue-600' : 'border-slate-200' }} rounded-xl p-5 text-center hover:border-blue-500 hover:shadow-sm transition-all flex flex-col items-center justify-center">
+                        <span class="text-2xl font-black {{ $index == 0 ? 'text-blue-600' : 'text-slate-700' }} mb-2">
+                            {{ strtoupper(substr($cat->name, 0, 2)) }}
+                        </span>
+                        <span class="text-sm font-bold text-slate-900 block">{{ $cat->name }}</span>
+                        <span class="text-xs text-slate-400 mt-1 block">
+                            {{ $cat->devices_count > 0 ? $cat->devices_count . ' perangkat' : 'Segera hadir' }}
+                        </span>
+                    </a>
+                @endforeach
+            @else
+                <!-- Mock Preset sesuai Foto Desain jika DB masih kosong -->
+                <a href="/devices" class="bg-white border-2 border-blue-600 rounded-xl p-5 text-center hover:shadow-sm transition-all flex flex-col items-center justify-center">
+                    <span class="text-2xl font-black text-blue-600 mb-2">HP</span>
+                    <span class="text-sm font-bold text-slate-900 block">Handphone</span>
+                    <span class="text-xs text-slate-400 mt-1 block">1 perangkat</span>
                 </a>
-            @endforeach
+                <div class="bg-white border border-slate-200 rounded-xl p-5 text-center flex flex-col items-center justify-center opacity-75">
+                    <span class="text-2xl font-black text-slate-400 mb-2">LT</span>
+                    <span class="text-sm font-bold text-slate-700 block">Laptop</span>
+                    <span class="text-xs text-slate-400 mt-1 block">Segera hadir</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-5 text-center flex flex-col items-center justify-center opacity-75">
+                    <span class="text-2xl font-black text-slate-400 mb-2">TB</span>
+                    <span class="text-sm font-bold text-slate-700 block">Tablet</span>
+                    <span class="text-xs text-slate-400 mt-1 block">Segera hadir</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-5 text-center flex flex-col items-center justify-center opacity-75">
+                    <span class="text-2xl font-black text-slate-400 mb-2">TV</span>
+                    <span class="text-sm font-bold text-slate-700 block">TV</span>
+                    <span class="text-xs text-slate-400 mt-1 block">Segera hadir</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-5 text-center flex flex-col items-center justify-center opacity-75">
+                    <span class="text-2xl font-black text-slate-400 mb-2">KL</span>
+                    <span class="text-sm font-bold text-slate-700 block">Kulkas</span>
+                    <span class="text-xs text-slate-400 mt-1 block">Segera hadir</span>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-5 text-center flex flex-col items-center justify-center opacity-75">
+                    <span class="text-2xl font-black text-slate-400 mb-2">MC</span>
+                    <span class="text-sm font-bold text-slate-700 block">Mesin cuci</span>
+                    <span class="text-xs text-slate-400 mt-1 block">Segera hadir</span>
+                </div>
+            @endif
         </div>
-    </div>
-</section>
+    </section>
 
-<section class="py-16 sm:py-24 bg-white border-t border-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-3 gap-12">
-            <div class="text-center md:text-left">
-                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 mx-auto md:mx-0">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
+    <!-- Panduan Terbaru -->
+    <section class="space-y-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Panduan terbaru</h2>
+
+        @php
+            $dbGuides = \App\Models\RepairGuide::with('device.brand')->latest()->take(3)->get();
+        @endphp
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            @if($dbGuides->count() > 0)
+                @foreach($dbGuides as $guide)
+                    <a href="/repair-guides/{{ $guide->slug }}" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                        <div class="bg-slate-100 h-44 flex items-center justify-center text-slate-400 text-sm font-medium">
+                            [Foto panduan]
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">
+                                    {{ $guide->device?->name ?? 'PERANGKAT' }}
+                                </span>
+                                <h3 class="text-base font-bold text-slate-900 line-clamp-2 mb-4">
+                                    {{ $guide->title }}
+                                </h3>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs">
+                                @if($guide->difficulty == 'easy')
+                                    <span class="bg-emerald-100 text-emerald-700 font-semibold px-2.5 py-0.5 rounded">Mudah</span>
+                                @elseif($guide->difficulty == 'moderate')
+                                    <span class="bg-amber-100 text-amber-700 font-semibold px-2.5 py-0.5 rounded">Sedang</span>
+                                @else
+                                    <span class="bg-rose-100 text-rose-700 font-semibold px-2.5 py-0.5 rounded">Sulit</span>
+                                @endif
+                                <span class="text-slate-500 font-medium">{{ $guide->estimated_minutes ? $guide->estimated_minutes . ' menit' : '30 menit' }}</span>
+                            </div>
+                        </div>
+                    </a>
+                @endforeach
+            @else
+                <!-- Mock Cards sesuai Foto 1 -->
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="bg-slate-100 h-44 flex items-center justify-center text-slate-400 text-sm font-medium">
+                        [Foto panduan]
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">REALME 3</span>
+                            <h3 class="text-base font-bold text-slate-900 mb-4">[Judul panduan servis]</h3>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="bg-emerald-100 text-emerald-700 font-semibold px-2.5 py-0.5 rounded">Mudah</span>
+                            <span class="text-slate-500 font-medium">60 menit</span>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">Smart Troubleshooting</h3>
-                <p class="text-gray-600">Answer a few simple questions to accurately diagnose the root cause of your device's problem.</p>
-            </div>
-            <div class="text-center md:text-left">
-                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 mx-auto md:mx-0">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                    </svg>
+
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="bg-slate-100 h-44 flex items-center justify-center text-slate-400 text-sm font-medium">
+                        [Foto panduan]
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">[PERANGKAT]</span>
+                            <h3 class="text-base font-bold text-slate-900 mb-4">[Judul panduan servis]</h3>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="bg-amber-100 text-amber-700 font-semibold px-2.5 py-0.5 rounded">Sedang</span>
+                            <span class="text-slate-500 font-medium">[waktu]</span>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">Step-by-Step Guides</h3>
-                <p class="text-gray-600">Follow clear, detailed repair instructions with lists of necessary tools and replacement parts.</p>
-            </div>
-            <div class="text-center md:text-left">
-                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 mx-auto md:mx-0">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
+
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="bg-slate-100 h-44 flex items-center justify-center text-slate-400 text-sm font-medium">
+                        [Foto panduan]
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">[PERANGKAT]</span>
+                            <h3 class="text-base font-bold text-slate-900 mb-4">[Judul panduan servis]</h3>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <span class="bg-rose-100 text-rose-700 font-semibold px-2.5 py-0.5 rounded">Sulit</span>
+                            <span class="text-slate-500 font-medium">[waktu]</span>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">Service Center Locator</h3>
-                <p class="text-gray-600">Not comfortable fixing it yourself? Find verified official and authorized service centers near you.</p>
-            </div>
+            @endif
         </div>
-    </div>
-</section>
+    </section>
+
+</div>
 @endsection

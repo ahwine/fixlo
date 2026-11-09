@@ -11,11 +11,20 @@ class ServiceCenterController extends Controller
     {
         $query = ServiceCenter::with('brand')->where('is_active', true);
         
-        if ($request->has('brand')) {
+        if ($request->filled('q')) {
+            $q = $request->query('q');
+            $query->where(function($sub) use ($q) {
+                $sub->where('city', 'like', "%{$q}%")
+                    ->orWhere('address', 'like', "%{$q}%")
+                    ->orWhere('name', 'like', "%{$q}%");
+            });
+        }
+
+        if ($request->filled('brand')) {
             $query->where('brand_id', $request->query('brand'));
         }
         
-        if ($request->has('type')) {
+        if ($request->filled('type')) {
             $query->where('type', $request->query('type'));
         }
         
