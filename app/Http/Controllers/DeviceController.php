@@ -2,40 +2,106 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DeviceCategory;
+use App\Models\Brand;
 use App\Models\Device;
+use App\Models\DeviceCategory;
+use App\Models\Problem;
+use App\Models\RepairGuide;
+use App\Models\TroubleshootingFlow;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class DeviceController extends Controller
 {
-    public function brand($brand_slug)
+    public function index(): View
     {
-        $brand = \App\Models\Brand::where("slug", $brand_slug)->firstOrFail();
-        $devices = Device::where("brand_id", $brand->id)->with("category")->paginate(12);
-        return view("devices.brand", compact("brand", "devices"));
+        $categories = DeviceCategory::where('is_active', true)
+            ->withCount(['devices' => fn ($q) => $q->where('is_active', true)])
+            ->orderBy('id')
+            ->get();
+
+        $brands = Brand::where('is_active', true)
+            ->withCount(['devices' => fn ($q) => $q->where('is_active', true)])
+            ->orderBy('name')
+            ->get();
+
+        return view('devices.index', compact('categories', 'brands'));
     }
 
-    public function index()
+    public function category(string $category_slug, Request $request): View
     {
-        $categories = DeviceCategory::withCount('devices')->get();
-        return view('devices.index', compact('categories'));
+        $category = DeviceCategory::where('slug', $category_slug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $query = Device::where('device_category_id', $category->id)
+            ->where('is_active', true)
+            ->with(['brand', 'repairabilityScores']);
+
+        if ($request->filled('brand')) {
+            $query->where('brand_id', $request->query('brand'));
+        }
+
+        $devices = $query->orderBy('name')->paginate(12)->withQueryString();
+        $brands = Brand::where('is_active', true)
+            ->whereHas('devices', fn ($q) => $q->where('device_category_id', $category->id)->where('is_active', true))
+            ->orderBy('name')
+            ->get();
+
+        return view('devices.category', compact('category', 'devices', 'brands'));
     }
 
-    public function category($category_slug)
+    public function brand(string $brand_slug): View
     {
-        $category = DeviceCategory::where('slug', $category_slug)->firstOrFail();
-        $devices = Device::where('device_category_id', $category->id)->with('brand')->paginate(12);
-        return view('devices.category', compact('category', 'devices'));
+        $brand = Brand::where('slug', $brand_slug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $devices = Device::where('brand_id', $brand->id)
+            ->where('is_active', true)
+            ->with(['category', 'repairabilityScores'])
+            ->orderBy('name')
+            ->paginate(12);
+
+        return view('devices.brand', compact('brand', 'devices'));
     }
 
-    public function show($device_slug)
+    public function show(string $device_slug): View
     {
         $device = Device::where('slug', $device_slug)
-            ->with(['brand', 'category'])
+            ->where('is_active', true)
+            ->with(['brand', 'category', 'repairabilityScores', 'problems' => fn ($q) => $q->where('problems.is_active', true)])
             ->firstOrFail();
-            
-        $problems = \App\Models\Problem::where('device_category_id', $device->device_category_id)->get();
-            
-        return view('devices.show', compact('device', 'problems'));
+
+        $problems = $device->problems;
+        if ($problems->isEmpty()) {
+            $problems = Problem::where('device_category_id', $device->device_category_id)
+                ->where('is_active', true)
+                ->orderBy('name')
+                ->get();
+        }
+
+        $guides = RepairGuide::where('status', 'published')
+            ->where('device_id', $device->id)
+            ->with(['problem'])
+            ->withCount('steps')
+            ->get();
+
+        $flows = TroubleshootingFlow::where('status', 'published')
+            ->where(function ($q) use ($device) {
+                $q->where('device_id', $device->id)
+                    ->orWhere(function ($sub) use ($device) {
+                        $sub->whereNull('device_id')
+                            ->where('device_category_id', $device->device_category_id);
+                    });
+            })
+            ->with('problem')
+            ->withCount('questions')
+            ->get()
+            ->keyBy('problem_id');
+
+        $overallScore = $device->overallRepairabilityScore();
+
+        return view('devices.show', compact('device', 'problems', 'guides', 'flows', 'overallScore'));
     }
 }

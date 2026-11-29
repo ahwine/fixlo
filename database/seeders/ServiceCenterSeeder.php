@@ -2,16 +2,171 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Brand;
+use App\Models\ServiceCenter;
 use Illuminate\Database\Seeder;
 
 class ServiceCenterSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $brands = Brand::pluck('id', 'slug');
+
+        $centers = [
+            [
+                'brand_id' => $brands['apple'],
+                'name' => 'QCD Indonesia (Apple Authorized Service Provider) - Senopati',
+                'type' => 'authorized',
+                'address' => 'Jl. Senopati No. 54, Kebayoran Baru',
+                'city' => 'Jakarta Selatan',
+                'province' => 'DKI Jakarta',
+                'postal_code' => '12190',
+                'latitude' => -6.2314200,
+                'longitude' => 106.8123900,
+                'phone' => '(021) 50821000',
+                'website_url' => 'https://getsupport.apple.com',
+                'opening_hours' => ['jadwal' => 'Senin - Sabtu: 09:30 - 18:00'],
+                'supported_services' => 'iPhone, iPad, MacBook (Garansi Resmi & Berbayar)',
+                'verification_source' => 'Direktori Resmi Apple Support Indonesia',
+                'verified_at' => now()->subDays(14),
+                'is_active' => true,
+            ],
+            [
+                'brand_id' => $brands['samsung'],
+                'name' => 'Samsung Service Center - ITC Roxy Mas',
+                'type' => 'official',
+                'address' => 'ITC Roxy Mas Lt. Dasar, Jl. KH. Hasyim Ashari No. 125',
+                'city' => 'Jakarta Pusat',
+                'province' => 'DKI Jakarta',
+                'postal_code' => '10150',
+                'latitude' => -6.1669400,
+                'longitude' => 106.8016800,
+                'phone' => '0800-112-8888',
+                'website_url' => 'https://www.samsung.com/id/support/service-center/',
+                'opening_hours' => ['jadwal' => 'Senin - Minggu: 10:00 - 19:00'],
+                'supported_services' => 'Smartphone Galaxy, Tablet Galaxy Tab, Wearable',
+                'verification_source' => 'Situs Resmi Samsung Indonesia',
+                'verified_at' => now()->subDays(10),
+                'is_active' => true,
+            ],
+            [
+                'brand_id' => $brands['xiaomi'],
+                'name' => 'Xiaomi Service Center - Bandung BEC',
+                'type' => 'official',
+                'address' => 'Bandung Electronic Center (BEC) Lt. 2, Jl. Purnawarman No. 13-15',
+                'city' => 'Bandung',
+                'province' => 'Jawa Barat',
+                'postal_code' => '40117',
+                'latitude' => -6.9087700,
+                'longitude' => 107.6094900,
+                'phone' => '0800-140-1558',
+                'website_url' => 'https://www.mi.co.id/id/service/wheretobuy/',
+                'opening_hours' => ['jadwal' => 'Senin - Sabtu: 10:00 - 18:00'],
+                'supported_services' => 'Redmi, Xiaomi Smartphone, Xiaomi Pad',
+                'verification_source' => 'Situs Resmi Xiaomi Indonesia',
+                'verified_at' => now()->subDays(12),
+                'is_active' => true,
+            ],
+            [
+                'brand_id' => $brands['realme'],
+                'name' => 'realme Service Center - Surabaya WTC',
+                'type' => 'official',
+                'address' => 'WTC e-Mall Lt. 3, Jl. Pemuda No. 27-31',
+                'city' => 'Surabaya',
+                'province' => 'Jawa Timur',
+                'postal_code' => '60271',
+                'latitude' => -7.2653900,
+                'longitude' => 112.7484200,
+                'phone' => '(021) 22356666',
+                'website_url' => 'https://www.realme.com/id/support/services',
+                'opening_hours' => ['jadwal' => 'Senin - Sabtu: 10:00 - 18:30'],
+                'supported_services' => 'Smartphone realme, realme Pad, AIoT',
+                'verification_source' => 'Situs Resmi realme Indonesia',
+                'verified_at' => now()->subDays(15),
+                'is_active' => true,
+            ],
+            [
+                'brand_id' => $brands['asus'],
+                'name' => 'ASUS Service Center - Mangga Dua Mall',
+                'type' => 'official',
+                'address' => 'Ruko Mangga Dua Mall Blok A No. 12, Jl. Arteri Mangga Dua',
+                'city' => 'Jakarta Pusat',
+                'province' => 'DKI Jakarta',
+                'postal_code' => '10730',
+                'latitude' => -6.1371200,
+                'longitude' => 106.8266600,
+                'phone' => '1500128',
+                'website_url' => 'https://www.asus.com/id/support/Service-Center/Indonesia',
+                'opening_hours' => ['jadwal' => 'Senin - Jumat: 09:30 - 17:00, Sabtu: 09:30 - 12:00'],
+                'supported_services' => 'Laptop VivoBook, ZenBook, ROG, Garansi Resmi ASUS',
+                'verification_source' => 'Situs Resmi ASUS Indonesia',
+                'verified_at' => now()->subDays(9),
+                'is_active' => true,
+            ],
+            [
+                'brand_id' => $brands['lenovo'],
+                'name' => 'Lenovo Service Center - Yogyakarta',
+                'type' => 'official',
+                'address' => 'Jl. C. Simanjuntak No. 38, Terban, Gondokusuman',
+                'city' => 'Yogyakarta',
+                'province' => 'DI Yogyakarta',
+                'postal_code' => '55223',
+                'latitude' => -7.7811400,
+                'longitude' => 110.3738800,
+                'phone' => '007-803-016-1142',
+                'website_url' => 'https://support.lenovo.com/id/id',
+                'opening_hours' => ['jadwal' => 'Senin - Jumat: 09:00 - 17:00'],
+                'supported_services' => 'ThinkPad, IdeaPad, Yoga, Legion',
+                'verification_source' => 'Direktori Resmi Lenovo Indonesia',
+                'verified_at' => now()->subDays(18),
+                'is_active' => true,
+            ],
+            [
+                'brand_id' => $brands['samsung'],
+                'name' => 'Samsung Service Center - Surabaya Tunjungan',
+                'type' => 'official',
+                'address' => 'Jl. Tunjungan No. 55, Genteng',
+                'city' => 'Surabaya',
+                'province' => 'Jawa Timur',
+                'postal_code' => '60275',
+                'latitude' => -7.2588400,
+                'longitude' => 112.7374200,
+                'phone' => '0800-112-8888',
+                'website_url' => 'https://www.samsung.com/id/support/service-center/',
+                'opening_hours' => ['jadwal' => 'Senin - Sabtu: 09:30 - 18:00'],
+                'supported_services' => 'Smartphone Galaxy, Galaxy Tab, Laptop Galaxy Book',
+                'verification_source' => 'Situs Resmi Samsung Indonesia',
+                'verified_at' => now()->subDays(11),
+                'is_active' => true,
+            ],
+            [
+                'brand_id' => $brands['apple'],
+                'name' => 'MitraCare (Apple Authorized Service Provider) - Bandung',
+                'type' => 'authorized',
+                'address' => 'Jl. Cihampelas No. 160, Cipaganti, Coblong',
+                'city' => 'Bandung',
+                'province' => 'Jawa Barat',
+                'postal_code' => '40131',
+                'latitude' => -6.8935900,
+                'longitude' => 107.6038200,
+                'phone' => '(022) 2033445',
+                'website_url' => 'https://getsupport.apple.com',
+                'opening_hours' => ['jadwal' => 'Senin - Sabtu: 10:00 - 18:00'],
+                'supported_services' => 'iPhone, iPad, MacBook Air / Pro',
+                'verification_source' => 'Direktori Resmi Apple Support Indonesia',
+                'verified_at' => now()->subDays(7),
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($centers as $center) {
+            ServiceCenter::updateOrCreate(
+                [
+                    'brand_id' => $center['brand_id'],
+                    'name' => $center['name'],
+                ],
+                $center
+            );
+        }
     }
 }

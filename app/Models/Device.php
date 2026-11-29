@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Device extends Model
 {
@@ -45,5 +46,33 @@ class Device extends Model
         return $this->belongsToMany(Problem::class, 'device_problems')
             ->withPivot('aliases', 'is_active')
             ->withTimestamps();
+    }
+
+    public function repairGuides(): HasMany
+    {
+        return $this->hasMany(RepairGuide::class);
+    }
+
+    public function troubleshootingFlows(): HasMany
+    {
+        return $this->hasMany(TroubleshootingFlow::class);
+    }
+
+    public function repairabilityScores(): HasMany
+    {
+        return $this->hasMany(RepairabilityScore::class);
+    }
+
+    public function overallRepairabilityScore(): ?float
+    {
+        $scores = $this->relationLoaded('repairabilityScores')
+            ? $this->repairabilityScores
+            : $this->repairabilityScores()->get();
+
+        if ($scores->isEmpty()) {
+            return null;
+        }
+
+        return round((float) $scores->avg('score'), 1);
     }
 }

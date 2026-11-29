@@ -1,60 +1,86 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\DeviceController;
-use App\Http\Controllers\TroubleshootController;
-use App\Http\Controllers\RepairGuideController;
-use App\Http\Controllers\ServiceCenterController;
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DeviceCategoryController;
-use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
+use App\Http\Controllers\Admin\PartController;
+use App\Http\Controllers\Admin\ProblemController;
 use App\Http\Controllers\Admin\RepairGuideController as AdminRepairGuideController;
+use App\Http\Controllers\Admin\ServiceCenterController as AdminServiceCenterController;
+use App\Http\Controllers\Admin\ToolController;
+use App\Http\Controllers\Admin\TroubleshootingController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\DeviceController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MediaController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RepairGuideController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\ServiceCenterController;
+use App\Http\Controllers\TroubleshootController;
+use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/media/{path}', [MediaController::class, 'show'])->where('path', '.*')->name('media.show');
 
-Route::get('/search', [App\Http\Controllers\SearchController::class, 'index']);
-Route::get('/brands/{brand_slug}', [DeviceController::class, 'brand']);
-Route::get('/devices', [DeviceController::class, 'index']);
-Route::get('/devices/{category_slug}', [DeviceController::class, 'category']);
-Route::get('/devices/d/{device_slug}', [DeviceController::class, 'show']);
+Route::get('/search', [SearchController::class, 'index'])->name('search');
+Route::get('/brands/{brand_slug}', [DeviceController::class, 'brand'])->name('brands.show');
+Route::get('/devices', [DeviceController::class, 'index'])->name('devices.index');
+Route::get('/devices/d/{device_slug}', [DeviceController::class, 'show'])->name('devices.show');
+Route::get('/devices/{category_slug}', [DeviceController::class, 'category'])->name('devices.category');
 
-Route::get('/troubleshoot', [TroubleshootController::class, 'index']);
-Route::get('/troubleshoot/f/{flow_slug}', [TroubleshootController::class, 'flow']);
-Route::post('/troubleshoot/f/{flow_slug}', [TroubleshootController::class, 'process']);
-Route::get('/troubleshoot/f/{flow_slug}/result/{result_id}', [TroubleshootController::class, 'result']);
+Route::get('/troubleshoot', [TroubleshootController::class, 'index'])->name('troubleshoot.index');
+Route::get('/troubleshoot/f/{flow_slug}', [TroubleshootController::class, 'flow'])->name('troubleshoot.flow');
+Route::post('/troubleshoot/f/{flow_slug}', [TroubleshootController::class, 'process'])->name('troubleshoot.process');
+Route::get('/troubleshoot/f/{flow_slug}/result/{result_id}', [TroubleshootController::class, 'result'])->name('troubleshoot.result');
 
-Route::get('/repair-guides', [RepairGuideController::class, 'index']);
-Route::get('/repair-guides/{guide_slug}', [RepairGuideController::class, 'show']);
+Route::get('/repair-guides', [RepairGuideController::class, 'index'])->name('repair-guides.index');
+Route::get('/repair-guides/{guide_slug}', [RepairGuideController::class, 'show'])->name('repair-guides.show');
 
-Route::get('/service-centers', [ServiceCenterController::class, 'index']);
+Route::get('/service-centers', [ServiceCenterController::class, 'index'])->name('service-centers.index');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
-    
-    // User Profile
+    Route::get('/dashboard', [AccountController::class, 'dashboard'])->name('dashboard');
+    Route::post('/repair-guides/{guide}/save', [AccountController::class, 'toggleSavedGuide'])->name('repair-guides.save');
+    Route::post('/repair-guides/{guide}/history', [AccountController::class, 'storeGuideHistory'])->name('repair-guides.history');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    
-    // Admin Routes
-    Route::middleware([\App\Http\Middleware\AdminMiddleware::class])->prefix('admin')->name('admin.')->group(function () {
+
+    Route::middleware([AdminMiddleware::class])->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
-        Route::resource('categories', DeviceCategoryController::class);
-        Route::resource('brands', BrandController::class);
-        Route::resource('devices', AdminDeviceController::class);
-        Route::resource('guides', AdminRepairGuideController::class);
-        Route::resource('problems', \App\Http\Controllers\Admin\ProblemController::class);
-        Route::resource('troubleshoot', \App\Http\Controllers\Admin\TroubleshootingController::class);
-        Route::resource('tools', \App\Http\Controllers\Admin\ToolController::class);
-        Route::resource('parts', \App\Http\Controllers\Admin\PartController::class);
-        Route::resource('service-centers', \App\Http\Controllers\Admin\ServiceCenterController::class);
-        Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
+        Route::resource('categories', DeviceCategoryController::class)->except(['show']);
+        Route::resource('brands', BrandController::class)->except(['show']);
+
+        Route::resource('devices', AdminDeviceController::class)->except(['show']);
+        Route::post('devices/{device}/scores', [AdminDeviceController::class, 'storeScore'])->name('devices.scores.store');
+        Route::delete('devices/{device}/scores/{score}', [AdminDeviceController::class, 'destroyScore'])->name('devices.scores.destroy');
+        Route::post('devices/{device}/problems', [AdminDeviceController::class, 'syncProblems'])->name('devices.problems.sync');
+
+        Route::resource('guides', AdminRepairGuideController::class)->except(['show']);
+        Route::post('guides/{guide}/steps', [AdminRepairGuideController::class, 'storeStep'])->name('guides.steps.store');
+        Route::delete('guides/{guide}/steps/{step}', [AdminRepairGuideController::class, 'destroyStep'])->name('guides.steps.destroy');
+        Route::post('guides/{guide}/tools', [AdminRepairGuideController::class, 'syncTools'])->name('guides.tools.sync');
+        Route::post('guides/{guide}/parts', [AdminRepairGuideController::class, 'syncParts'])->name('guides.parts.sync');
+
+        Route::resource('problems', ProblemController::class)->except(['show']);
+
+        Route::resource('troubleshoot', TroubleshootingController::class)->except(['show']);
+        Route::post('troubleshoot/{troubleshoot}/questions', [TroubleshootingController::class, 'storeQuestion'])->name('troubleshoot.questions.store');
+        Route::delete('troubleshoot/{troubleshoot}/questions/{question}', [TroubleshootingController::class, 'destroyQuestion'])->name('troubleshoot.questions.destroy');
+        Route::post('troubleshoot/{troubleshoot}/questions/{question}/options', [TroubleshootingController::class, 'storeOption'])->name('troubleshoot.options.store');
+        Route::delete('troubleshoot/{troubleshoot}/options/{option}', [TroubleshootingController::class, 'destroyOption'])->name('troubleshoot.options.destroy');
+        Route::post('troubleshoot/{troubleshoot}/results', [TroubleshootingController::class, 'storeResult'])->name('troubleshoot.results.store');
+        Route::delete('troubleshoot/{troubleshoot}/results/{result}', [TroubleshootingController::class, 'destroyResult'])->name('troubleshoot.results.destroy');
+
+        Route::resource('tools', ToolController::class)->except(['show']);
+        Route::resource('parts', PartController::class)->except(['show']);
+        Route::resource('service-centers', AdminServiceCenterController::class)->except(['show']);
+        Route::resource('users', UserController::class)->except(['show']);
     });
 });
 

@@ -1,62 +1,85 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin Dashboard - Fixlo')
+@section('title', 'Ringkasan Admin - Fixlo')
 
 @section('content')
-<div class="mb-8">
-    <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
-    <p class="text-sm text-gray-500 mt-1">Overview of your system metrics.</p>
-</div>
-
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <div class="flex items-center">
-            <div class="p-3 rounded-full bg-blue-50 text-blue-600">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-            </div>
-            <div class="ml-4">
-                <p class="text-sm font-medium text-gray-500">Total Users</p>
-                <p class="text-2xl font-bold text-gray-900">{{ $stats['users'] }}</p>
-            </div>
-        </div>
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-900">Ringkasan Data Fixlo</h1>
+        <p class="text-sm text-slate-600 mt-1">Kelola katalog gadget, alur diagnosa, panduan servis, dan direktori service center.</p>
     </div>
-    
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <div class="flex items-center">
-            <div class="p-3 rounded-full bg-green-50 text-green-600">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                </svg>
-            </div>
-            <div class="ml-4">
-                <p class="text-sm font-medium text-gray-500">Total Devices</p>
-                <p class="text-2xl font-bold text-gray-900">{{ $stats['devices'] }}</p>
-            </div>
-        </div>
-    </div>
-    
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-        <div class="flex items-center">
-            <div class="p-3 rounded-full bg-purple-50 text-purple-600">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-            </div>
-            <div class="ml-4">
-                <p class="text-sm font-medium text-gray-500">Repair Guides</p>
-                <p class="text-2xl font-bold text-gray-900">{{ $stats['guides'] }}</p>
-            </div>
-        </div>
+    <div class="flex flex-wrap gap-2">
+        <a href="{{ route('admin.devices.create') }}" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">+ Tambah Perangkat</a>
+        <a href="{{ route('admin.guides.create') }}" class="px-4 py-2 bg-white border border-slate-300 text-slate-800 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">+ Tambah Panduan</a>
     </div>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
-    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-    </svg>
-    <h3 class="mt-4 text-lg font-medium text-gray-900">Admin Panel Foundation Ready</h3>
-    <p class="mt-2 text-gray-500">The core admin dashboard and middleware are established. Full CRUD screens can be integrated here.</p>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">Kategori</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">{{ $stats['categories'] }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">Perangkat</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">{{ $stats['devices'] }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">Panduan Servis</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">{{ $stats['guides'] }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">Alur Diagnosa</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">{{ $stats['flows'] }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">Service Center</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">{{ $stats['service_centers'] }}</p>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-4">
+        <p class="text-xs font-medium text-slate-500">Pengguna</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1">{{ $stats['users'] }}</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-sm">Perangkat Terbaru</h2>
+            <a href="{{ route('admin.devices.index') }}" class="text-xs font-semibold text-blue-600 hover:underline">Lihat semua</a>
+        </div>
+        <div class="divide-y divide-slate-100">
+            @forelse($recentDevices as $device)
+                <div class="px-5 py-3 flex items-center justify-between text-sm">
+                    <div>
+                        <p class="font-semibold text-slate-900">{{ $device->name }}</p>
+                        <p class="text-xs text-slate-500">{{ $device->brand?->name ?? '-' }} / {{ $device->category?->name ?? '-' }}</p>
+                    </div>
+                    <a href="{{ route('admin.devices.edit', $device->id) }}" class="text-xs font-semibold text-blue-600 hover:underline">Ubah</a>
+                </div>
+            @empty
+                <p class="p-6 text-center text-sm text-slate-500">Belum ada data perangkat.</p>
+            @endforelse
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+            <h2 class="font-bold text-slate-900 text-sm">Panduan Servis Terbaru</h2>
+            <a href="{{ route('admin.guides.index') }}" class="text-xs font-semibold text-blue-600 hover:underline">Lihat semua</a>
+        </div>
+        <div class="divide-y divide-slate-100">
+            @forelse($recentGuides as $guide)
+                <div class="px-5 py-3 flex items-center justify-between text-sm">
+                    <div>
+                        <p class="font-semibold text-slate-900">{{ $guide->title }}</p>
+                        <p class="text-xs text-slate-500">{{ $guide->device?->name ?? 'Umum' }} / Status: {{ $guide->status }}</p>
+                    </div>
+                    <a href="{{ route('admin.guides.edit', $guide->id) }}" class="text-xs font-semibold text-blue-600 hover:underline">Ubah</a>
+                </div>
+            @empty
+                <p class="p-6 text-center text-sm text-slate-500">Belum ada panduan servis.</p>
+            @endforelse
+        </div>
+    </div>
 </div>
 @endsection

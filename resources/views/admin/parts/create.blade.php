@@ -1,26 +1,31 @@
 @extends('layouts.admin')
-@section('title', 'Create Parts - Admin')
+@section('title', 'Tambah Suku Cadang - Admin')
 @section('content')
 <div class="mb-6 flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-gray-900">Create Parts</h1>
-    <a href="{{ route('admin.parts.index') }}" class="text-sm text-gray-500 hover:text-blue-600">Back to list</a>
+    <h1 class="text-2xl font-bold text-slate-900">Tambah Suku Cadang</h1>
+    <a href="{{ route('admin.parts.index') }}" class="text-sm font-medium text-slate-600 hover:text-blue-600">Kembali ke daftar</a>
 </div>
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-    <form action="{{ route('admin.parts.store') }}" method="POST">
+<div class="bg-white rounded-xl border border-slate-200 p-6 max-w-2xl">
+    <form action="{{ route('admin.parts.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
         @csrf
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Part Name</label>
-                <input type="text" name="name" value="{{ old('name') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-            </div>
-            
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Description</label>
-                <textarea name="description" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" rows="3">{{ old('description') }}</textarea>
-            </div>
-            <div class="pt-4">
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Save Parts</button>
-            </div>
+        <div>
+            <label for="name" class="block text-sm font-semibold text-slate-700">Nama Suku Cadang</label>
+            <input id="name" type="text" name="name" value="{{ old('name') }}" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="description" class="block text-sm font-semibold text-slate-700">Spesifikasi / Keterangan</label>
+            <textarea id="description" name="description" rows="3" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('description') }}</textarea>
+        </div>
+        <div>
+            <label for="image" class="block text-sm font-semibold text-slate-700">Foto Suku Cadang (Opsional)</label>
+            <input id="image" type="file" name="image" accept="image/*" class="mt-1 block w-full text-sm text-slate-600">
+        </div>
+        <div class="flex items-center gap-2">
+            <input id="is_active" type="checkbox" name="is_active" value="1" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+            <label for="is_active" class="text-sm text-slate-700">Aktif</label>
+        </div>
+        <div class="pt-3">
+            <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">Simpan Suku Cadang</button>
         </div>
     </form>
 </div>

@@ -1,30 +1,35 @@
 @extends('layouts.admin')
-@section('title', 'Edit Users - Admin')
+@section('title', 'Ubah Pengguna - Admin')
 @section('content')
 <div class="mb-6 flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-gray-900">Edit Users</h1>
-    <a href="{{ route('admin.users.index') }}" class="text-sm text-gray-500 hover:text-blue-600">Back to list</a>
+    <h1 class="text-2xl font-bold text-slate-900">Ubah Pengguna</h1>
+    <a href="{{ route('admin.users.index') }}" class="text-sm font-medium text-slate-600 hover:text-blue-600">Kembali ke daftar</a>
 </div>
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-    <form action="{{ route('admin.users.update', $item->id) }}" method="POST">
+<div class="bg-white rounded-xl border border-slate-200 p-6 max-w-2xl">
+    <form action="{{ route('admin.users.update', $item->id) }}" method="POST" class="space-y-4">
         @csrf
         @method('PUT')
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Full Name</label>
-                <input type="text" name="name" value="{{ old('name', $item->name) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Email Address</label>
-                <input type="email" name="email" value="{{ old('email', $item->email) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Role (admin/user)</label>
-                <input type="text" name="role" value="{{ old('role', $item->role) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-            </div>
-            <div class="pt-4">
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Update Users</button>
-            </div>
+        <div>
+            <label for="name" class="block text-sm font-semibold text-slate-700">Nama Lengkap</label>
+            <input id="name" type="text" name="name" value="{{ old('name', $item->name) }}" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="email" class="block text-sm font-semibold text-slate-700">Alamat Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email', $item->email) }}" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="role" class="block text-sm font-semibold text-slate-700">Peran</label>
+            <select id="role" name="role" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <option value="user" {{ old('role', $item->role) === 'user' ? 'selected' : '' }}>Pengguna Biasa</option>
+                <option value="admin" {{ old('role', $item->role) === 'admin' ? 'selected' : '' }}>Administrator</option>
+            </select>
+        </div>
+        <div>
+            <label for="password" class="block text-sm font-semibold text-slate-700">Kata Sandi Baru (Kosongkan jika tidak diubah)</label>
+            <input id="password" type="password" name="password" minlength="8" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        </div>
+        <div class="pt-3">
+            <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">Perbarui Pengguna</button>
         </div>
     </form>
 </div>

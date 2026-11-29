@@ -1,56 +1,81 @@
 @extends('layouts.admin')
-@section('title', 'Create Repair Guides - Admin')
+@section('title', 'Tambah Panduan Servis - Admin')
 @section('content')
 <div class="mb-6 flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-gray-900">Create Repair Guides</h1>
-    <a href="{{ route('admin.guides.index') }}" class="text-sm text-gray-500 hover:text-blue-600">Back to list</a>
+    <h1 class="text-2xl font-bold text-slate-900">Tambah Panduan Servis</h1>
+    <a href="{{ route('admin.guides.index') }}" class="text-sm font-medium text-slate-600 hover:text-blue-600">Kembali ke daftar</a>
 </div>
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-    <form action="{{ route('admin.guides.store') }}" method="POST">
+<div class="bg-white rounded-xl border border-slate-200 p-6 max-w-3xl">
+    <form action="{{ route('admin.guides.store') }}" method="POST" class="space-y-4">
         @csrf
-        <div class="space-y-4">
+        <div>
+            <label for="title" class="block text-sm font-semibold text-slate-700">Judul Panduan</label>
+            <input id="title" type="text" name="title" value="{{ old('title') }}" required placeholder="Contoh: Cara Mengganti Baterai iPhone 13" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-                <label class="block text-sm font-medium text-gray-700">Guide Title</label>
-                <input type="text" name="title" value="{{ old('title') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-            </div>
-            
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Device</label>
-                <select name="device_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
-                    <option value="">-- Select Device --</option>
+                <label for="device_id" class="block text-sm font-semibold text-slate-700">Perangkat Terkait (Opsional)</label>
+                <select id="device_id" name="device_id" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <option value="">Berlaku umum</option>
                     @foreach($devices as $opt)
-                        <option value="{{ $opt->id }}" {{ old('device_id') == $opt->id ? 'selected' : '' }}>{{ $opt->name ?? $opt->title }}</option>
+                        <option value="{{ $opt->id }}" {{ old('device_id') == $opt->id ? 'selected' : '' }}>{{ $opt->name }}</option>
                     @endforeach
                 </select>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">Difficulty</label>
-                <select name="difficulty" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
-    <option value="">-- Pilih Tingkat Kesulitan --</option>
-    <option value="easy" {{ old('difficulty') == 'easy' ? 'selected' : '' }}>Easy (Mudah)</option>
-    <option value="moderate" {{ old('difficulty') == 'moderate' ? 'selected' : '' }}>Moderate (Sedang)</option>
-    <option value="advanced" {{ old('difficulty') == 'advanced' ? 'selected' : '' }}>Advanced (Sulit)</option>
-</select>
+                <label for="problem_id" class="block text-sm font-semibold text-slate-700">Masalah Terkait (Opsional)</label>
+                <select id="problem_id" name="problem_id" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <option value="">Pilih Masalah</option>
+                    @foreach($problems as $prob)
+                        <option value="{{ $prob->id }}" {{ old('problem_id') == $prob->id ? 'selected' : '' }}>{{ $prob->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <label for="difficulty" class="block text-sm font-semibold text-slate-700">Kesulitan</label>
+                <select id="difficulty" name="difficulty" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <option value="easy" {{ old('difficulty') === 'easy' ? 'selected' : '' }}>Mudah</option>
+                    <option value="moderate" {{ old('difficulty', 'moderate') === 'moderate' ? 'selected' : '' }}>Sedang</option>
+                    <option value="advanced" {{ old('difficulty') === 'advanced' ? 'selected' : '' }}>Sulit</option>
+                </select>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">Estimasi Waktu</label>
-                <select name="estimated_minutes" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
-    <option value="">-- Pilih Estimasi Waktu --</option>
-    <option value="15" {{ old('estimated_minutes') == '15' ? 'selected' : '' }}>15 Menit</option>
-    <option value="30" {{ old('estimated_minutes') == '30' ? 'selected' : '' }}>30 Menit</option>
-    <option value="45" {{ old('estimated_minutes') == '45' ? 'selected' : '' }}>45 Menit</option>
-    <option value="60" {{ old('estimated_minutes') == '60' ? 'selected' : '' }}>1 Jam</option>
-    <option value="120" {{ old('estimated_minutes') == '120' ? 'selected' : '' }}>2 Jam</option>
-    <option value="180" {{ old('estimated_minutes') == '180' ? 'selected' : '' }}>3 Jam+</option>
-</select>
+                <label for="risk_level" class="block text-sm font-semibold text-slate-700">Risiko</label>
+                <select id="risk_level" name="risk_level" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <option value="low" {{ old('risk_level', 'low') === 'low' ? 'selected' : '' }}>Rendah</option>
+                    <option value="medium" {{ old('risk_level') === 'medium' ? 'selected' : '' }}>Sedang</option>
+                    <option value="high" {{ old('risk_level') === 'high' ? 'selected' : '' }}>Tinggi</option>
+                </select>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">Summary / Ringkasan</label>
-                <textarea name="summary" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" rows="3">{{ old('introduction') }}</textarea>
+                <label for="estimated_minutes" class="block text-sm font-semibold text-slate-700">Estimasi (Menit)</label>
+                <input id="estimated_minutes" type="number" name="estimated_minutes" min="1" value="{{ old('estimated_minutes', 45) }}" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
             </div>
-            <div class="pt-4">
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Save Repair Guides</button>
+            <div>
+                <label for="status" class="block text-sm font-semibold text-slate-700">Status</label>
+                <select id="status" name="status" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <option value="published" {{ old('status', 'published') === 'published' ? 'selected' : '' }}>Terbit (Published)</option>
+                    <option value="draft" {{ old('status') === 'draft' ? 'selected' : '' }}>Draf</option>
+                    <option value="archived" {{ old('status') === 'archived' ? 'selected' : '' }}>Arsip</option>
+                </select>
             </div>
+        </div>
+        <div>
+            <label for="summary" class="block text-sm font-semibold text-slate-700">Ringkasan Panduan</label>
+            <textarea id="summary" name="summary" rows="3" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('summary') }}</textarea>
+        </div>
+        <div>
+            <label for="prerequisites" class="block text-sm font-semibold text-slate-700">Persiapan Awal (Opsional)</label>
+            <textarea id="prerequisites" name="prerequisites" rows="2" placeholder="Cadangkan data dan turunkan daya baterai di bawah 25% sebelum membuka casing." class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('prerequisites') }}</textarea>
+        </div>
+        <div>
+            <label for="warnings" class="block text-sm font-semibold text-slate-700">Peringatan Keselamatan (Opsional)</label>
+            <textarea id="warnings" name="warnings" rows="2" placeholder="Jangan menusuk baterai lithium-ion dengan benda logam tajam." class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('warnings') }}</textarea>
+        </div>
+        <div class="pt-3">
+            <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">Simpan & Lanjut Kelola Langkah</button>
         </div>
     </form>
 </div>

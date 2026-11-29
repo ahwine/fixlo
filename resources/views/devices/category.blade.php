@@ -1,57 +1,70 @@
 @extends('layouts.public')
 
-@section('title', $category->name . ' - Fixlo')
+@section('title', $category->name . ' - Katalog Fixlo')
 
 @section('content')
-<div class="bg-white border-b border-gray-100 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center space-x-2 text-sm text-gray-500 mb-4">
-            <a href="/devices" class="hover:text-blue-600">Devices</a>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+    <div class="space-y-3">
+        <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs sm:text-sm text-slate-600 font-medium">
+            <a href="{{ route('devices.index') }}" class="hover:text-blue-600">Perangkat</a>
             <span>/</span>
-            <span class="text-gray-900 font-medium">{{ $category->name }}</span>
-        </div>
-        <h1 class="text-3xl font-bold text-gray-900">{{ $category->name }}</h1>
-        <p class="mt-2 text-gray-600">{{ $category->description ?? 'Browse all ' . strtolower($category->name) . ' devices available for repair guides and troubleshooting.' }}</p>
+            <span class="text-slate-900 font-bold">{{ $category->name }}</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ $category->name }}</h1>
+        <p class="text-slate-700 text-sm sm:text-base max-w-3xl">
+            {{ $category->description ?? 'Daftar perangkat ' . strtolower($category->name) . ' beserta panduan perbaikan dan informasi kerusakannya.' }}
+        </p>
     </div>
-</div>
 
-<div class="py-12 bg-gray-50 flex-grow">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        @if($devices->count() > 0)
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                @foreach($devices as $device)
-                    <a href="/devices/d/{{ $device->slug }}" class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-100 transition-all flex flex-col group">
-                        <div class="aspect-video bg-gray-100 rounded-xl mb-4 flex items-center justify-center text-gray-400 group-hover:bg-blue-50 transition-colors">
-                            <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                            </svg>
+    @if($brands->isNotEmpty())
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('devices.category', $category->slug) }}" class="px-3.5 py-2 rounded-lg text-xs font-bold border {{ !request('brand') ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:border-blue-500' }}">
+                Semua Merek
+            </a>
+            @foreach($brands as $brand)
+                <a href="{{ route('devices.category', ['category_slug' => $category->slug, 'brand' => $brand->id]) }}" class="px-3.5 py-2 rounded-lg text-xs font-bold border {{ (string) request('brand') === (string) $brand->id ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:border-blue-500' }}">
+                    {{ $brand->name }}
+                </a>
+            @endforeach
+        </div>
+    @endif
+
+    @if($devices->isNotEmpty())
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            @foreach($devices as $device)
+                @php
+                    $score = $device->overallRepairabilityScore();
+                    $imgUrl = \App\Support\MediaStorage::url($device->image);
+                @endphp
+                <a href="{{ route('devices.show', $device->slug) }}" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-500 transition-colors flex flex-col justify-between group">
+                    <div>
+                        <div class="aspect-video bg-slate-100 rounded-xl mb-4 overflow-hidden flex items-center justify-center border border-slate-200/70">
+                            @if($imgUrl)
+                                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="180" loading="lazy" class="w-full h-full object-cover">
+                            @else
+                                <span class="text-xs font-bold text-slate-600">{{ $device->model_number ?? $category->name }}</span>
+                            @endif
                         </div>
-                        <div class="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">{{ $device->brand->name }}</div>
-                        <h2 class="text-lg font-bold text-gray-900 leading-tight group-hover:text-blue-600 transition-colors">{{ $device->name }}</h2>
-                        <div class="mt-auto pt-4 flex items-center justify-between">
-                            <span class="text-sm text-gray-500">{{ $device->release_year ?? 'Unknown Year' }}</span>
-                            <span class="text-blue-600">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </span>
-                        </div>
-                    </a>
-                @endforeach
-            </div>
-            <div class="mt-8">
-                {{ $devices->links() }}
-            </div>
-        @else
-            <div class="text-center py-12 bg-white rounded-2xl border border-gray-100">
-                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <h3 class="mt-4 text-lg font-medium text-gray-900">No devices found</h3>
-                <p class="mt-2 text-gray-500">We don't have any devices in this category yet.</p>
-            </div>
-        @endif
-    </div>
+                        <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">{{ $device->brand?->name ?? 'Merek' }}</div>
+                        <h2 class="text-lg font-bold text-slate-900 leading-tight group-hover:text-blue-600 transition-colors">{{ $device->name }}</h2>
+                        <p class="text-xs text-slate-600 mt-1">Model {{ $device->model_number ?? '-' }} / Rilis {{ $device->release_year ?? '-' }}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-600 font-medium">Kemudahan Servis</span>
+                        <span class="font-bold text-blue-700">{{ $score !== null ? number_format($score, 1) . ' / 10' : 'Info dasar' }}</span>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+        <div class="mt-6">
+            {{ $devices->links() }}
+        </div>
+    @else
+        <div class="text-center py-12 bg-white rounded-2xl border border-slate-200 space-y-2">
+            <h2 class="text-lg font-bold text-slate-900">Perangkat belum tersedia</h2>
+            <p class="text-sm text-slate-600">Belum ada model yang cocok untuk filter kategori ini.</p>
+            <a href="{{ route('devices.index') }}" class="inline-block mt-2 text-sm font-bold text-blue-600 hover:underline">Kembali ke katalog perangkat</a>
+        </div>
+    @endif
 </div>
 @endsection
-

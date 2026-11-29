@@ -1,52 +1,83 @@
 @extends('layouts.admin')
-@section('title', 'Create Service Centers - Admin')
+@section('title', 'Tambah Service Center - Admin')
 @section('content')
 <div class="mb-6 flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-gray-900">Create Service Centers</h1>
-    <a href="{{ route('admin.service-centers.index') }}" class="text-sm text-gray-500 hover:text-blue-600">Back to list</a>
+    <h1 class="text-2xl font-bold text-slate-900">Tambah Service Center</h1>
+    <a href="{{ route('admin.service-centers.index') }}" class="text-sm font-medium text-slate-600 hover:text-blue-600">Kembali ke daftar</a>
 </div>
-<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-    <form action="{{ route('admin.service-centers.store') }}" method="POST">
+<div class="bg-white rounded-xl border border-slate-200 p-6 max-w-3xl">
+    <form action="{{ route('admin.service-centers.store') }}" method="POST" class="space-y-4">
         @csrf
-        <div class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div>
-        <label class="block text-sm font-medium text-gray-700">Brand (Required)</label>
-        <select name="brand_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
-            <option value="">-- Pilih Brand --</option>
-            @foreach($brands as $brand)
-                <option value="{{ $brand->id }}" {{ old('brand_id') == $brand->id ? 'selected' : '' }}>{{ $brand->name }}</option>
-            @endforeach
-        </select>
-    </div>
-    <div>
-        <label class="block text-sm font-medium text-gray-700">Type (Required)</label>
-        <select name="type" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
-            <option value="">-- Pilih Tipe --</option>
-            <option value="official" {{ old('type') == 'official' ? 'selected' : '' }}>Official Service Center</option>
-            <option value="authorized" {{ old('type') == 'authorized' ? 'selected' : '' }}>Authorized Service Provider</option>
-        </select>
-    </div>
-</div>
-<div>
-                <label class="block text-sm font-medium text-gray-700">Center Name</label>
-                <input type="text" name="name" value="{{ old('name') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="brand_id" class="block text-sm font-semibold text-slate-700">Merek</label>
+                <select id="brand_id" name="brand_id" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <option value="">Pilih Merek</option>
+                    @foreach($brands as $brand)
+                        <option value="{{ $brand->id }}" {{ old('brand_id') == $brand->id ? 'selected' : '' }}>{{ $brand->name }}</option>
+                    @endforeach
+                </select>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">Address</label>
-                <textarea name="address" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" rows="3">{{ old('address') }}</textarea>
+                <label for="type" class="block text-sm font-semibold text-slate-700">Status Layanan</label>
+                <select id="type" name="type" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <option value="official" {{ old('type', 'official') === 'official' ? 'selected' : '' }}>Resmi (Official Service Center)</option>
+                    <option value="authorized" {{ old('type') === 'authorized' ? 'selected' : '' }}>Authorized Service Provider</option>
+                </select>
+            </div>
+        </div>
+        <div>
+            <label for="name" class="block text-sm font-semibold text-slate-700">Nama Service Center</label>
+            <input id="name" type="text" name="name" value="{{ old('name') }}" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        </div>
+        <div>
+            <label for="address" class="block text-sm font-semibold text-slate-700">Alamat Lengkap</label>
+            <textarea id="address" name="address" rows="2" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('address') }}</textarea>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+                <label for="city" class="block text-sm font-semibold text-slate-700">Kota / Kabupaten</label>
+                <input id="city" type="text" name="city" value="{{ old('city') }}" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">City</label>
-                <input type="text" name="city" value="{{ old('city') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <label for="province" class="block text-sm font-semibold text-slate-700">Provinsi</label>
+                <input id="province" type="text" name="province" value="{{ old('province') }}" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700">Phone</label>
-                <input type="text" name="phone" value="{{ old('phone') }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <label for="phone" class="block text-sm font-semibold text-slate-700">Telepon</label>
+                <input id="phone" type="text" name="phone" value="{{ old('phone') }}" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
             </div>
-            <div class="pt-4">
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Save Service Centers</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="latitude" class="block text-sm font-semibold text-slate-700">Latitude (Koordinat Peta)</label>
+                <input id="latitude" type="number" step="0.0000001" name="latitude" value="{{ old('latitude') }}" placeholder="-6.2087634" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
             </div>
+            <div>
+                <label for="longitude" class="block text-sm font-semibold text-slate-700">Longitude (Koordinat Peta)</label>
+                <input id="longitude" type="number" step="0.0000001" name="longitude" value="{{ old('longitude') }}" placeholder="106.8455990" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label for="opening_hours_text" class="block text-sm font-semibold text-slate-700">Jam Operasional</label>
+                <input id="opening_hours_text" type="text" name="opening_hours_text" value="{{ old('opening_hours_text') }}" placeholder="Senin - Sabtu: 09:00 - 17:30" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            </div>
+            <div>
+                <label for="verification_source" class="block text-sm font-semibold text-slate-700">Sumber Verifikasi</label>
+                <input id="verification_source" type="text" name="verification_source" value="{{ old('verification_source') }}" placeholder="Situs resmi merek" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            </div>
+        </div>
+        <div>
+            <label for="supported_services" class="block text-sm font-semibold text-slate-700">Layanan yang Didukung</label>
+            <input id="supported_services" type="text" name="supported_services" value="{{ old('supported_services') }}" placeholder="Ganti baterai, layar, perbaikan garansi resmi" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        </div>
+        <div class="flex items-center gap-2">
+            <input id="is_active" type="checkbox" name="is_active" value="1" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+            <label for="is_active" class="text-sm text-slate-700">Aktif di direktori publik</label>
+        </div>
+        <div class="pt-3">
+            <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">Simpan Service Center</button>
         </div>
     </form>
 </div>

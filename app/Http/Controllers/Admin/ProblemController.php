@@ -1,63 +1,83 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
-use Illuminate\Support\Str;
-use App\Models\DeviceCategory;
 
 use App\Http\Controllers\Controller;
+use App\Models\DeviceCategory;
 use App\Models\Problem;
+use App\Support\SlugGenerator;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ProblemController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        $items = Problem::paginate(10);
+        $items = Problem::with('category')->orderBy('name')->paginate(10);
+
         return view('admin.problems.index', compact('items'));
     }
 
-    public function create()
+    public function create(): View
     {
-        $categories = DeviceCategory::all();
+        $categories = DeviceCategory::orderBy('name')->get();
+
         return view('admin.problems.create', compact('categories'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        $data = $request->all();
-        if (empty($data['slug'])) {
-            $data['slug'] = Str::slug($request->name ?? $request->title ?? uniqid());
-        }
-        Problem::create($data);
-        return redirect()->route('admin.problems.index')->with('success', 'Created successfully.');
+        $validated = $request->validate([
+            'device_category_id' => ['nullable', 'exists:device_categories,id'],
+            'name' => ['required', 'string', 'max:255'],
+            'short_description' => ['nullable', 'string'],
+            'severity_default' => ['nullable', 'in:low,medium,high'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $validated['slug'] = SlugGenerator::unique(Problem::class, $validated['name']);
+        $validated['is_active'] = $request->boolean('is_active', true);
+
+        Problem::create($validated);
+
+        return redirect()->route('admin.problems.index')->with('success', 'Masalah perangkat berhasil ditambahkan.');
     }
 
-    public function show($id)
+    public function edit(int $id): View
     {
-        //
-    }
+        $item = Problem::findOrFail($id);
+        $categories = DeviceCategory::orderBy('name')->get();
 
-    public function edit($id)
-    {
-        $item = \App\Models\Problem::findOrFail($id);
-        $categories = DeviceCategory::all();
         return view('admin.problems.edit', compact('item', 'categories'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id): RedirectResponse
     {
         $item = Problem::findOrFail($id);
-        $data = $request->all();
-        if (empty($data['slug']) && ($request->filled('name') || $request->filled('title'))) {
-            $data['slug'] = Str::slug($request->name ?? $request->title);
-        }
-        $item->update($data);
-        return redirect()->route('admin.problems.index')->with('success', 'Updated successfully.');
+
+        $validated = $request->validate([
+            'device_category_id' => ['nullable', 'exists:device_categories,id'],
+            'name' => ['required', 'string', 'max:255'],
+            'slug' => ['nullable', 'string', 'max:255'],
+            'short_description' => ['nullable', 'string'],
+            'severity_default' => ['nullable', 'in:low,medium,high'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $slugSource = ! empty($validated['slug']) ? $validated['slug'] : $validated['name'];
+        $validated['slug'] = SlugGenerator::unique(Problem::class, $slugSource, $item->id);
+        $validated['is_active'] = $request->boolean('is_active');
+
+        $item->update($validated);
+
+        return redirect()->route('admin.problems.index')->with('success', 'Masalah perangkat berhasil diperbarui.');
     }
 
-    public function destroy($id)
+    public function destroy(int $id): RedirectResponse
     {
         Problem::findOrFail($id)->delete();
-        return back()->with('success', 'Deleted successfully.');
+
+        return back()->with('success', 'Masalah perangkat berhasil dihapus.');
     }
 }

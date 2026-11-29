@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Problem extends Model
 {
@@ -34,5 +35,15 @@ class Problem extends Model
         return $this->belongsToMany(Device::class, 'device_problems')
             ->withPivot('aliases', 'is_active')
             ->withTimestamps();
+    }
+
+    public function repairGuides(): HasMany
+    {
+        return $this->hasMany(RepairGuide::class);
+    }
+
+    public function troubleshootingFlows(): HasMany
+    {
+        return $this->hasMany(TroubleshootingFlow::class);
     }
 }

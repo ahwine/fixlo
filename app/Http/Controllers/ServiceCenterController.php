@@ -2,35 +2,55 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ServiceCenter;
+use App\Models\Brand;
+use App\Services\ServiceCenterService;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\View\View;
 
 class ServiceCenterController extends Controller
 {
-    public function index(Request $request)
-    {
-        $query = ServiceCenter::with('brand')->where('is_active', true);
-        
-        if ($request->filled('q')) {
-            $q = $request->query('q');
-            $query->where(function($sub) use ($q) {
-                $sub->where('city', 'like', "%{$q}%")
-                    ->orWhere('address', 'like', "%{$q}%")
-                    ->orWhere('name', 'like', "%{$q}%");
-            });
-        }
+    public function __construct(
+        private ServiceCenterService $serviceCenterService,
+    ) {}
 
-        if ($request->filled('brand')) {
-            $query->where('brand_id', $request->query('brand'));
-        }
-        
-        if ($request->filled('type')) {
-            $query->where('type', $request->query('type'));
-        }
-        
-        $centers = $query->paginate(20);
-        $brands = \App\Models\Brand::where('is_active', true)->orderBy('name')->get();
-        
-        return view('service-centers.index', compact('centers', 'brands'));
+    public function index(Request $request): View
+    {
+        $filters = [
+            'q' => $request->query('q'),
+            'brand' => $request->query('brand'),
+            'type' => $request->query('type'),
+            'lat' => $request->query('lat'),
+            'lng' => $request->query('lng'),
+        ];
+
+        $allCenters = $this->serviceCenterService->search($filters);
+        $mapMarkers = $this->serviceCenterService->toMapMarkers($allCenters);
+
+        $perPage = 12;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $pagedItems = $allCenters->slice(($currentPage - 1) * $perPage, $perPage)->values();
+
+        $centers = new LengthAwarePaginator(
+            $pagedItems,
+            $allCenters->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => $request->url(),
+                'query' => $request->query(),
+            ]
+        );
+
+        $brands = Brand::where('is_active', true)->orderBy('name')->get();
+        $hasUserCoords = is_numeric($filters['lat']) && is_numeric($filters['lng']);
+
+        return view('service-centers.index', [
+            'centers' => $centers,
+            'brands' => $brands,
+            'mapMarkers' => $mapMarkers,
+            'hasUserCoords' => $hasUserCoords,
+            'serviceCenterService' => $this->serviceCenterService,
+        ]);
     }
 }

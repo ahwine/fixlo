@@ -5,8 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class RepairGuide extends Model
 {
@@ -51,5 +51,17 @@ class RepairGuide extends Model
     {
         return $this->belongsToMany(Part::class, 'guide_parts')
             ->withPivot('quantity', 'required', 'notes');
+    }
+
+    public function savedByUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'saved_guides')
+            ->withPivot('created_at');
+    }
+
+    public function troubleshootingResults(): BelongsToMany
+    {
+        return $this->belongsToMany(TroubleshootingResult::class, 'troubleshooting_result_guides')
+            ->withPivot('priority');
     }
 }

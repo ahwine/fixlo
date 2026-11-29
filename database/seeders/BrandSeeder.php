@@ -2,16 +2,24 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Brand;
 use Illuminate\Database\Seeder;
 
 class BrandSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        $brands = [
+            ['name' => 'Apple', 'slug' => 'apple', 'website_url' => 'https://www.apple.com/id', 'is_active' => true],
+            ['name' => 'Samsung', 'slug' => 'samsung', 'website_url' => 'https://www.samsung.com/id', 'is_active' => true],
+            ['name' => 'Xiaomi', 'slug' => 'xiaomi', 'website_url' => 'https://www.mi.co.id', 'is_active' => true],
+            ['name' => 'Realme', 'slug' => 'realme', 'website_url' => 'https://www.realme.com/id', 'is_active' => true],
+            ['name' => 'ASUS', 'slug' => 'asus', 'website_url' => 'https://www.asus.com/id', 'is_active' => true],
+            ['name' => 'Lenovo', 'slug' => 'lenovo', 'website_url' => 'https://www.lenovo.com/id/in', 'is_active' => true],
+        ];
+
+        foreach ($brands as $brand) {
+            Brand::updateOrCreate(['slug' => $brand['slug']], $brand);
+        }
     }
 }

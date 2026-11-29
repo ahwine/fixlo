@@ -1,58 +1,70 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Fixlo - Panduan Servis & Diagnosa Gadget
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Fixlo adalah aplikasi web berbasis Laravel untuk membantu pengguna memahami kerusakan gadget (saat ini berfokus pada **handphone, tablet, dan laptop**, dengan struktur katalog yang siap dikembangkan ke kategori perangkat lain), mengikuti diagnosa interaktif, membaca panduan perbaikan langkah demi langkah ala iFixit, dan menemukan service center resmi terdekat.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Katalog Perangkat & Skor Kemudahan Servis:** Jelajahi berdasarkan kategori, merek, nomor model, spesifikasi, masalah umum, dan rincian skor kemudahan perbaikan per komponen.
+- **Diagnosa Kerusakan Terpandu:** Alur pertanyaan bertahap dengan pelacakan jawaban, tombol kembali/ulangi, dan evaluasi bobot deterministik menuju kemungkinan penyebab serta estimasi biaya.
+- **Panduan Servis Mandiri:** Daftar perkakas dan suku cadang interaktif, persiapan awal, peringatan keselamatan, langkah bernomor dengan progres pengerjaan, serta bagian service center resmi di akhir panduan.
+- **Peta Service Center Resmi & Authorized:** Filter merek/kota/jenis layanan, peta interaktif Leaflet + OpenStreetMap, deteksi lokasi browser dengan pengurutan jarak Haversine, serta metadata verifikasi.
+- **Akun Pengguna & Panel Admin:** Simpan panduan favorit, catat riwayat diagnosa/servis, dan kelola seluruh master data beserta langkah panduan, perkakas, suku cadang, pertanyaan diagnosa, dan skor perangkat dari `/admin`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Persiapan & Instalasi (Kompatibel Windows & Linux)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Prasyarat
+- PHP `>= 8.3` dengan ekstensi `pdo_mysql`, `mysqli`, `mbstring`, `openssl`, `fileinfo` aktif di `php.ini`
+- Composer
+- Node.js & npm
+- MySQL / MariaDB (misalnya XAMPP, Laragon, Laravel Herd, atau MySQL/MariaDB native)
 
-## Learning Laravel
+### Mengatasi Error `could not find driver (Connection: mysql)`
+Error ini muncul jika ekstensi `pdo_mysql` belum aktif di file `php.ini` PHP yang sedang menjalankan `php artisan`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Di Windows (Laragon / XAMPP / PHP CLI):**
+  1. Buka file `php.ini` (cek lokasinya lewat perintah `php --ini`).
+  2. Hapus tanda titik koma (`;`) pada baris:
+     ```ini
+     extension=pdo_mysql
+     extension=mysqli
+     extension=fileinfo
+     ```
+  3. Pastikan layanan MySQL sudah berjalan di Laragon/XAMPP Control Panel.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Di Linux:**
+  1. Cek lokasi `php.ini` dengan `php --ini` (misalnya `/etc/php/php.ini`).
+  2. Aktifkan `extension=pdo_mysql` dan `extension=mysqli` di `php.ini` (misalnya hapus tanda `;` pada kedua baris tersebut), lalu jalankan `php artisan serve` seperti biasa.
+  3. Jika belum mengubah `/etc/php/php.ini`, perlu diingat bahwa `php -d extension=pdo_mysql artisan serve` tidak meneruskan flag `-d` ke proses worker `php -S`. Jalankan server langsung dengan:
+     ```bash
+     php -d extension=pdo_mysql -S 127.0.0.1:8000 -t public
+     ```
+  4. Pastikan service MySQL/MariaDB berjalan (misalnya XAMPP `/opt/lampp/lampp startmysql` atau `systemctl start mariadb`).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Langkah Setup Proyek
 
-## Agentic Development
+1. **Instal dependensi backend & frontend:**
+   ```bash
+   composer install
+   npm install
+   ```
+2. **Siapkan `.env` dan application key:**
+   ```bash
+   php -r "file_exists('.env') || copy('.env.example', '.env');"
+   php artisan key:generate
+   ```
+3. **Buat database MySQL bernama `fixlo`** dan sesuaikan kredensial di `.env` (`DB_CONNECTION=mysql`, `DB_DATABASE=fixlo`, `DB_USERNAME=root`, `DB_PASSWORD=`).
+4. **Jalankan migrasi, seeder data gadget, dan build aset:**
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   npm run build
+   ```
+5. **Jalankan server pengembangan:**
+   - Terminal 1: `php artisan serve`
+   - Terminal 2: `npm run dev`
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+> **Catatan gambar di Windows:** Selain `php artisan storage:link`, Fixlo juga menyediakan route `/media/{path}` sehingga gambar yang diunggah melalui Admin tetap tampil normal meskipun sistem Windows tidak mengizinkan pembuatan symlink.
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Akun Demo Default (dari Seeder)
+- **Admin:** `admin@fixlo.test` / password: `password`
+- **Pengguna Biasa:** `user@fixlo.test` / password: `password`
