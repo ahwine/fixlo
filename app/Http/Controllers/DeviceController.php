@@ -8,11 +8,16 @@ use App\Models\DeviceCategory;
 use App\Models\Problem;
 use App\Models\RepairGuide;
 use App\Models\TroubleshootingFlow;
+use App\Services\ServiceCenterService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DeviceController extends Controller
 {
+    public function __construct(
+        private ServiceCenterService $serviceCenterService,
+    ) {}
+
     public function index(): View
     {
         $categories = DeviceCategory::where('is_active', true)
@@ -83,8 +88,9 @@ class DeviceController extends Controller
 
         $guides = RepairGuide::where('status', 'published')
             ->where('device_id', $device->id)
-            ->with(['problem'])
+            ->with(['problem', 'author'])
             ->withCount('steps')
+            ->latest()
             ->get();
 
         $flows = TroubleshootingFlow::where('status', 'published')
@@ -101,7 +107,10 @@ class DeviceController extends Controller
             ->keyBy('problem_id');
 
         $overallScore = $device->overallRepairabilityScore();
+        $serviceCenters = $device->brand_id
+            ? $this->serviceCenterService->search(['brand' => $device->brand_id])->take(3)
+            : collect();
 
-        return view('devices.show', compact('device', 'problems', 'guides', 'flows', 'overallScore'));
+        return view('devices.show', compact('device', 'problems', 'guides', 'flows', 'overallScore', 'serviceCenters'));
     }
 }
