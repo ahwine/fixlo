@@ -11,15 +11,12 @@ class DeviceSeeder extends Seeder
 {
     public function run(): void
     {
-        $hp = DeviceCategory::where('slug', 'handphone')->firstOrFail();
-        $tablet = DeviceCategory::where('slug', 'tablet')->firstOrFail();
-        $laptop = DeviceCategory::where('slug', 'laptop')->firstOrFail();
-
+        $categories = DeviceCategory::pluck('id', 'slug');
         $brands = Brand::pluck('id', 'slug');
 
         $devices = [
             [
-                'device_category_id' => $hp->id,
+                'device_category_id' => $categories['handphone'],
                 'brand_id' => $brands['apple'],
                 'name' => 'iPhone 13',
                 'slug' => 'iphone-13',
@@ -35,7 +32,7 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $hp->id,
+                'device_category_id' => $categories['handphone'],
                 'brand_id' => $brands['samsung'],
                 'name' => 'Samsung Galaxy A54 5G',
                 'slug' => 'samsung-galaxy-a54-5g',
@@ -51,7 +48,7 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $hp->id,
+                'device_category_id' => $categories['handphone'],
                 'brand_id' => $brands['xiaomi'],
                 'name' => 'Xiaomi Redmi Note 12',
                 'slug' => 'xiaomi-redmi-note-12',
@@ -67,13 +64,13 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $hp->id,
+                'device_category_id' => $categories['handphone'],
                 'brand_id' => $brands['realme'],
                 'name' => 'Realme 3',
                 'slug' => 'realme-3',
                 'model_number' => 'RMX1825',
                 'release_year' => 2019,
-                'description' => 'Smartphone dengan penutup belakang polikarbonat klip (tanpa lem kuat) dan tab penarik baterai sehingga mudah dibuka untuk pemula.',
+                'description' => 'Smartphone dengan penutup belakang polikarbonat klip dan tab penarik baterai sehingga mudah dibuka untuk pemula.',
                 'specifications' => [
                     'Layar' => '6,22 inci IPS LCD',
                     'Baterai' => '4.230 mAh (dengan pull-tab)',
@@ -83,7 +80,7 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $tablet->id,
+                'device_category_id' => $categories['tablet'],
                 'brand_id' => $brands['apple'],
                 'name' => 'iPad Air Generasi 5',
                 'slug' => 'ipad-air-5',
@@ -99,7 +96,7 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $tablet->id,
+                'device_category_id' => $categories['tablet'],
                 'brand_id' => $brands['samsung'],
                 'name' => 'Samsung Galaxy Tab S9 FE',
                 'slug' => 'samsung-galaxy-tab-s9-fe',
@@ -115,7 +112,7 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $tablet->id,
+                'device_category_id' => $categories['tablet'],
                 'brand_id' => $brands['xiaomi'],
                 'name' => 'Xiaomi Pad 6',
                 'slug' => 'xiaomi-pad-6',
@@ -131,7 +128,7 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $laptop->id,
+                'device_category_id' => $categories['laptop'],
                 'brand_id' => $brands['asus'],
                 'name' => 'ASUS VivoBook 14',
                 'slug' => 'asus-vivobook-14-a1404',
@@ -147,7 +144,7 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $laptop->id,
+                'device_category_id' => $categories['laptop'],
                 'brand_id' => $brands['lenovo'],
                 'name' => 'Lenovo ThinkPad X1 Carbon Gen 10',
                 'slug' => 'lenovo-thinkpad-x1-carbon-gen-10',
@@ -163,18 +160,66 @@ class DeviceSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $laptop->id,
+                'device_category_id' => $categories['mac'],
                 'brand_id' => $brands['apple'],
                 'name' => 'MacBook Air M1',
                 'slug' => 'macbook-air-m1-a2337',
                 'model_number' => 'A2337',
                 'release_year' => 2020,
-                'description' => 'Laptop tanpa kipas (fanless) dengan penutup bawah baut Pentalobe. Baterai menggunakan strip perekat tarik sehingga cukup mudah diganti.',
+                'description' => 'MacBook tanpa kipas dengan penutup bawah baut Pentalobe. Baterai menggunakan strip perekat tarik sehingga cukup mudah diganti.',
                 'specifications' => [
                     'Layar' => '13,3 inci Retina IPS',
                     'Baterai' => '49,9 Wh dengan adhesive pull-tabs',
                     'Pendinginan' => 'Pasif tanpa kipas',
                     'Port' => '2x Thunderbolt / USB-C modular',
+                ],
+                'is_active' => true,
+            ],
+            [
+                'device_category_id' => $categories['pc'],
+                'brand_id' => $brands['msi'],
+                'name' => 'MSI MAG Infinite S3 Desktop PC',
+                'slug' => 'msi-mag-infinite-s3',
+                'model_number' => 'MAG-S3-13',
+                'release_year' => 2023,
+                'description' => 'PC desktop kompak dengan panel samping yang mudah dilepas untuk pembersihan debu, ganti pasta termal prosesor, dan upgrade RAM/SSD.',
+                'specifications' => [
+                    'Form Factor' => 'Mid-Compact Desktop ATX/mATX',
+                    'RAM' => '2x Slot DDR5 U-DIMM (upgradeable)',
+                    'Penyimpanan' => 'M.2 NVMe + 2,5 inci SATA',
+                    'Pendinginan' => 'Air cooler + kipas casing belakang',
+                ],
+                'is_active' => true,
+            ],
+            [
+                'device_category_id' => $categories['console'],
+                'brand_id' => $brands['sony'],
+                'name' => 'PlayStation 5 (Standard)',
+                'slug' => 'sony-playstation-5',
+                'model_number' => 'CFI-1218A',
+                'release_year' => 2022,
+                'description' => 'Konsol game dengan penutup samping snap-on tanpa baut untuk akses cepat ke lubang penyedot debu, kipas pendingin, dan slot ekspansi SSD M.2.',
+                'specifications' => [
+                    'Penyimpanan' => '825 GB SSD + Slot Ekspansi M.2 NVMe',
+                    'Pendingin' => 'Kipas besar 120 mm + Liquid Metal',
+                    'Akses Debu' => 'Penutup samping lepas-pasang tanpa alat',
+                    'Baut Kipas' => 'Torx Security T8',
+                ],
+                'is_active' => true,
+            ],
+            [
+                'device_category_id' => $categories['console'],
+                'brand_id' => $brands['nintendo'],
+                'name' => 'Nintendo Switch OLED',
+                'slug' => 'nintendo-switch-oled',
+                'model_number' => 'HEG-001',
+                'release_year' => 2021,
+                'description' => 'Konsol genggam layar OLED 7 inci. Analog Joy-Con, baterai, dan slot microSD bersifat modular sehingga mudah diganti.',
+                'specifications' => [
+                    'Layar' => '7 inci OLED',
+                    'Baterai' => '4.310 mAh Li-Ion',
+                    'Kontroler' => 'Joy-Con modular (sering perlu ganti analog)',
+                    'Baut' => 'Tri-point Y00 & Phillips #000',
                 ],
                 'is_active' => true,
             ],

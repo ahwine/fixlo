@@ -19,12 +19,17 @@ class AccountController extends Controller
             ->with(['device.brand', 'problem'])
             ->get();
 
+        $authoredGuides = $user->authoredGuides()
+            ->with(['device.brand', 'device.category'])
+            ->withCount('steps')
+            ->get();
+
         $repairHistories = $user->repairHistories()
             ->with(['device', 'problem', 'repairGuide', 'troubleshootingResult.flow'])
             ->take(10)
             ->get();
 
-        return view('dashboard', compact('savedGuides', 'repairHistories'));
+        return view('dashboard', compact('savedGuides', 'authoredGuides', 'repairHistories'));
     }
 
     public function toggleSavedGuide(RepairGuide $guide): RedirectResponse

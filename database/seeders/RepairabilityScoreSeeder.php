@@ -59,6 +59,19 @@ class RepairabilityScoreSeeder extends Seeder
                 ['component_name' => 'Port USB-C', 'score' => 8.5, 'reason' => 'Papan port Thunderbolt modular dan mudah diganti.'],
                 ['component_name' => 'SSD & RAM', 'score' => 1.0, 'reason' => 'Terintegrasi dengan chip M1 pada logic board.'],
             ],
+            'msi-mag-infinite-s3' => [
+                ['component_name' => 'RAM & SSD', 'score' => 9.5, 'reason' => 'Panel samping standar desktop, semua slot mudah dijangkau.'],
+                ['component_name' => 'Pendingin CPU & Pasta Termal', 'score' => 9.0, 'reason' => 'Dudukan heatsink standar dan ruang kerja cukup lega.'],
+            ],
+            'sony-playstation-5' => [
+                ['component_name' => 'Pembersihan Debu & Kipas', 'score' => 8.5, 'reason' => 'Penutup samping bisa dilepas tanpa alat dan tersedia lubang vakum debu khusus.'],
+                ['component_name' => 'Slot SSD M.2', 'score' => 9.5, 'reason' => 'Cukup lepas satu baut penutup slot ekspansi.'],
+                ['component_name' => 'Motherboard & Liquid Metal', 'score' => 3.5, 'reason' => 'Pembongkaran penuh butuh banyak sekrup dan kehati-hatian pada liquid metal.'],
+            ],
+            'nintendo-switch-oled' => [
+                ['component_name' => 'Analog Joy-Con', 'score' => 8.0, 'reason' => 'Modul analog terpasang dengan baut tanpa solder.'],
+                ['component_name' => 'Baterai', 'score' => 7.0, 'reason' => 'Akses dari penutup belakang, namun perekat baterai agak kuat.'],
+            ],
         ];
 
         foreach ($scoresBySlug as $slug => $items) {

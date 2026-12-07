@@ -15,6 +15,8 @@ class RepairGuide extends Model
     protected $fillable = [
         'device_id',
         'problem_id',
+        'user_id',
+        'is_community',
         'title',
         'slug',
         'summary',
@@ -23,8 +25,19 @@ class RepairGuide extends Model
         'risk_level',
         'prerequisites',
         'warnings',
+        'moderation_notes',
         'status',
     ];
+
+    protected $casts = [
+        'is_community' => 'boolean',
+        'estimated_minutes' => 'integer',
+    ];
+
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     public function device(): BelongsTo
     {

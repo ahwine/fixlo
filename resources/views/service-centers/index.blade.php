@@ -129,6 +129,12 @@
                         {{ $center->address }}, {{ $center->city }}{{ $center->province ? ', ' . $center->province : '' }}
                     </p>
 
+                    @if($center->supported_services)
+                        <p class="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5">
+                            Layanan: {{ $center->supported_services }}
+                        </p>
+                    @endif
+
                     <p class="text-xs text-slate-600">{{ $hoursText }}</p>
 
                     @if($center->verification_source)

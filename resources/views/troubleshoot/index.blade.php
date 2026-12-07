@@ -5,8 +5,9 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
     <div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Diagnosa Kerusakan Terpandu</h1>
-        <p class="mt-2 text-slate-700 text-sm sm:text-base">Pilih gejala atau alur diagnosa di bawah ini untuk mengidentifikasi kemungkinan penyebab kerusakan gadgetmu.</p>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">Cek Gejala Cepat</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Cek Gejala Kerusakan Gadget</h1>
+        <p class="mt-2 text-slate-700 text-sm sm:text-base max-w-3xl">Jawab 2 sampai 3 pertanyaan singkat untuk melihat apakah kerusakan aman diperbaiki sendiri lewat Panduan Servis atau lebih aman dibawa ke Service Center Resmi.</p>
     </div>
 
     <form action="{{ route('troubleshoot.index') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-white p-4 rounded-2xl border border-slate-200">

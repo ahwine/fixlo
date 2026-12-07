@@ -13,15 +13,25 @@ use App\Support\MediaStorage;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class RepairGuideController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $items = RepairGuide::with(['device', 'problem'])->withCount('steps')->latest()->paginate(10);
+        $statusFilter = $request->query('status');
 
-        return view('admin.guides.index', compact('items'));
+        $query = RepairGuide::with(['device', 'problem', 'author'])->withCount('steps');
+
+        if (in_array($statusFilter, ['pending', 'published', 'draft', 'rejected', 'archived'], true)) {
+            $query->where('status', $statusFilter);
+        }
+
+        $items = $query->latest()->paginate(10)->withQueryString();
+        $pendingCount = RepairGuide::where('status', 'pending')->count();
+
+        return view('admin.guides.index', compact('items', 'statusFilter', 'pendingCount'));
     }
 
     public function create(): View
@@ -44,10 +54,12 @@ class RepairGuideController extends Controller
             'risk_level' => ['required', 'in:low,medium,high'],
             'prerequisites' => ['nullable', 'string'],
             'warnings' => ['nullable', 'string'],
-            'status' => ['required', 'in:draft,published,archived'],
+            'status' => ['required', 'in:draft,pending,published,rejected,archived'],
         ]);
 
         $validated['slug'] = SlugGenerator::unique(RepairGuide::class, $validated['title']);
+        $validated['user_id'] = Auth::id();
+        $validated['is_community'] = false;
 
         $guide = RepairGuide::create($validated);
 
@@ -56,7 +68,7 @@ class RepairGuideController extends Controller
 
     public function edit(int $id): View
     {
-        $item = RepairGuide::with(['steps', 'tools', 'parts'])->findOrFail($id);
+        $item = RepairGuide::with(['steps', 'tools', 'parts', 'author'])->findOrFail($id);
         $devices = Device::orderBy('name')->get();
         $problems = Problem::orderBy('name')->get();
         $tools = Tool::orderBy('name')->get();
@@ -80,7 +92,8 @@ class RepairGuideController extends Controller
             'risk_level' => ['required', 'in:low,medium,high'],
             'prerequisites' => ['nullable', 'string'],
             'warnings' => ['nullable', 'string'],
-            'status' => ['required', 'in:draft,published,archived'],
+            'moderation_notes' => ['nullable', 'string'],
+            'status' => ['required', 'in:draft,pending,published,rejected,archived'],
         ]);
 
         $slugSource = ! empty($validated['slug']) ? $validated['slug'] : $validated['title'];
@@ -89,6 +102,32 @@ class RepairGuideController extends Controller
         $item->update($validated);
 
         return redirect()->route('admin.guides.edit', $item->id)->with('success', 'Panduan servis berhasil diperbarui.');
+    }
+
+    public function approve(int $id): RedirectResponse
+    {
+        $guide = RepairGuide::findOrFail($id);
+        $guide->update([
+            'status' => 'published',
+            'moderation_notes' => null,
+        ]);
+
+        return back()->with('success', 'Panduan "'.$guide->title.'" disetujui dan sekarang tayang di publik.');
+    }
+
+    public function reject(Request $request, int $id): RedirectResponse
+    {
+        $guide = RepairGuide::findOrFail($id);
+        $validated = $request->validate([
+            'moderation_notes' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $guide->update([
+            'status' => 'rejected',
+            'moderation_notes' => $validated['moderation_notes'] ?? 'Perlu dilengkapi langkah atau catatan keselamatan sebelum diterbitkan.',
+        ]);
+
+        return back()->with('success', 'Panduan "'.$guide->title.'" dikembalikan untuk revisi.');
     }
 
     public function destroy(int $id): RedirectResponse
