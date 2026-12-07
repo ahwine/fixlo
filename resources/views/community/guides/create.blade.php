@@ -3,7 +3,8 @@
 @section('title', 'Tulis Panduan Komunitas - Fixlo')
 
 @section('content')
-<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div class="max-w-3xl space-y-6">
 
     <header class="space-y-2">
         <span class="inline-block px-3 py-1 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold">
@@ -105,5 +106,6 @@
         </form>
     </div>
 
+    </div>
 </div>
 @endsection

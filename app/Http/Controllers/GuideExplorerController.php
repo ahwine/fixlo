@@ -113,10 +113,29 @@ class GuideExplorerController extends Controller
 
         $guides = RepairGuide::where('status', 'published')
             ->where('device_id', $device->id)
-            ->with(['problem', 'author'])
+            ->with(['problem', 'author', 'tools'])
             ->withCount('steps')
             ->latest()
             ->get();
+
+        $deviceTools = $guides
+            ->pluck('tools')
+            ->flatten()
+            ->where('is_active', true)
+            ->unique('id')
+            ->values();
+
+        $deviceToolIds = $deviceTools->pluck('id')->all();
+
+        $essentialTools = $deviceTools->take(4);
+        if ($essentialTools->count() < 4) {
+            $fallbackTools = Tool::where('is_active', true)
+                ->whereNotIn('id', $essentialTools->pluck('id'))
+                ->orderBy('id')
+                ->take(4 - $essentialTools->count())
+                ->get();
+            $essentialTools = $essentialTools->concat($fallbackTools);
+        }
 
         $flows = TroubleshootingFlow::where('status', 'published')
             ->where(function ($q) use ($device) {
@@ -142,7 +161,9 @@ class GuideExplorerController extends Controller
             'guides',
             'flows',
             'overallScore',
-            'serviceCenters'
+            'serviceCenters',
+            'essentialTools',
+            'deviceToolIds'
         ));
     }
 
