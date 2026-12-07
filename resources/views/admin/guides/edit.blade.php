@@ -65,6 +65,8 @@
                     <label for="status" class="block text-sm font-semibold text-slate-700">Status</label>
                     <select id="status" name="status" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
                         <option value="published" {{ old('status', $item->status) === 'published' ? 'selected' : '' }}>Terbit (Published)</option>
+                        <option value="pending" {{ old('status', $item->status) === 'pending' ? 'selected' : '' }}>Menunggu Persetujuan (Pending)</option>
+                        <option value="rejected" {{ old('status', $item->status) === 'rejected' ? 'selected' : '' }}>Perlu Revisi (Rejected)</option>
                         <option value="draft" {{ old('status', $item->status) === 'draft' ? 'selected' : '' }}>Draf</option>
                         <option value="archived" {{ old('status', $item->status) === 'archived' ? 'selected' : '' }}>Arsip</option>
                     </select>

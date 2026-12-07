@@ -13,19 +13,37 @@ class DeviceCategorySeeder extends Seeder
             [
                 'name' => 'Handphone',
                 'slug' => 'handphone',
-                'description' => 'Panduan perbaikan baterai, layar, port pengisian daya, dan diagnosa masalah umum smartphone Android maupun iPhone.',
+                'description' => 'Panduan ganti baterai, layar, dan port pengisian untuk smartphone Android maupun iPhone.',
                 'is_active' => true,
             ],
             [
                 'name' => 'Tablet',
                 'slug' => 'tablet',
-                'description' => 'Informasi diagnosa, penggantian baterai, kalibrasi layar sentuh, dan perawatan perangkat tablet.',
+                'description' => 'Panduan perbaikan baterai, layar sentuh, dan port pengisian untuk iPad maupun tablet Android.',
                 'is_active' => true,
             ],
             [
                 'name' => 'Laptop',
                 'slug' => 'laptop',
-                'description' => 'Panduan pembersihan kipas, penggantian pasta termal, baterai, RAM/SSD, dan penanganan overheating laptop.',
+                'description' => 'Panduan pembersihan kipas, penggantian pasta termal, baterai, SSD, dan perawatan laptop Windows.',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'PC',
+                'slug' => 'pc',
+                'description' => 'Panduan perawatan desktop PC, manajemen termal prosesor, PSU, RAM, dan komponen internal.',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Mac',
+                'slug' => 'mac',
+                'description' => 'Panduan servis khusus ekosistem MacBook Air, MacBook Pro, dan iMac dengan obeng Pentalobe.',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Console',
+                'slug' => 'console',
+                'description' => 'Panduan pembersihan debu, perbaikan drift stik, serta penggantian thermal pad konsol game.',
                 'is_active' => true,
             ],
         ];

@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Brand;
-use App\Models\Device;
 use App\Models\DeviceCategory;
 use App\Models\RepairGuide;
 use App\Models\ServiceCenter;
+use App\Models\Tool;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -18,26 +17,48 @@ class HomeController extends Controller
             ->orderBy('id')
             ->get();
 
-        $featuredDevices = Device::where('is_active', true)
-            ->with(['brand', 'category', 'repairabilityScores'])
-            ->latest()
-            ->take(4)
-            ->get();
+        $publishedGuideCounts = RepairGuide::where('status', 'published')
+            ->join('devices', 'devices.id', '=', 'repair_guides.device_id')
+            ->selectRaw('devices.device_category_id, COUNT(repair_guides.id) as total')
+            ->groupBy('devices.device_category_id')
+            ->pluck('total', 'device_category_id');
+
+        $essentialSlugs = [
+            'obeng-phillips-000',
+            'opening-pick-plastik',
+            'spudger-plastik',
+            'isopropil-alkohol-99',
+        ];
+
+        $essentials = Tool::where('is_active', true)
+            ->whereIn('slug', $essentialSlugs)
+            ->withCount(['guides' => fn ($q) => $q->where('status', 'published')])
+            ->get()
+            ->sortBy(fn (Tool $tool) => array_search($tool->slug, $essentialSlugs, true))
+            ->values();
+
+        if ($essentials->isEmpty()) {
+            $essentials = Tool::where('is_active', true)
+                ->withCount(['guides' => fn ($q) => $q->where('status', 'published')])
+                ->take(4)
+                ->get();
+        }
 
         $recentGuides = RepairGuide::where('status', 'published')
-            ->with(['device.brand', 'problem'])
+            ->with(['device.brand', 'device.category', 'problem', 'author'])
             ->withCount('steps')
             ->latest()
             ->take(3)
             ->get();
 
-        $brands = Brand::where('is_active', true)
-            ->withCount(['devices' => fn ($q) => $q->where('is_active', true)])
-            ->orderBy('name')
-            ->get();
-
         $serviceCenterCount = ServiceCenter::where('is_active', true)->count();
 
-        return view('welcome', compact('categories', 'featuredDevices', 'recentGuides', 'brands', 'serviceCenterCount'));
+        return view('welcome', compact(
+            'categories',
+            'publishedGuideCounts',
+            'essentials',
+            'recentGuides',
+            'serviceCenterCount'
+        ));
     }
 }

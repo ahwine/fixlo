@@ -43,4 +43,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(RepairHistory::class)->latest();
     }
+
+    public function authoredGuides(): HasMany
+    {
+        return $this->hasMany(RepairGuide::class, 'user_id')->latest();
+    }
 }

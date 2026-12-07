@@ -18,7 +18,7 @@ class RepairGuideController extends Controller
     public function index(Request $request): View
     {
         $query = RepairGuide::where('status', 'published')
-            ->with(['device.brand', 'device.category', 'problem'])
+            ->with(['device.brand', 'device.category', 'problem', 'author'])
             ->withCount('steps');
 
         if ($request->filled('difficulty')) {
@@ -47,9 +47,15 @@ class RepairGuideController extends Controller
     public function show(string $guide_slug): View
     {
         $guide = RepairGuide::where('slug', $guide_slug)
-            ->where('status', 'published')
-            ->with(['device.brand', 'device.category', 'problem', 'steps', 'tools', 'parts'])
+            ->with(['device.brand', 'device.category', 'problem', 'author', 'steps', 'tools', 'parts'])
             ->firstOrFail();
+
+        $user = Auth::user();
+        $canPreviewUnpublished = $user && ($user->role === 'admin' || $guide->user_id === $user->id);
+
+        if ($guide->status !== 'published' && ! $canPreviewUnpublished) {
+            abort(404);
+        }
 
         $relatedGuides = RepairGuide::where('status', 'published')
             ->where('id', '!=', $guide->id)
@@ -62,10 +68,18 @@ class RepairGuideController extends Controller
             ->search(['brand' => $guide->device?->brand_id])
             ->take(4);
 
-        $isSaved = Auth::check()
-            ? Auth::user()->savedGuides()->where('repair_guide_id', $guide->id)->exists()
+        $isSaved = $user
+            ? $user->savedGuides()->where('repair_guide_id', $guide->id)->exists()
             : false;
 
-        return view('repair-guides.show', compact('guide', 'relatedGuides', 'serviceCenters', 'isSaved'));
+        $canEdit = $user && ($user->role === 'admin' || $guide->user_id === $user->id);
+
+        return view('repair-guides.show', compact(
+            'guide',
+            'relatedGuides',
+            'serviceCenters',
+            'isSaved',
+            'canEdit'
+        ));
     }
 }

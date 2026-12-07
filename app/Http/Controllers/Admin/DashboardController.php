@@ -19,14 +19,22 @@ class DashboardController extends Controller
             'categories' => DeviceCategory::count(),
             'devices' => Device::count(),
             'guides' => RepairGuide::count(),
+            'pending_guides' => RepairGuide::where('status', 'pending')->count(),
             'flows' => TroubleshootingFlow::count(),
             'service_centers' => ServiceCenter::count(),
             'users' => User::count(),
         ];
 
-        $recentDevices = Device::with(['category', 'brand'])->latest()->take(5)->get();
-        $recentGuides = RepairGuide::with('device')->latest()->take(5)->get();
+        $pendingGuides = RepairGuide::where('status', 'pending')
+            ->with(['device', 'author'])
+            ->withCount('steps')
+            ->latest()
+            ->take(5)
+            ->get();
 
-        return view('admin.dashboard', compact('stats', 'recentDevices', 'recentGuides'));
+        $recentDevices = Device::with(['category', 'brand'])->latest()->take(5)->get();
+        $recentGuides = RepairGuide::with(['device', 'author'])->latest()->take(5)->get();
+
+        return view('admin.dashboard', compact('stats', 'pendingGuides', 'recentDevices', 'recentGuides'));
     }
 }
