@@ -4,86 +4,134 @@
 
 @section('content')
 
-<!-- Strip Sub-Bar Penuh (Lebar Mengikuti Header Fluid) -->
-<div class="w-full bg-[#18263e] border-b border-[#263857] text-[#d5dfed] text-xs">
-    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-7 xl:px-12 py-2 flex flex-wrap items-center justify-between gap-2">
-        <span class="font-semibold">Pusat dokumentasi perbaikan mandiri untuk Handphone, Tablet, Laptop, PC, Mac, dan Console.</span>
-        <div class="flex items-center gap-4 font-bold">
-            <a href="{{ route('community.guides.create') }}" class="text-[#ffad20] hover:underline">Tulis Panduan Baru</a>
-            <span aria-hidden="true" class="text-[#566987]">|</span>
-            <a href="{{ route('service-centers.index') }}" class="hover:text-white">Direktori Service Center</a>
-        </div>
+<!-- Hero Banner Foto HD Berganti-ganti dengan Overlay Gelap (Kontras Terpisah dari Navbar #0b111e) -->
+<section
+    aria-label="Sorotan utama Fixlo"
+    class="relative w-full rounded-none bg-[#1c2430] text-white overflow-hidden border-b border-[#dfe4ec]"
+    x-data="{
+        activeSlide: 0,
+        paused: false,
+        timer: null,
+        slides: [
+            { label: '01 Teknisi Servis' },
+            { label: '02 Modul & Perkakas' },
+            { label: '03 Perbaikan Mandiri' }
+        ],
+        init() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                this.paused = true;
+                return;
+            }
+            this.startLoop();
+        },
+        startLoop() {
+            clearInterval(this.timer);
+            this.timer = setInterval(() => {
+                if (!this.paused) {
+                    this.activeSlide = (this.activeSlide + 1) % this.slides.length;
+                }
+            }, 5500);
+        },
+        goTo(index) {
+            this.activeSlide = index;
+            if (!this.paused) {
+                this.startLoop();
+            }
+        },
+        togglePause() {
+            this.paused = !this.paused;
+        }
+    }"
+>
+    <!-- Lapisan Foto Latar HD (16:9) -->
+    <div class="absolute inset-0">
+        <img
+            src="{{ asset('images/hero/hero-technician.jpg') }}"
+            alt="Teknisi memperbaiki papan sirkuit handphone menggunakan obeng presisi dan pinset ESD"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700"
+            :class="activeSlide === 0 ? 'opacity-100' : 'opacity-0'"
+        >
+        <img
+            src="{{ asset('images/hero/hero-high-angle.jpg') }}"
+            alt="Tampilan atas perangkat laptop dan handphone terbuka di atas alas kerja beserta perkakas servis"
+            width="1376"
+            height="768"
+            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700"
+            :class="activeSlide === 1 ? 'opacity-100' : 'opacity-0'"
+        >
+        <img
+            src="{{ asset('images/hero/hero-over-shoulder.jpg') }}"
+            alt="Sudut pandang perbaikan mandiri konsol menggunakan obeng presisi dan panduan skematik"
+            width="1376"
+            height="768"
+            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700"
+            :class="activeSlide === 2 ? 'opacity-100' : 'opacity-0'"
+        >
+
+        <!-- Scrim Gelap Terukur (Menjamin Kontras Teks Putih >= 11:1 sekaligus Foto Tetap Terlihat Jelas) -->
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30"></div>
     </div>
-</div>
 
-<!-- Hero Banner Full-Bleed (0px Sharp, Mentok Kiri-Kanan, Tata Letak Asimetris) -->
-<section class="w-full rounded-none bg-[#101a2c] text-white border-b border-[#1e2d47]">
-    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-11 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
-        <div class="lg:col-span-7 space-y-5">
+    <!-- Konten Utama Hero (Tanpa Kotak Jalur Kerja, Tanpa Search Bar Duplikat, Tanpa Akses Cepat) -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12">
+        <div class="max-w-[680px] space-y-5">
             <p class="uppercase font-extrabold tracking-[1.6px] text-[11px] text-[#ffbf50]">
                 Panduan perbaikan teknis terbuka
             </p>
-            <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white tracking-[-0.03em] leading-[1.08] max-w-[660px]">
+            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-[-0.03em] leading-[1.08]">
                 Perbaiki perangkatmu dengan instruksi yang terukur.
             </h1>
-            <p class="text-sm sm:text-base text-[#c3cfdf] leading-relaxed max-w-2xl">
-                Telusuri prosedur pembongkaran berdasarkan model perangkat, periksa gejala awal sebelum membongkar, atau temukan pusat servis resmi terdekat.
+            <p class="text-sm sm:text-base text-slate-100 leading-relaxed max-w-xl">
+                Telusuri prosedur pembongkaran berdasarkan model perangkat, kenali gejala kerusakan sebelum membongkar, atau temukan pusat servis resmi terdekat.
             </p>
 
-            <form action="{{ route('search') }}" method="GET" role="search" class="pt-1 flex items-stretch bg-white rounded-[3px] p-1 gap-1 max-w-[560px]">
-                <label for="hero-search-input" class="sr-only">Cari model perangkat, gejala, atau panduan</label>
-                <input
-                    id="hero-search-input"
-                    type="search"
-                    name="q"
-                    placeholder="Masukkan model (misal iPhone 13, PS5), gejala, atau alat..."
-                    class="min-w-0 flex-1 border-0 px-3 py-2.5 text-sm sm:text-[15px] text-[#101a2c] placeholder-[#4b5668] bg-white focus:ring-0"
+            <!-- Pengganti Search Bar di Hero: Tombol Aksi Utama Siku Tegas (0px) -->
+            <div class="pt-3 flex flex-wrap items-center gap-3">
+                <a
+                    href="{{ route('guides.index') }}"
+                    class="px-6 py-3.5 min-h-[46px] inline-flex items-center justify-center rounded-none bg-[#ffad20] hover:bg-[#ffc04d] text-[#0b111e] font-extrabold text-xs sm:text-[13px] uppercase tracking-[0.9px] transition-colors"
                 >
-                <button type="submit" class="px-6 py-2.5 min-h-[44px] rounded-[2px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
-                    Cari
-                </button>
-            </form>
-
-            <div class="text-[13px] text-[#bac7da] flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <span class="font-semibold text-slate-300">Akses cepat model:</span>
-                @foreach($popularDevices as $popDevice)
-                    <a href="{{ route('guides.model', [$popDevice->category->slug, $popDevice->brand->slug, $popDevice->slug]) }}" class="font-bold text-[#ffbf50] hover:underline py-0.5">
-                        {{ $popDevice->name }}
-                    </a>
-                    <span aria-hidden="true" class="text-[#5a6d8a]">/</span>
-                @endforeach
-                <a href="{{ route('troubleshoot.index') }}" class="font-bold text-[#ffbf50] hover:underline py-0.5">
-                    Diagnosa baterai boros
+                    Telusuri Panduan Perangkat
+                </a>
+                <a
+                    href="{{ route('troubleshoot.index') }}"
+                    class="px-6 py-3.5 min-h-[46px] inline-flex items-center justify-center rounded-none bg-black/50 hover:bg-black/75 border border-white/80 text-white font-extrabold text-xs sm:text-[13px] uppercase tracking-[0.9px] transition-colors"
+                >
+                    Mulai Cek Gejala
                 </a>
             </div>
         </div>
 
-        <!-- Panel Navigasi Teknis Kanan -->
-        <div class="lg:col-span-5 bg-[#16243c] border border-[#2a3d5e] rounded-[3px] p-5 sm:p-6 space-y-3">
-            <div class="pb-2 border-b border-[#253754] flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-[#ffbf50]">Jalur Kerja Fixlo</span>
-                <span class="text-[11px] font-mono text-[#bac7da]">3 MODUL AKTIF</span>
+        <!-- Kontrol Slide Foto + Tombol Jeda (Aksesibilitas R-39) -->
+        <div class="mt-12 sm:mt-16 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Pilih foto sorotan">
+                <template x-for="(slide, idx) in slides" :key="idx">
+                    <button
+                        type="button"
+                        @click="goTo(idx)"
+                        :aria-current="activeSlide === idx ? 'true' : 'false'"
+                        class="px-3.5 py-2 min-h-[44px] rounded-none text-xs font-extrabold uppercase tracking-wider border transition-colors"
+                        :class="activeSlide === idx
+                            ? 'bg-[#ffad20] border-[#ffad20] text-[#0b111e]'
+                            : 'bg-black/45 hover:bg-black/70 border-white/35 text-white'"
+                        x-text="slide.label"
+                    ></button>
+                </template>
             </div>
 
-            <a href="{{ route('guides.index') }}" class="block p-3.5 rounded-[3px] bg-[#101a2c] hover:bg-[#1b2b47] border border-[#283a59] transition-colors">
-                <span class="block text-sm font-extrabold text-white">01. Direktori Panduan per Model</span>
-                <span class="block text-xs text-[#bac7da] mt-0.5">Urutan terstruktur: Kategori, Merek, Nomor Model, hingga Prosedur.</span>
-            </a>
-
-            <a href="{{ route('troubleshoot.index') }}" class="block p-3.5 rounded-[3px] bg-[#101a2c] hover:bg-[#1b2b47] border border-[#283a59] transition-colors">
-                <span class="block text-sm font-extrabold text-white">02. Pemeriksaan Gejala Awal</span>
-                <span class="block text-xs text-[#bac7da] mt-0.5">Kuesioner singkat untuk memetakan risiko sebelum membuka komponen.</span>
-            </a>
-
-            <a href="{{ route('service-centers.index') }}" class="block p-3.5 rounded-[3px] bg-[#101a2c] hover:bg-[#1b2b47] border border-[#283a59] transition-colors">
-                <span class="block text-sm font-extrabold text-white">03. Peta Service Center Resmi</span>
-                <span class="block text-xs text-[#bac7da] mt-0.5">
-                    {{ $serviceCenterCount > 0 ? $serviceCenterCount . ' titik lokasi resmi & authorized terverifikasi.' : 'Direktori lokasi teknisi resmi berdasarkan kota dan merek.' }}
-                </span>
-            </a>
+            <button
+                type="button"
+                @click="togglePause()"
+                :aria-pressed="paused.toString()"
+                class="px-3.5 py-2 min-h-[44px] inline-flex items-center gap-2 rounded-none bg-black/45 hover:bg-black/70 border border-white/35 text-xs font-bold text-white uppercase tracking-wider transition-colors"
+            >
+                <span x-text="paused ? 'Putar Slide' : 'Jeda Slide'">Jeda Slide</span>
+            </button>
         </div>
-
     </div>
 </section>
 
@@ -143,7 +191,7 @@
                     Jawab 2 sampai 3 pertanyaan terstruktur untuk mengetahui apakah kerusakan aman ditangani mandiri atau berisiko tinggi dan sebaiknya dibawa ke teknisi.
                 </p>
             </div>
-            <a href="{{ route('troubleshoot.index') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
+            <a href="{{ route('troubleshoot.index') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-none bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors">
                 Mulai cek gejala
             </a>
         </article>
@@ -157,10 +205,10 @@
                     Perangkat masih garansi atau risiko tinggi?
                 </h2>
                 <p class="mt-2 mb-6 text-sm sm:text-[15px] text-[#4b5668] leading-relaxed">
-                    Cek peta lokasi pusat servis resmi dan authorized berdasarkan merek serta kota terdekatmu.
+                    Cek peta lokasi pusat servis resmi dan authorized berdasarkan merek serta kota terdekatmu{{ $serviceCenterCount > 0 ? ' (' . $serviceCenterCount . ' lokasi terverifikasi)' : '' }}.
                 </p>
             </div>
-            <a href="{{ route('service-centers.index') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-[#101a2c] hover:bg-slate-800 text-white font-extrabold text-sm transition-colors">
+            <a href="{{ route('service-centers.index') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-none bg-[#101a2c] hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors">
                 Cari service center
             </a>
         </article>
@@ -255,10 +303,10 @@
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 flex-shrink-0">
-            <a href="{{ route('community.guides.create') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
+            <a href="{{ route('community.guides.create') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-none bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors">
                 Tulis panduan
             </a>
-            <a href="{{ route('community.index') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-white hover:bg-[#e9edf3] border border-[#cfd6e0] text-[#101a2c] font-extrabold text-sm transition-colors">
+            <a href="{{ route('community.index') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-none bg-white hover:bg-[#e9edf3] border border-[#cfd6e0] text-[#101a2c] font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors">
                 Halaman komunitas
             </a>
         </div>

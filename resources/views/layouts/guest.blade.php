@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="w-full max-w-[1160px] mx-auto px-4 sm:px-8 py-9 sm:py-12">
-    <div class="min-h-[62vh] border border-[#dfe4ec] rounded-[3px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-white">
+    <div class="min-h-[62vh] border border-[#dfe4ec] rounded-none overflow-hidden grid grid-cols-1 lg:grid-cols-12 bg-white">
 
         <aside class="lg:col-span-5 bg-[#101a2c] text-white p-7 sm:p-11 flex flex-col justify-between">
             <div>

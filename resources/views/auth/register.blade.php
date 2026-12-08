@@ -24,7 +24,7 @@
                     required
                     autofocus
                     autocomplete="name"
-                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-none bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
                 />
                 <x-input-error :messages="$errors->get('name')" class="mt-1" />
             </div>
@@ -39,7 +39,7 @@
                     placeholder="nama@email.com"
                     required
                     autocomplete="username"
-                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-none bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
                 />
                 <x-input-error :messages="$errors->get('email')" class="mt-1" />
             </div>
@@ -53,7 +53,7 @@
                     placeholder="Minimal 8 karakter"
                     required
                     autocomplete="new-password"
-                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-none bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
                 />
                 <x-input-error :messages="$errors->get('password')" class="mt-1" />
             </div>
@@ -67,13 +67,13 @@
                     placeholder="Ulangi kata sandi"
                     required
                     autocomplete="new-password"
-                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-none bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
                 />
                 <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1" />
             </div>
 
             <div>
-                <button type="submit" class="w-full py-3 min-h-[44px] px-4 rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
+                <button type="submit" class="w-full py-3 min-h-[44px] px-4 rounded-none bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
                     Daftar
                 </button>
             </div>
