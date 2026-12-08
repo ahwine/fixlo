@@ -4,7 +4,7 @@
             <div class="flex items-center">
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('home') }}" class="flex items-center hover:opacity-90 transition-opacity py-1">
-                        <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" width="120" height="36" class="h-8 md:h-9 w-auto">
+                        <x-fixlo-logo variant="white" class="h-7 md:h-8 w-auto" />
                     </a>
                 </div>
 

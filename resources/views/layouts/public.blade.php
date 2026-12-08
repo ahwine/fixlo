@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Fixlo - Panduan Perbaikan & Cek Gejala Perangkat')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800,900&display=swap" rel="stylesheet" />
@@ -50,25 +51,24 @@
     }"
 >
 
-    <!-- Header Gelap Obsidian Tegas (#0b111e) + Pemisah Bawah Tegas agar Kontras dari Hero -->
+    <!-- Header Gelap Matte (#11161d) dengan Seleksi Blok Hover Penuh -->
     <header
-        class="sticky top-0 z-40 w-full bg-[#0b111e] text-white border-b border-[#25334d]"
+        class="sticky top-0 z-40 w-full bg-[#11161d] text-white border-b border-[#232d3b]"
         @keydown.escape.window="closeMegaAll(); navOpen = false"
         @click.outside="closeMegaAll()"
     >
         <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-7 xl:px-12">
-            <div class="flex items-center justify-between gap-4 lg:gap-7 h-16">
+            <div class="flex items-center justify-between gap-4 lg:gap-6 h-16">
 
-                <!-- Kiri: Logo + Navigasi Utama -->
-                <div class="flex items-center gap-6 xl:gap-8 h-full flex-shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center py-1 hover:opacity-90 transition-opacity">
-                        <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" width="118" height="35" fetchpriority="high" class="h-7 sm:h-8 w-auto">
+                <!-- Kiri: Logo Baru Minimalis + Navigasi Blok Hover Penuh (h-full) -->
+                <div class="flex items-stretch gap-3 xl:gap-5 h-full flex-shrink-0">
+                    <a href="{{ route('home') }}" class="flex items-center pr-2 hover:opacity-95 transition-opacity">
+                        <x-fixlo-logo variant="white" class="h-7 sm:h-[30px] w-auto" />
                     </a>
 
-                    <nav aria-label="Navigasi utama" class="hidden lg:flex items-stretch gap-5 xl:gap-6 h-full text-[13.5px] font-bold">
-                        <!-- Trigger Mega-Menu Panduan: Mendukung Klik (Pin) & Hover Stabil tanpa Hilang Saat Kursor Geser -->
+                    <nav aria-label="Navigasi utama" class="hidden lg:flex items-stretch h-full text-[14px] font-bold">
                         <div
-                            class="relative flex items-center h-full"
+                            class="relative flex items-stretch h-full"
                             @mouseenter="hoverOpenMega()"
                             @mouseleave="hoverCloseMega()"
                         >
@@ -77,26 +77,35 @@
                                 @click="togglePinMega()"
                                 :aria-expanded="megaOpen.toString()"
                                 aria-controls="desktop-guide-mega"
-                                class="h-full inline-flex items-center gap-1.5 border-b-2 transition-colors {{ request()->is('guides*') || request()->is('devices*') || request()->is('repair-guides*') || request()->is('brands*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}"
-                                :class="megaOpen ? 'border-[#ffad20] text-[#ffad20]' : ''"
+                                class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('guides*') || request()->is('devices*') || request()->is('repair-guides*') || request()->is('brands*') ? 'bg-[#1b2330]' : '' }}"
+                                :class="megaOpen ? '!bg-[#232d3b]' : ''"
                             >
                                 <span>Panduan</span>
-                                <svg class="w-3.5 h-3.5 transition-transform" :class="megaOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
-                                </svg>
                             </button>
                         </div>
 
-                        <a href="{{ route('troubleshoot.index') }}" class="inline-flex items-center border-b-2 transition-colors {{ request()->is('troubleshoot*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}">
+                        <a
+                            href="{{ route('troubleshoot.index') }}"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('troubleshoot*') ? 'bg-[#1b2330]' : '' }}"
+                        >
                             Cek Gejala
                         </a>
-                        <a href="{{ route('essentials.index') }}" class="inline-flex items-center border-b-2 transition-colors {{ request()->is('essentials*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}">
+                        <a
+                            href="{{ route('essentials.index') }}"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('essentials*') ? 'bg-[#1b2330]' : '' }}"
+                        >
                             Peralatan
                         </a>
-                        <a href="{{ route('community.index') }}" class="inline-flex items-center border-b-2 transition-colors {{ request()->is('community*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}">
+                        <a
+                            href="{{ route('community.index') }}"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('community*') ? 'bg-[#1b2330]' : '' }}"
+                        >
                             Komunitas
                         </a>
-                        <a href="{{ route('service-centers.index') }}" class="inline-flex items-center border-b-2 transition-colors {{ request()->is('service-centers*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}">
+                        <a
+                            href="{{ route('service-centers.index') }}"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('service-centers*') ? 'bg-[#1b2330]' : '' }}"
+                        >
                             Service Center
                         </a>
                     </nav>
@@ -319,11 +328,11 @@
         @yield('content')
     </main>
 
-    <footer class="bg-[#0b111e] text-white border-t border-[#1e2d47] py-11 mt-16">
+    <footer class="bg-[#11161d] text-white border-t border-[#232d3b] py-11 mt-16">
         <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-7">
-            <div class="space-y-2">
+            <div class="space-y-2.5">
                 <a href="{{ route('home') }}" class="inline-flex items-center hover:opacity-90 transition-opacity">
-                    <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" width="106" height="32" class="h-7 sm:h-8 w-auto">
+                    <x-fixlo-logo variant="white" class="h-7 w-auto" />
                 </a>
                 <p class="text-[13px] text-[#bac7da]">
                     Dokumentasi servis perangkat, cek gejala kerusakan, dan direktori pusat servis resmi.
