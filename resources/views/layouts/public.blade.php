@@ -186,7 +186,7 @@
             </div>
         </div>
 
-        <!-- Mega-Menu Panduan 6 Kolom Editorial dengan Banner SVG Horizontal -->
+        <!-- Mega-Menu Panduan 6 Kolom Editorial dengan Banner SVG Horizontal Sejajar Teks -->
         @if(isset($navCategories) && $navCategories->isNotEmpty())
             <div
                 id="desktop-guide-mega"
@@ -194,41 +194,41 @@
                 @mouseenter="hoverOpenMega()"
                 @mouseleave="hoverCloseMega()"
                 style="display: none;"
-                class="hidden lg:block absolute top-full left-0 right-0 bg-white text-[#101a2c] border-b-2 border-[#0b111e] shadow-2xl"
+                class="hidden lg:block absolute top-full left-0 right-0 bg-white text-[#101a2c] border-b border-[#cfd6e0] shadow-xl"
             >
-                <div class="w-full max-w-[1400px] mx-auto px-8 pt-7 pb-6">
+                <div class="w-full max-w-[1400px] mx-auto px-8 pt-6 pb-6">
                     <div class="grid grid-cols-6 gap-6">
                         @foreach($navCategories as $navCat)
                             <div class="flex flex-col">
                                 <a
                                     href="{{ route('guides.category', $navCat->slug) }}"
-                                    class="block text-xs font-extrabold uppercase tracking-[1.4px] text-[#101a2c] hover:text-[#245cd7] mb-3"
+                                    class="block text-[11.5px] font-extrabold uppercase tracking-[1.4px] text-[#0b111e] hover:text-[#245cd7] mb-2.5"
                                 >
                                     {{ $navCat->name }}
                                 </a>
 
                                 <a
                                     href="{{ route('guides.category', $navCat->slug) }}"
-                                    class="block mb-3.5 border border-[#dfe4ec] hover:border-[#101a2c] transition-colors"
+                                    class="block w-full mb-2.5 hover:opacity-95 transition-opacity"
                                 >
                                     <x-mega-category-banner :slug="$navCat->slug" />
                                 </a>
 
-                                <ul class="space-y-1.5 text-[13px] text-[#4b5668]">
+                                <ul class="space-y-0 text-[13px] leading-[1.35]">
                                     @foreach($navCat->navBrands as $navBrand)
                                         <li>
                                             <a
                                                 href="{{ route('guides.brand', [$navCat->slug, $navBrand->slug]) }}"
-                                                class="block py-0.5 hover:text-[#101a2c] hover:underline"
+                                                class="block py-[3px] font-medium text-[#3e4a5c] hover:text-[#0b111e] hover:underline"
                                             >
                                                 {{ $navBrand->name }}
                                             </a>
                                         </li>
                                     @endforeach
-                                    <li class="pt-1">
+                                    <li class="pt-1.5">
                                         <a
                                             href="{{ route('guides.category', $navCat->slug) }}"
-                                            class="inline-block text-xs font-extrabold text-[#101a2c] hover:text-[#245cd7] hover:underline"
+                                            class="inline-block text-xs font-extrabold text-[#0b111e] hover:text-[#245cd7] hover:underline"
                                         >
                                             Semua {{ $navCat->name }}
                                         </a>
@@ -237,19 +237,18 @@
                             </div>
                         @endforeach
                     </div>
+                </div>
 
-                    <div class="mt-6 pt-4 border-t border-[#e5e9f0] flex items-center justify-between text-xs">
-                        <a href="{{ route('guides.index') }}" class="font-extrabold uppercase tracking-wider text-[#101a2c] hover:text-[#245cd7] hover:underline">
-                            Buka Direktori Lengkap Semua Perangkat
+                <!-- Baris Bawah Mega-Menu yang Bersih & Terarah -->
+                <div class="w-full bg-[#f4f6f9] border-t border-[#e2e7ef]">
+                    <div class="w-full max-w-[1400px] mx-auto px-8 py-3 flex items-center gap-2 text-[13px]">
+                        <span class="text-[#4b5668]">Tidak menemukan merek atau model perangkatmu?</span>
+                        <a
+                            href="{{ route('guides.index') }}"
+                            class="font-extrabold text-[#0b111e] underline underline-offset-4 hover:text-[#245cd7]"
+                        >
+                            Telusuri katalog perangkat
                         </a>
-                        <div class="flex items-center gap-6">
-                            <a href="{{ route('repair-guides.index') }}" class="font-bold text-[#4b5668] hover:text-[#101a2c] hover:underline">
-                                Semua Prosedur Terbit
-                            </a>
-                            <a href="{{ route('community.guides.create') }}" class="font-extrabold text-[#245cd7] hover:underline">
-                                + Tulis Panduan Baru
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>

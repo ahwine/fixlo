@@ -4,42 +4,20 @@
 
 @section('content')
 
-<!-- Hero Banner Foto HD Berganti-ganti dengan Overlay Gelap (Kontras Terpisah dari Navbar #0b111e) -->
+<!-- Hero Banner Foto HD Berganti Otomatis dengan Overlay Gelap (Lebih Tinggi & Kontras Terpisah dari Navbar) -->
 <section
     aria-label="Sorotan utama Fixlo"
-    class="relative w-full rounded-none bg-[#1c2430] text-white overflow-hidden border-b border-[#dfe4ec]"
+    class="relative w-full rounded-none bg-[#1c2430] text-white overflow-hidden border-b border-[#dfe4ec] min-h-[500px] sm:min-h-[570px] lg:min-h-[640px] flex items-center"
     x-data="{
         activeSlide: 0,
-        paused: false,
-        timer: null,
-        slides: [
-            { label: '01 Teknisi Servis' },
-            { label: '02 Modul & Perkakas' },
-            { label: '03 Perbaikan Mandiri' }
-        ],
+        totalSlides: 3,
         init() {
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                this.paused = true;
                 return;
             }
-            this.startLoop();
-        },
-        startLoop() {
-            clearInterval(this.timer);
-            this.timer = setInterval(() => {
-                if (!this.paused) {
-                    this.activeSlide = (this.activeSlide + 1) % this.slides.length;
-                }
-            }, 5500);
-        },
-        goTo(index) {
-            this.activeSlide = index;
-            if (!this.paused) {
-                this.startLoop();
-            }
-        },
-        togglePause() {
-            this.paused = !this.paused;
+            setInterval(() => {
+                this.activeSlide = (this.activeSlide + 1) % this.totalSlides;
+            }, 5000);
         }
     }"
 >
@@ -51,7 +29,7 @@
             width="1376"
             height="768"
             fetchpriority="high"
-            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700"
+            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000"
             :class="activeSlide === 0 ? 'opacity-100' : 'opacity-0'"
         >
         <img
@@ -59,7 +37,7 @@
             alt="Tampilan atas perangkat laptop dan handphone terbuka di atas alas kerja beserta perkakas servis"
             width="1376"
             height="768"
-            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700"
+            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000"
             :class="activeSlide === 1 ? 'opacity-100' : 'opacity-0'"
         >
         <img
@@ -67,29 +45,28 @@
             alt="Sudut pandang perbaikan mandiri konsol menggunakan obeng presisi dan panduan skematik"
             width="1376"
             height="768"
-            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700"
+            class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000"
             :class="activeSlide === 2 ? 'opacity-100' : 'opacity-0'"
         >
 
-        <!-- Scrim Gelap Terukur (Menjamin Kontras Teks Putih >= 11:1 sekaligus Foto Tetap Terlihat Jelas) -->
+        <!-- Scrim Gelap Terukur (Menjamin Kontras Teks Putih >= 9:1 sekaligus Foto Tetap Terlihat Jelas) -->
         <div class="absolute inset-0 bg-black/30"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30"></div>
     </div>
 
-    <!-- Konten Utama Hero (Tanpa Kotak Jalur Kerja, Tanpa Search Bar Duplikat, Tanpa Akses Cepat) -->
-    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12">
+    <!-- Konten Utama Hero -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-16 sm:py-20">
         <div class="max-w-[680px] space-y-5">
             <p class="uppercase font-extrabold tracking-[1.6px] text-[11px] text-[#ffbf50]">
                 Panduan perbaikan teknis terbuka
             </p>
-            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-[-0.03em] leading-[1.08]">
+            <h1 class="text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-[-0.03em] leading-[1.08]">
                 Perbaiki perangkatmu dengan instruksi yang terukur.
             </h1>
             <p class="text-sm sm:text-base text-slate-100 leading-relaxed max-w-xl">
                 Telusuri prosedur pembongkaran berdasarkan model perangkat, kenali gejala kerusakan sebelum membongkar, atau temukan pusat servis resmi terdekat.
             </p>
 
-            <!-- Pengganti Search Bar di Hero: Tombol Aksi Utama Siku Tegas (0px) -->
             <div class="pt-3 flex flex-wrap items-center gap-3">
                 <a
                     href="{{ route('guides.index') }}"
@@ -104,33 +81,6 @@
                     Mulai Cek Gejala
                 </a>
             </div>
-        </div>
-
-        <!-- Kontrol Slide Foto + Tombol Jeda (Aksesibilitas R-39) -->
-        <div class="mt-12 sm:mt-16 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Pilih foto sorotan">
-                <template x-for="(slide, idx) in slides" :key="idx">
-                    <button
-                        type="button"
-                        @click="goTo(idx)"
-                        :aria-current="activeSlide === idx ? 'true' : 'false'"
-                        class="px-3.5 py-2 min-h-[44px] rounded-none text-xs font-extrabold uppercase tracking-wider border transition-colors"
-                        :class="activeSlide === idx
-                            ? 'bg-[#ffad20] border-[#ffad20] text-[#0b111e]'
-                            : 'bg-black/45 hover:bg-black/70 border-white/35 text-white'"
-                        x-text="slide.label"
-                    ></button>
-                </template>
-            </div>
-
-            <button
-                type="button"
-                @click="togglePause()"
-                :aria-pressed="paused.toString()"
-                class="px-3.5 py-2 min-h-[44px] inline-flex items-center gap-2 rounded-none bg-black/45 hover:bg-black/70 border border-white/35 text-xs font-bold text-white uppercase tracking-wider transition-colors"
-            >
-                <span x-text="paused ? 'Putar Slide' : 'Jeda Slide'">Jeda Slide</span>
-            </button>
         </div>
     </div>
 </section>
