@@ -25,7 +25,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             @foreach($devices as $device)
                 @php $score = $device->overallRepairabilityScore(); @endphp
-                <a href="{{ route('devices.show', $device->slug) }}" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-500 transition-colors flex flex-col justify-between group">
+                <a href="{{ route('devices.show', $device->slug) }}" class="bg-white p-5 rounded-[3px] border border-slate-200 hover:border-blue-500 transition-colors flex flex-col justify-between group">
                     <div>
                         <span class="text-xs font-bold text-blue-700 uppercase">{{ $device->category?->name ?? 'Gadget' }}</span>
                         <h2 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 mt-1">{{ $device->name }}</h2>
@@ -42,7 +42,7 @@
             {{ $devices->links() }}
         </div>
     @else
-        <div class="text-center py-12 bg-white rounded-2xl border border-slate-200">
+        <div class="text-center py-12 bg-white rounded-[3px] border border-slate-200">
             <p class="font-semibold text-slate-700">Belum ada perangkat untuk merek {{ $brand->name }}.</p>
         </div>
     @endif

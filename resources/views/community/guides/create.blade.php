@@ -3,7 +3,7 @@
 @section('title', 'Tulis Panduan Komunitas - Fixlo')
 
 @section('content')
-<div class="max-w-[1230px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
+<div class="w-full max-w-[1280px] mx-auto px-4 sm:px-8 py-10 sm:py-12">
     <div class="max-w-3xl space-y-6">
 
     <header class="space-y-2">
@@ -17,7 +17,7 @@
     </header>
 
     @if($errors->any())
-        <div class="p-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-xl text-sm">
+        <div class="p-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-[3px] text-sm">
             <p class="font-bold mb-1">Periksa kembali isian formulir:</p>
             <ul class="list-disc list-inside space-y-0.5">
                 @foreach($errors->all() as $error)
@@ -27,7 +27,7 @@
         </div>
     @endif
 
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+    <div class="bg-white border border-slate-200 rounded-[3px] p-6 sm:p-8">
         <form action="{{ route('community.guides.store') }}" method="POST" class="space-y-5">
             @csrf
 
