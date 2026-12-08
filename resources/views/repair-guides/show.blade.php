@@ -249,9 +249,13 @@
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="w-full px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-white hover:bg-[#e9edf3] border border-[#cfd6e0] text-[#101a2c] font-extrabold text-xs sm:text-sm transition-colors">
+                    <button
+                        type="button"
+                        @click="$dispatch('open-auth-drawer', { mode: 'login' })"
+                        class="w-full px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-white hover:bg-[#e9edf3] border border-[#cfd6e0] text-[#101a2c] font-extrabold text-xs sm:text-sm transition-colors"
+                    >
                         Simpan panduan
-                    </a>
+                    </button>
                 @endauth
             </div>
 

@@ -96,7 +96,7 @@
 
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-[13px]">
                     <a href="{{ route('community.guides.create', ['device' => $device->id]) }}" class="font-extrabold text-[#245cd7] hover:underline py-1">
-                        + Tulis Panduan untuk Model Ini
+                        Tulis Panduan untuk Model Ini
                     </a>
                     <a href="{{ route('service-centers.index', ['brand' => $device->brand_id]) }}" class="font-extrabold text-[#245cd7] hover:underline py-1">
                         Service center resmi {{ $brand?->name ?? '' }}

@@ -25,6 +25,28 @@
         request()->is('service-centers*') => 'service',
         default => '',
     };
+
+    $oldAuthMode = old('auth_mode');
+    $flashAuthMode = session('auth_drawer');
+    $queryAuthMode = request()->query('auth');
+    $hasUnscopedAuthError = ! Auth::check()
+        && $errors->hasAny(['email', 'password', 'name'])
+        && ! in_array($oldAuthMode, ['login', 'register'], true)
+        && ! request()->routeIs('password.*');
+
+    $resolvedAuthMode = match (true) {
+        in_array($oldAuthMode, ['login', 'register'], true) => $oldAuthMode,
+        in_array($flashAuthMode, ['login', 'register'], true) => $flashAuthMode,
+        in_array($queryAuthMode, ['login', 'register'], true) => $queryAuthMode,
+        default => 'login',
+    };
+
+    $initialAuthDrawerOpen = ! Auth::check() && (
+        in_array($oldAuthMode, ['login', 'register'], true)
+        || in_array($flashAuthMode, ['login', 'register'], true)
+        || in_array($queryAuthMode, ['login', 'register'], true)
+        || $hasUnscopedAuthError
+    );
 @endphp
 <body
     class="bg-white text-[#101a2c] antialiased font-sans flex flex-col min-h-screen"
@@ -33,6 +55,15 @@
         hoveredNav: null,
         navOpen: false,
         megaOpen: false,
+        authDrawerOpen: {{ $initialAuthDrawerOpen ? 'true' : 'false' }},
+        authMode: '{{ $resolvedAuthMode }}',
+        lastAuthTrigger: null,
+        init() {
+            if (this.authDrawerOpen) {
+                document.documentElement.classList.add('overflow-hidden');
+                this.$nextTick(() => this.focusAuthDrawerInput());
+            }
+        },
         selectedNav() {
             if (this.hoveredNav !== null) {
                 return this.hoveredNav;
@@ -81,16 +112,67 @@
         closeMegaAll() {
             this.hoveredNav = null;
             this.megaOpen = false;
+        },
+        openAuthDrawer(mode = 'login', triggerEl = null) {
+            this.closeMegaAll();
+            this.navOpen = false;
+            this.lastAuthTrigger = triggerEl || document.activeElement;
+            this.authMode = mode === 'register' ? 'register' : 'login';
+            this.authDrawerOpen = true;
+            document.documentElement.classList.add('overflow-hidden');
+            this.$nextTick(() => this.focusAuthDrawerInput());
+        },
+        switchAuthMode(mode) {
+            this.authMode = mode === 'register' ? 'register' : 'login';
+            this.$nextTick(() => this.focusAuthDrawerInput());
+        },
+        closeAuthDrawer() {
+            if (!this.authDrawerOpen) {
+                return;
+            }
+            this.authDrawerOpen = false;
+            document.documentElement.classList.remove('overflow-hidden');
+            if (this.lastAuthTrigger && typeof this.lastAuthTrigger.focus === 'function') {
+                this.$nextTick(() => this.lastAuthTrigger.focus());
+            }
+        },
+        focusAuthDrawerInput() {
+            const target = this.authMode === 'register' ? this.$refs.registerNameInput : this.$refs.loginEmailInput;
+            if (target && typeof target.focus === 'function') {
+                target.focus();
+            }
+        },
+        trapAuthFocus(event) {
+            const panel = this.$refs.authDrawerPanel;
+            if (!panel) {
+                return;
+            }
+            const focusables = Array.from(
+                panel.querySelectorAll('a[href], button:not([disabled]), input:not([type=hidden]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\'-1\'])')
+            ).filter((el) => el.offsetParent !== null);
+            if (focusables.length === 0) {
+                return;
+            }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         }
     }"
-    @pageshow.window="closeMegaAll()"
+    @open-auth-drawer.window="openAuthDrawer($event.detail?.mode || 'login')"
+    @keydown.escape.window="if (authDrawerOpen) { closeAuthDrawer(); } else { closeMegaAll(); navOpen = false; }"
+    @pageshow.window="closeMegaAll(); if ($event.persisted && !authDrawerOpen) { document.documentElement.classList.remove('overflow-hidden'); }"
 >
 
     <!-- Header Gelap Matte (#11161d) dengan Seleksi Blok Hover Penuh -->
     <header
         class="sticky top-0 z-40 w-full bg-[#11161d] text-white border-b border-[#232d3b]"
         @mouseleave="closeMegaAll()"
-        @keydown.escape.window="closeMegaAll(); navOpen = false"
         @click.outside="closeMegaAll()"
     >
         <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-7 xl:px-12">
@@ -210,7 +292,7 @@
                     </form>
                 </div>
 
-                <!-- Kanan: Tombol Masuk & Daftar Siku Tajam Industrial (0px Non-Rounded) -->
+                <!-- Kanan: Ikon Akun SVG (Guest -> Buka Authentication Drawer) / Kontrol Akun Aktif -->
                 <div class="hidden lg:flex items-center gap-2 text-xs font-extrabold flex-shrink-0" @mouseenter="closeMegaAll()">
                     @auth
                         <a href="{{ route('community.guides.create') }}" class="px-4 h-10 inline-flex items-center rounded-none border border-[#3a4d70] bg-[#141f35] hover:border-white text-white uppercase tracking-[0.8px] transition-colors">
@@ -226,20 +308,21 @@
                             </button>
                         </form>
                     @else
-                        <div class="inline-flex items-stretch">
-                            <a
-                                href="{{ route('login') }}"
-                                class="px-4 h-10 inline-flex items-center justify-center rounded-none border border-[#3d5073] hover:border-white bg-transparent hover:bg-white/5 text-white uppercase tracking-[0.9px] transition-colors"
-                            >
-                                Masuk
-                            </a>
-                            <a
-                                href="{{ route('register') }}"
-                                class="px-4 h-10 inline-flex items-center justify-center rounded-none border border-[#ffad20] bg-[#ffad20] hover:bg-[#ffc04d] text-[#0b111e] uppercase tracking-[0.9px] transition-colors"
-                            >
-                                Daftar
-                            </a>
-                        </div>
+                        <button
+                            type="button"
+                            @click="openAuthDrawer('login', $el)"
+                            aria-label="Masuk atau daftar akun"
+                            title="Masuk atau daftar akun"
+                            :aria-expanded="authDrawerOpen.toString()"
+                            aria-controls="auth-drawer"
+                            class="w-11 h-11 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="authDrawerOpen ? 'bg-[#232d3b]' : ''"
+                        >
+                            <svg class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <circle cx="12" cy="8.25" r="3.6" stroke-width="1.85" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M4.8 19.6L7.7 15h8.6l2.9 4.6" />
+                            </svg>
+                        </button>
                     @endauth
                 </div>
 
@@ -254,6 +337,21 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                     </a>
+                    @guest
+                        <button
+                            type="button"
+                            @click="openAuthDrawer('login', $el)"
+                            aria-label="Masuk atau daftar akun"
+                            :aria-expanded="authDrawerOpen.toString()"
+                            aria-controls="auth-drawer"
+                            class="inline-flex items-center justify-center w-11 h-11 rounded-none border border-[#2d3e5e] text-slate-100 hover:bg-[#17233a]"
+                        >
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <circle cx="12" cy="8.25" r="3.6" stroke-width="1.85" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M4.8 19.6L7.7 15h8.6l2.9 4.6" />
+                            </svg>
+                        </button>
+                    @endguest
                     <button
                         type="button"
                         @click="navOpen = !navOpen"
@@ -367,8 +465,8 @@
                         <button type="submit" class="px-4 py-2.5 min-h-[44px] rounded-none border border-[#3d5073] text-[#c3cfdf] text-xs uppercase tracking-wider">Keluar</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-none border border-[#3d5073] text-white text-xs uppercase tracking-wider font-extrabold">Masuk</a>
-                    <a href="{{ route('register') }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-none bg-[#ffad20] text-[#0b111e] text-xs uppercase tracking-wider font-extrabold">Daftar</a>
+                    <button type="button" @click="openAuthDrawer('login', $el)" class="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-none border border-[#3d5073] text-white text-xs uppercase tracking-wider font-extrabold">Masuk</button>
+                    <button type="button" @click="openAuthDrawer('register', $el)" class="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-none bg-[#ffad20] text-[#0b111e] text-xs uppercase tracking-wider font-extrabold">Daftar</button>
                 @endauth
             </div>
         </div>
@@ -412,6 +510,8 @@
             </div>
         </div>
     </footer>
+
+    @include('partials.auth-drawer')
 
     <script>
         document.addEventListener('keydown', function (e) {

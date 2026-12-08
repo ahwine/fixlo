@@ -57,7 +57,7 @@
 
             <div>
                 <label for="sc-brand" class="sr-only">Pilih merek</label>
-                <select id="sc-brand" name="brand" class="px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
+                <select id="sc-brand" name="brand" class="pl-3.5 pr-10 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
                     <option value="">Semua merek</option>
                     @foreach($brands as $brand)
                         <option value="{{ $brand->id }}" {{ (string) request('brand') === (string) $brand->id ? 'selected' : '' }}>
@@ -69,7 +69,7 @@
 
             <div>
                 <label for="sc-type" class="sr-only">Pilih jenis layanan</label>
-                <select id="sc-type" name="type" class="px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
+                <select id="sc-type" name="type" class="pl-3.5 pr-10 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
                     <option value="">Semua jenis</option>
                     <option value="official" {{ request('type') === 'official' ? 'selected' : '' }}>Resmi (Official)</option>
                     <option value="authorized" {{ request('type') === 'authorized' ? 'selected' : '' }}>Authorized</option>

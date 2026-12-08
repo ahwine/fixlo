@@ -27,7 +27,7 @@
             </div>
             <div>
                 <label for="guide-cat" class="sr-only">Kategori</label>
-                <select id="guide-cat" name="category" class="px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
+                <select id="guide-cat" name="category" class="pl-3.5 pr-10 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
                     <option value="">Semua perangkat</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" {{ (string) request('category') === (string) $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
@@ -36,7 +36,7 @@
             </div>
             <div>
                 <label for="guide-diff" class="sr-only">Kesulitan</label>
-                <select id="guide-diff" name="difficulty" class="px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
+                <select id="guide-diff" name="difficulty" class="pl-3.5 pr-10 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
                     <option value="">Semua tingkat</option>
                     <option value="easy" {{ request('difficulty') === 'easy' ? 'selected' : '' }}>Mudah</option>
                     <option value="moderate" {{ request('difficulty') === 'moderate' ? 'selected' : '' }}>Sedang</option>

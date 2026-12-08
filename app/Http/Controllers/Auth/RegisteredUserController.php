@@ -11,16 +11,19 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
     /**
-     * Display the registration view.
+     * Redirect standalone /register visits back to a public page with the Authentication Drawer open.
      */
-    public function create(): View
+    public function create(Request $request): RedirectResponse
     {
-        return view('auth.register');
+        $request->session()->reflash();
+
+        return redirect()
+            ->to($this->resolvePublicDrawerHost($request))
+            ->with('auth_drawer', 'register');
     }
 
     /**
@@ -46,6 +49,69 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        $fallback = $this->sanitizeRedirectPath($request->input('redirect_to'))
+            ?? route('dashboard', absolute: false);
+
+        return redirect()->intended($fallback);
+    }
+
+    private function resolvePublicDrawerHost(Request $request): string
+    {
+        $previous = url()->previous();
+        $parsed = is_string($previous) ? parse_url($previous) : false;
+
+        if (! is_array($parsed)) {
+            return route('home', absolute: false);
+        }
+
+        if (isset($parsed['host']) && strcasecmp($parsed['host'], $request->getHost()) !== 0) {
+            return route('home', absolute: false);
+        }
+
+        $path = $parsed['path'] ?? '/';
+        $query = isset($parsed['query']) && $parsed['query'] !== '' ? '?'.$parsed['query'] : '';
+        $candidate = $this->sanitizeRedirectPath($path.$query);
+
+        if ($candidate === null || $this->isProtectedPath($path)) {
+            return route('home', absolute: false);
+        }
+
+        return $candidate;
+    }
+
+    private function sanitizeRedirectPath(mixed $candidate): ?string
+    {
+        if (! is_string($candidate) || $candidate === '') {
+            return null;
+        }
+
+        if (! str_starts_with($candidate, '/') || str_starts_with($candidate, '//') || str_starts_with($candidate, '/\\')) {
+            return null;
+        }
+
+        $parsed = parse_url($candidate);
+        if (! is_array($parsed) || isset($parsed['scheme']) || isset($parsed['host'])) {
+            return null;
+        }
+
+        $path = $parsed['path'] ?? '/';
+        foreach (['/login', '/register', '/logout', '/forgot-password', '/reset-password'] as $disallowed) {
+            if ($path === $disallowed || str_starts_with($path, $disallowed.'/')) {
+                return null;
+            }
+        }
+
+        return $candidate;
+    }
+
+    private function isProtectedPath(string $path): bool
+    {
+        foreach (['/dashboard', '/admin', '/profile', '/community/guides', '/verify-email', '/confirm-password'] as $prefix) {
+            if ($path === $prefix || str_starts_with($path, $prefix.'/')) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

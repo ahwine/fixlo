@@ -5,7 +5,7 @@
                 Akun Saya
             </h1>
             <a href="{{ route('community.guides.create') }}" class="inline-flex items-center px-4 py-2 min-h-[44px] rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
-                + Tulis Panduan Komunitas
+                Tulis Panduan Komunitas
             </a>
         </div>
     </x-slot>
@@ -55,7 +55,7 @@
                     <section class="bg-white overflow-hidden rounded-2xl border border-slate-200">
                         <div class="p-6 border-b border-slate-100 flex flex-wrap justify-between items-center gap-2">
                             <h2 class="text-base font-bold text-slate-900">Panduan Kontribusi Saya ({{ $authoredGuides->count() }})</h2>
-                            <a href="{{ route('community.guides.create') }}" class="text-xs font-bold text-blue-700 hover:underline">+ Tulis baru</a>
+                            <a href="{{ route('community.guides.create') }}" class="text-xs font-bold text-blue-700 hover:underline">Tulis baru</a>
                         </div>
                         @if($authoredGuides->isNotEmpty())
                             <div class="divide-y divide-slate-100">
