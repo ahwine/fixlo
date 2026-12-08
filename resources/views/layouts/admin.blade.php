@@ -12,7 +12,7 @@
         <aside class="w-64 bg-[#0c1527] text-white hidden md:flex flex-col flex-shrink-0">
             <div class="h-16 flex items-center px-6 border-b border-slate-800">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" class="h-7 w-auto">
+                    <x-fixlo-logo variant="white" class="h-7 w-auto" />
                     <span class="text-[11px] bg-slate-800 text-slate-200 font-bold px-2 py-0.5 rounded border border-slate-700">Admin</span>
                 </a>
             </div>
