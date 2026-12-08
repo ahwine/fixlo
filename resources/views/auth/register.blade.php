@@ -1,32 +1,36 @@
 <x-guest-layout>
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6">
+    <div class="space-y-5">
 
         <div>
-            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Daftar Akun Fixlo</h1>
-            <p class="text-sm text-slate-600 mt-1">Buat akun untuk menyimpan panduan favorit dan berkontribusi menulis panduan servis.</p>
+            <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#101a2c] tracking-tight">
+                Buat akun Fixlo
+            </h1>
+            <p class="text-sm text-[#556070] mt-1">
+                Bergabung dengan komunitas perbaikan perangkat.
+            </p>
         </div>
 
         <form method="POST" action="{{ route('register') }}" class="space-y-4">
             @csrf
 
             <div>
-                <label for="name" class="block text-xs font-bold text-slate-800 mb-1">Nama lengkap</label>
+                <label for="name" class="block text-[13px] font-bold text-[#101a2c] mb-1.5">Nama</label>
                 <input
                     id="name"
                     type="text"
                     name="name"
                     value="{{ old('name') }}"
-                    placeholder="Nama kamu"
+                    placeholder="Nama lengkap"
                     required
                     autofocus
                     autocomplete="name"
-                    class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-slate-500"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#d8dee7] rounded-lg bg-white text-sm text-[#101a2c] placeholder-[#556070]"
                 />
                 <x-input-error :messages="$errors->get('name')" class="mt-1" />
             </div>
 
             <div>
-                <label for="email" class="block text-xs font-bold text-slate-800 mb-1">Email</label>
+                <label for="email" class="block text-[13px] font-bold text-[#101a2c] mb-1.5">Email</label>
                 <input
                     id="email"
                     type="email"
@@ -35,13 +39,13 @@
                     placeholder="nama@email.com"
                     required
                     autocomplete="username"
-                    class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-slate-500"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#d8dee7] rounded-lg bg-white text-sm text-[#101a2c] placeholder-[#556070]"
                 />
                 <x-input-error :messages="$errors->get('email')" class="mt-1" />
             </div>
 
             <div>
-                <label for="password" class="block text-xs font-bold text-slate-800 mb-1">Kata sandi</label>
+                <label for="password" class="block text-[13px] font-bold text-[#101a2c] mb-1.5">Kata sandi</label>
                 <input
                     id="password"
                     type="password"
@@ -49,13 +53,13 @@
                     placeholder="Minimal 8 karakter"
                     required
                     autocomplete="new-password"
-                    class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-slate-500"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#d8dee7] rounded-lg bg-white text-sm text-[#101a2c] placeholder-[#556070]"
                 />
                 <x-input-error :messages="$errors->get('password')" class="mt-1" />
             </div>
 
             <div>
-                <label for="password_confirmation" class="block text-xs font-bold text-slate-800 mb-1">Konfirmasi kata sandi</label>
+                <label for="password_confirmation" class="block text-[13px] font-bold text-[#101a2c] mb-1.5">Konfirmasi kata sandi</label>
                 <input
                     id="password_confirmation"
                     type="password"
@@ -63,28 +67,22 @@
                     placeholder="Ulangi kata sandi"
                     required
                     autocomplete="new-password"
-                    class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-slate-500"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#d8dee7] rounded-lg bg-white text-sm text-[#101a2c] placeholder-[#556070]"
                 />
                 <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1" />
             </div>
 
             <div>
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 min-h-[44px] px-4 rounded-lg text-sm transition-colors">
-                    Buat akun
+                <button type="submit" class="w-full py-3 min-h-[44px] px-4 rounded-lg bg-[#ffad20] hover:bg-[#f3a112] text-[#142033] font-bold text-sm transition-colors">
+                    Daftar
                 </button>
             </div>
-
-            <p class="text-xs text-slate-600 text-center leading-relaxed">
-                Akun digunakan untuk menyimpan panduan, mencatat riwayat diagnosa, dan mengirim panduan komunitas.
-            </p>
         </form>
 
-        <div class="text-center pt-4 border-t border-slate-200">
-            <p class="text-xs text-slate-700">
-                Sudah punya akun?
-                <a href="{{ route('login') }}" class="font-bold text-blue-700 hover:underline">Masuk</a>
-            </p>
-        </div>
+        <p class="text-sm text-[#556070] pt-2">
+            Sudah punya akun?
+            <a href="{{ route('login') }}" class="font-bold text-[#245cd7] hover:underline">Masuk</a>
+        </p>
 
     </div>
 </x-guest-layout>

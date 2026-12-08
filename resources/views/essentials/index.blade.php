@@ -1,34 +1,56 @@
 @extends('layouts.public')
 
-@section('title', 'Self-Service Essentials - Fixlo')
+@section('title', 'Peralatan Servis - Fixlo')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
-    <header class="space-y-2 max-w-3xl">
-        <p class="text-xs font-bold text-blue-700 uppercase tracking-wider">Peralatan Dasar Servis Mandiri</p>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Self-Service Essentials</h1>
-        <p class="text-sm sm:text-base text-slate-700">
-            Kenali fungsi setiap perkakas dasar sebelum membongkar gadget. Menggunakan alat yang tepat mencegah baut aus, casing lecet, dan kerusakan kabel fleksibel.
-        </p>
-    </header>
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 pb-6">
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="pt-10 sm:pt-12 pb-7">
+        <nav aria-label="Breadcrumb" class="text-[13px] text-[#556070] mb-5 flex flex-wrap items-center gap-1.5">
+            <a href="{{ route('home') }}" class="font-bold text-[#245cd7] hover:underline">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span>Peralatan</span>
+        </nav>
+        <h1 class="text-3xl sm:text-[42px] font-extrabold text-[#101a2c] tracking-tight leading-tight">
+            Peralatan servis
+        </h1>
+        <p class="mt-2 text-sm sm:text-[15px] text-[#556070]">
+            Kenali alat, fungsi, dan panduan yang menggunakannya.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         @forelse($tools as $tool)
-            <a href="{{ route('essentials.show', $tool->slug) }}" class="bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-6 flex flex-col justify-between transition-colors group">
-                <div class="space-y-2">
-                    <span class="inline-block text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded">
-                        Dipakai di {{ $tool->guides_count }} panduan
-                    </span>
-                    <h2 class="text-lg font-bold text-slate-900 group-hover:text-blue-600">{{ $tool->name }}</h2>
-                    <p class="text-sm text-slate-600 leading-relaxed">{{ $tool->description ?? 'Perkakas pendukung pembongkaran dan perawatan perangkat gadget.' }}</p>
+            @php $toolImg = \App\Support\MediaStorage::url($tool->image); @endphp
+            <article class="border border-[#e4e8ee] rounded-xl p-4 bg-white flex flex-col justify-between">
+                <div>
+                    <div class="h-[125px] bg-[#f5f7fa] rounded-xl flex items-center justify-center overflow-hidden p-2">
+                        @if($toolImg)
+                            <img src="{{ $toolImg }}" alt="{{ $tool->name }}" width="220" height="120" loading="lazy" class="w-full h-full object-contain">
+                        @else
+                            <x-tool-illustration :slug="$tool->slug" class="w-full h-28" />
+                        @endif
+                    </div>
+                    <h2 class="mt-3.5 text-base font-bold text-[#101a2c]">
+                        {{ $tool->name }}
+                    </h2>
+                    <p class="mt-1 text-[13px] text-[#556070] leading-relaxed">
+                        {{ $tool->description ?? 'Peralatan pendukung pembongkaran dan perawatan perangkat secara aman.' }}
+                    </p>
                 </div>
-                <span class="text-xs font-bold text-blue-700 mt-5 inline-block">Lihat panduan terkait</span>
-            </a>
+
+                <div class="mt-3.5 pt-3 border-t border-[#e4e8ee]">
+                    <a href="{{ route('essentials.show', $tool->slug) }}" class="text-[13px] font-bold text-[#245cd7] hover:underline">
+                        Lihat panduan terkait ({{ $tool->guides_count }})
+                    </a>
+                </div>
+            </article>
         @empty
-            <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-600">
-                Belum ada daftar perkakas esensial di database.
+            <div class="col-span-full border border-[#e4e8ee] rounded-xl p-10 text-center text-sm text-[#556070]">
+                Belum ada daftar peralatan servis terdaftar.
             </div>
         @endforelse
     </div>
+
 </div>
 @endsection

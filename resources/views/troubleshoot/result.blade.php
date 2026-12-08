@@ -1,183 +1,114 @@
 @extends('layouts.public')
 
-@section('title', 'Hasil Diagnosa: ' . $result->name . ' - Fixlo')
+@section('title', 'Hasil Pemeriksaan: ' . $result->name . ' - Fixlo')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 pb-8">
 
-    <div class="space-y-4">
-        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-600 font-medium flex flex-wrap items-center gap-2">
-            <a href="{{ route('troubleshoot.index') }}" class="hover:text-blue-600">Diagnosa</a>
-            <span>/</span>
-            <a href="{{ route('troubleshoot.flow', ['flow_slug' => $flow->slug]) }}" class="hover:text-blue-600">{{ $flow->name }}</a>
-            <span>/</span>
-            <span class="text-slate-900 font-bold">Kemungkinan Penyebab</span>
+    <div class="pt-10 sm:pt-12 pb-7">
+        <nav aria-label="Breadcrumb" class="text-[13px] text-[#556070] mb-5 flex flex-wrap items-center gap-1.5">
+            <a href="{{ route('home') }}" class="font-bold text-[#245cd7] hover:underline">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ route('troubleshoot.index') }}" class="font-bold text-[#245cd7] hover:underline">Cek Gejala</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ route('troubleshoot.flow', ['flow_slug' => $flow->slug]) }}" class="font-bold text-[#245cd7] hover:underline">{{ $flow->name }}</a>
         </nav>
-
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-            <span class="bg-slate-200 text-slate-800 font-semibold px-4 py-1.5 rounded-full">1 Perangkat{{ $device ? ': ' . $device->name : '' }}</span>
-            <span class="bg-slate-200 text-slate-800 font-semibold px-4 py-1.5 rounded-full">2 Kenali masalah</span>
-            <span class="bg-blue-600 text-white font-semibold px-4 py-1.5 rounded-full">3 Kemungkinan solusi</span>
-        </div>
-    </div>
-
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="inline-block bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded">
-                Kemungkinan penyebab berdasarkan jawabanmu
-            </span>
-            <a href="{{ route('troubleshoot.flow', ['flow_slug' => $flow->slug, 'restart' => 1, 'device' => $device?->id]) }}" class="text-xs font-bold text-blue-700 hover:underline">
-                Ulangi Diagnosa
-            </a>
-        </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {{ $result->name }}
+        <h1 class="text-3xl sm:text-[42px] font-extrabold text-[#101a2c] tracking-tight leading-tight">
+            Hasil pemeriksaan awal
         </h1>
-        <p class="text-sm sm:text-base text-slate-700 leading-relaxed max-w-4xl">
-            {{ $result->summary }}
+        <p class="mt-2 text-sm sm:text-[15px] text-[#556070]">
+            Rekomendasi berdasarkan jawabanmu, bukan diagnosis pasti.
         </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-
-        <div class="lg:col-span-2 space-y-8">
-            @if($result->causes->isNotEmpty())
-                <section class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-                    <h2 class="text-lg font-bold text-slate-900">Rincian Kemungkinan Penyebab</h2>
-                    <div class="space-y-3">
-                        @foreach($result->causes as $cause)
-                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                                <div class="flex items-center justify-between gap-2">
-                                    <h3 class="text-sm font-bold text-slate-900">{{ $cause->cause_name }}</h3>
-                                    @if($cause->probability)
-                                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded">Indikasi {{ $cause->probability }}%</span>
-                                    @endif
-                                </div>
-                                @if($cause->description)
-                                    <p class="text-xs sm:text-sm text-slate-700 mt-1">{{ $cause->description }}</p>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                </section>
-            @endif
-
-            <section class="space-y-4">
-                <h2 class="text-lg font-bold text-slate-900">Rekomendasi Panduan Servis</h2>
-                @if($result->guides->isNotEmpty())
-                    <div class="space-y-4">
-                        @foreach($result->guides as $guide)
-                            <a href="{{ route('repair-guides.show', $guide->slug) }}" class="block bg-white rounded-2xl border border-slate-200 hover:border-blue-500 transition-colors p-6 group">
-                                <div class="flex items-start justify-between gap-4">
-                                    <div>
-                                        <div class="flex flex-wrap items-center gap-2 mb-2 text-xs">
-                                            @if($guide->difficulty === 'easy')
-                                                <span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded">Mudah</span>
-                                            @elseif($guide->difficulty === 'moderate')
-                                                <span class="bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded">Sedang</span>
-                                            @else
-                                                <span class="bg-rose-100 text-rose-800 font-bold px-2.5 py-0.5 rounded">Sulit</span>
-                                            @endif
-                                            <span class="text-slate-600 font-semibold">{{ $guide->estimated_minutes ?? 30 }} menit</span>
-                                            <span class="text-slate-600">{{ $guide->steps->count() }} langkah</span>
-                                        </div>
-                                        <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-1">
-                                            {{ $guide->title }}
-                                        </h3>
-                                        <p class="text-xs sm:text-sm text-slate-600 line-clamp-2">{{ $guide->summary }}</p>
-                                    </div>
-                                    <span class="text-blue-700 font-bold text-xs sm:text-sm flex-shrink-0">Buka Panduan</span>
-                                </div>
-                            </a>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-4">
-                        <p class="text-sm text-slate-700">Kerusakan pada komponen ini lebih aman diperiksa langsung oleh teknisi bersertifikat.</p>
-                        <a href="{{ route('service-centers.index', ['brand' => $device?->brand_id]) }}" class="inline-flex items-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2.5 min-h-[44px] rounded-lg text-sm transition-colors">
-                            Cari Service Center Terdekat
-                        </a>
-                    </div>
-                @endif
-            </section>
+    <div class="border border-[#e4e8ee] rounded-xl p-6 sm:p-8 max-w-[750px] mx-auto bg-white space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-block bg-[#fff0d4] text-[#885300] text-[11px] font-bold px-2.5 py-1 rounded-[5px]">
+                Kemungkinan penyebab berdasarkan jawabanmu
+            </span>
+            <a href="{{ route('troubleshoot.flow', ['flow_slug' => $flow->slug, 'restart' => 1, 'device' => $device?->id]) }}" class="text-xs font-bold text-[#245cd7] hover:underline py-1">
+                Ulangi pemeriksaan
+            </a>
         </div>
 
-        <aside class="space-y-6">
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3 text-xs sm:text-sm">
-                <h2 class="font-bold text-slate-900 text-base">Rincian Estimasi</h2>
+        <h2 class="text-2xl sm:text-[28px] font-extrabold text-[#101a2c] tracking-tight">
+            {{ $result->name }}
+        </h2>
 
+        <p class="text-sm sm:text-[15px] text-[#556070] leading-relaxed">
+            {{ $result->summary }}
+        </p>
+
+        @if($result->severity || $result->affected_component || $result->estimated_minutes)
+            <div class="flex flex-wrap items-center gap-2 pt-1">
                 @if($result->severity)
-                <div class="flex justify-between border-b border-slate-100 pb-2">
-                    <span class="text-slate-600">Tingkat Kerusakan:</span>
-                    <span class="font-bold text-slate-900">
-                        {{ $result->severity === 'low' ? 'Rendah' : ($result->severity === 'medium' ? 'Sedang' : 'Tinggi') }}
+                    <span class="inline-block bg-[#f1f3f6] text-[#465366] text-[11px] font-bold px-2.5 py-1 rounded-[5px]">
+                        Tingkat risiko: {{ $result->severity === 'low' ? 'Rendah' : ($result->severity === 'medium' ? 'Sedang' : 'Tinggi') }}
                     </span>
-                </div>
                 @endif
-
                 @if($result->affected_component)
-                <div class="flex justify-between border-b border-slate-100 pb-2">
-                    <span class="text-slate-600">Komponen Terkait:</span>
-                    <span class="font-bold text-slate-900">{{ $result->affected_component }}</span>
-                </div>
-                @endif
-
-                @if($result->estimated_minutes)
-                <div class="flex justify-between border-b border-slate-100 pb-2">
-                    <span class="text-slate-600">Perkiraan Waktu:</span>
-                    <span class="font-bold text-slate-900">{{ $result->estimated_minutes }} menit</span>
-                </div>
-                @endif
-
-                @if($result->estimated_cost_min || $result->estimated_cost_max)
-                <div class="flex justify-between border-b border-slate-100 pb-2">
-                    <span class="text-slate-600">Kisaran Biaya:</span>
-                    <span class="font-bold text-slate-900">
-                        Rp {{ number_format((float) ($result->estimated_cost_min ?? 0), 0, ',', '.') }}
-                        @if($result->estimated_cost_max)
-                            - Rp {{ number_format((float) $result->estimated_cost_max, 0, ',', '.') }}
-                        @endif
+                    <span class="inline-block bg-[#f1f3f6] text-[#465366] text-[11px] font-bold px-2.5 py-1 rounded-[5px]">
+                        Komponen: {{ $result->affected_component }}
                     </span>
-                </div>
                 @endif
-
-                @if($result->repairability_score)
-                <div class="flex justify-between items-center pt-1">
-                    <span class="text-slate-600">Kemudahan Servis:</span>
-                    <span class="text-lg font-extrabold text-blue-700">{{ number_format((float) $result->repairability_score, 1) }} / 10</span>
-                </div>
+                @if($result->estimated_minutes)
+                    <span class="inline-block bg-[#f1f3f6] text-[#465366] text-[11px] font-bold px-2.5 py-1 rounded-[5px]">
+                        Estimasi {{ $result->estimated_minutes }} menit
+                    </span>
                 @endif
             </div>
+        @endif
 
-            @if($brandCenters->isNotEmpty())
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
-                    <h2 class="text-sm font-bold text-slate-900">Service Center {{ $device?->brand?->name }}</h2>
-                    <div class="space-y-3">
-                        @foreach($brandCenters as $center)
-                            <div class="text-xs border-t border-slate-100 pt-2.5 first:border-t-0 first:pt-0">
-                                <p class="font-bold text-slate-900">{{ $center->name }}</p>
-                                <p class="text-slate-600 mt-0.5">{{ $center->city }}</p>
-                            </div>
-                        @endforeach
+        @if($result->causes->isNotEmpty())
+            <div class="pt-3 border-t border-[#e4e8ee] space-y-2.5">
+                <h3 class="text-sm font-bold text-[#101a2c]">Rincian indikasi penyebab:</h3>
+                @foreach($result->causes as $cause)
+                    <div class="p-3.5 rounded-lg bg-[#f5f7fa] text-xs sm:text-[13px]">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-[#101a2c]">{{ $cause->cause_name }}</span>
+                            @if($cause->probability)
+                                <span class="font-bold text-[#245cd7]">Indikasi {{ $cause->probability }}%</span>
+                            @endif
+                        </div>
+                        @if($cause->description)
+                            <p class="text-[#556070] mt-1">{{ $cause->description }}</p>
+                        @endif
                     </div>
-                    <a href="{{ route('service-centers.index', ['brand' => $device?->brand_id]) }}" class="inline-block text-xs font-bold text-blue-700 hover:underline">
-                        Lihat di Peta Service Center
-                    </a>
-                </div>
-            @endif
-
-            <div class="bg-[#0c1527] text-white rounded-2xl p-6 space-y-3">
-                <h2 class="text-sm font-bold text-white">Ragu membongkar sendiri?</h2>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                    Serahkan pemeriksaan perangkat ke pusat servis resmi agar garansi dan komponen tetap terjaga.
-                </p>
-                <a href="{{ route('service-centers.index', ['brand' => $device?->brand_id]) }}" class="inline-flex items-center text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors">
-                    Cari service center resmi
-                </a>
+                @endforeach
             </div>
-        </aside>
+        @endif
 
+        <div class="pt-3 flex flex-wrap items-center gap-3">
+            @if($result->guides->isNotEmpty())
+                <a href="{{ route('repair-guides.show', $result->guides->first()->slug) }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#ffad20] hover:bg-[#f3a112] text-[#142033] font-bold text-sm transition-colors">
+                    Buka panduan rekomendasi
+                </a>
+                <a href="{{ route('service-centers.index', ['brand' => $device?->brand_id]) }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-lg bg-white hover:bg-[#f5f7fa] border border-[#cdd5df] text-[#101a2c] font-bold text-sm transition-colors">
+                    Cari service center
+                </a>
+            @else
+                <a href="{{ route('service-centers.index', ['brand' => $device?->brand_id]) }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-lg bg-[#ffad20] hover:bg-[#f3a112] text-[#142033] font-bold text-sm transition-colors">
+                    Cari service center
+                </a>
+            @endif
+            <a href="{{ route('community.index') }}" class="px-5 py-3 min-h-[44px] inline-flex items-center justify-center rounded-lg bg-white hover:bg-[#f5f7fa] border border-[#cdd5df] text-[#101a2c] font-bold text-sm transition-colors">
+                Tanya komunitas
+            </a>
+        </div>
     </div>
+
+    @if($result->guides->isNotEmpty())
+        <section class="pt-12 max-w-[1020px] mx-auto">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#101a2c] tracking-tight mb-5">
+                Panduan perbaikan terkait
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                @foreach($result->guides as $guide)
+                    @include('partials.guide-card', ['guide' => $guide, 'variant' => $loop->index, 'showSummary' => true])
+                @endforeach
+            </div>
+        </section>
+    @endif
 
 </div>
 @endsection

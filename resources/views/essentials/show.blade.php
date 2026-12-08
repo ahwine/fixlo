@@ -1,49 +1,63 @@
 @extends('layouts.public')
 
-@section('title', $tool->name . ' - Self-Service Essentials Fixlo')
+@section('title', $tool->name . ' - Peralatan Servis Fixlo')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+@php $toolImg = \App\Support\MediaStorage::url($tool->image); @endphp
 
-    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
-        <a href="{{ route('essentials.index') }}" class="hover:text-blue-600">Self-Service Essentials</a>
-        <span>/</span>
-        <span class="text-slate-900 font-bold">{{ $tool->name }}</span>
-    </nav>
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 pb-6">
 
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-3">
-        <span class="inline-block text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded">Peralatan Esensial Servis Mandiri</span>
-        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ $tool->name }}</h1>
-        <p class="text-sm sm:text-base text-slate-700 leading-relaxed max-w-3xl">
-            {{ $tool->description ?? 'Perkakas ini digunakan untuk membantu proses pembongkaran atau perawatan komponen gadget dengan aman.' }}
+    <div class="pt-10 sm:pt-12 pb-7">
+        <nav aria-label="Breadcrumb" class="text-[13px] text-[#556070] mb-5 flex flex-wrap items-center gap-1.5">
+            <a href="{{ route('home') }}" class="font-bold text-[#245cd7] hover:underline">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ route('essentials.index') }}" class="font-bold text-[#245cd7] hover:underline">Peralatan</a>
+            <span aria-hidden="true">/</span>
+            <span>{{ $tool->name }}</span>
+        </nav>
+        <h1 class="text-3xl sm:text-[42px] font-extrabold text-[#101a2c] tracking-tight leading-tight">
+            {{ $tool->name }}
+        </h1>
+        <p class="mt-2 text-sm sm:text-[15px] text-[#556070] max-w-3xl leading-relaxed">
+            {{ $tool->description ?? 'Peralatan ini digunakan untuk membantu proses pembongkaran atau perawatan komponen perangkat dengan aman.' }}
         </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        <section class="lg:col-span-2 space-y-4">
-            <h2 class="text-xl font-bold text-slate-900">Panduan yang Menggunakan {{ $tool->name }} ({{ $guides->count() }})</h2>
-            @forelse($guides as $guide)
-                <a href="{{ route('repair-guides.show', $guide->slug) }}" class="block bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-5 transition-colors group">
-                    <div class="flex flex-wrap items-center gap-2 text-xs mb-1.5">
-                        <span class="font-bold text-blue-700 uppercase">{{ $guide->device?->name ?? 'Gadget' }}</span>
-                        <span class="text-slate-600">{{ $guide->steps_count }} langkah</span>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-7 items-start">
+        <section class="space-y-5">
+            <div class="h-[190px] sm:h-[230px] bg-[#f5f7fa] rounded-xl flex items-center justify-center overflow-hidden p-4">
+                @if($toolImg)
+                    <img src="{{ $toolImg }}" alt="{{ $tool->name }}" width="340" height="210" class="w-full h-full object-contain">
+                @else
+                    <x-tool-illustration :slug="$tool->slug" class="w-full h-44" />
+                @endif
+            </div>
+
+            <div class="pt-3">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#101a2c] tracking-tight mb-4">
+                    Panduan yang Menggunakan {{ $tool->name }} ({{ $guides->count() }})
+                </h2>
+
+                @if($guides->isNotEmpty())
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        @foreach($guides as $guide)
+                            @include('partials.guide-card', ['guide' => $guide, 'variant' => $loop->index, 'showSummary' => true])
+                        @endforeach
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600">{{ $guide->title }}</h3>
-                    <p class="text-xs text-slate-600 mt-1 line-clamp-2">{{ $guide->summary }}</p>
-                </a>
-            @empty
-                <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-600">
-                    Belum ada panduan terbit yang menautkan perkakas ini.
-                </div>
-            @endforelse
+                @else
+                    <div class="border border-[#e4e8ee] rounded-xl p-8 text-center text-sm text-[#556070]">
+                        Belum ada panduan terbit yang menautkan peralatan ini.
+                    </div>
+                @endif
+            </div>
         </section>
 
-        <aside class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
-            <h2 class="text-sm font-bold text-slate-900">Peralatan Esensial Lainnya</h2>
-            <ul class="divide-y divide-slate-100 text-sm">
+        <aside class="bg-[#f5f7fa] rounded-xl p-6 space-y-3">
+            <h2 class="text-base font-bold text-[#101a2c]">Peralatan lainnya</h2>
+            <ul class="divide-y divide-[#dde3ea] text-[13px]">
                 @foreach($otherTools as $other)
                     <li class="py-2.5 first:pt-0 last:pb-0">
-                        <a href="{{ route('essentials.show', $other->slug) }}" class="font-semibold text-slate-800 hover:text-blue-600">
+                        <a href="{{ route('essentials.show', $other->slug) }}" class="font-semibold text-[#101a2c] hover:text-[#245cd7] hover:underline">
                             {{ $other->name }}
                         </a>
                     </li>

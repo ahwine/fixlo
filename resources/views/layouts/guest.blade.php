@@ -1,53 +1,30 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+@extends('layouts.public')
 
-    <title>{{ config('app.name', 'Fixlo') }} - Akun</title>
+@section('title', config('app.name', 'Fixlo') . ' - Akun')
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
+@section('content')
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 py-7 sm:py-10">
+    <div class="max-w-[1020px] mx-auto min-h-[65vh] border border-[#e4e8ee] rounded-[18px] overflow-hidden grid grid-cols-1 lg:grid-cols-2 bg-white">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="font-sans antialiased text-slate-900 bg-[#f8fafc]">
-    <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
-
-        <aside class="hidden lg:flex lg:col-span-5 bg-[#0c1527] text-white p-12 xl:p-16 flex-col justify-between">
-            <div>
-                <a href="{{ route('home') }}" class="inline-block hover:opacity-90 transition-opacity">
-                    <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" width="130" height="40" class="h-9 xl:h-10 w-auto">
-                </a>
-            </div>
-
-            <div class="space-y-4 my-auto py-12">
-                <p class="text-3xl xl:text-4xl font-extrabold tracking-tight leading-snug text-white">
-                    Simpan panduan favorit dan bagikan pengalaman servismu.
-                </p>
-                <p class="text-slate-300 text-sm xl:text-base leading-relaxed">
-                    Membaca panduan dan cek gejala tetap gratis tanpa akun. Masuk jika ingin menyimpan panduan atau menulis panduan baru untuk komunitas.
-                </p>
-            </div>
-
-            <div class="text-xs text-slate-300 font-medium">
-                Panduan servis gadget oleh komunitas.
+        <aside class="bg-[#101a2c] text-white p-7 sm:p-12 flex flex-col justify-center">
+            <span class="uppercase font-extrabold tracking-[1.6px] text-[11px] text-[#ffbc43]">
+                Komunitas Fixlo
+            </span>
+            <p class="mt-4 text-3xl sm:text-[38px] font-extrabold tracking-tight leading-tight text-white">
+                Perbaiki. Pelajari. Bagikan.
+            </p>
+            <p class="mt-3 text-sm sm:text-[15px] text-[#c6cfdd] leading-relaxed">
+                Simpan panduan, catat riwayat pemeriksaan, dan bantu pengguna lain dengan pengalaman perbaikanmu.
+            </p>
+            <div class="max-w-[270px] mt-5">
+                <x-redesign-hero-art :decorative="true" />
             </div>
         </aside>
 
-        <main class="lg:col-span-7 flex flex-col justify-center items-center p-6 sm:p-12 lg:p-16">
-            <div class="lg:hidden mb-8 text-center">
-                <a href="{{ route('home') }}" class="inline-block hover:opacity-90 transition-opacity">
-                    <img src="{{ asset('images/fixlo-logo.png') }}" alt="Fixlo" width="120" height="36" class="h-9 w-auto mx-auto">
-                </a>
-            </div>
-
-            <div class="w-full max-w-md">
-                {{ $slot }}
-            </div>
-        </main>
+        <div class="p-7 sm:p-12 self-center w-full">
+            {{ $slot }}
+        </div>
 
     </div>
-</body>
-</html>
+</div>
+@endsection

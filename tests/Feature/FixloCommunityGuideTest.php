@@ -35,6 +35,7 @@ class FixloCommunityGuideTest extends TestCase
 
         $this->get('/essentials')->assertOk()->assertSee('Obeng Presisi Phillips #000');
         $this->get('/essentials/obeng-phillips-000')->assertOk()->assertSee('Panduan yang Menggunakan');
+        $this->get('/community')->assertOk()->assertSee('Segera Hadir')->assertDontSee('Diskusi contoh');
     }
 
     public function test_regular_user_can_submit_and_edit_own_guide_as_pending_until_admin_approves(): void

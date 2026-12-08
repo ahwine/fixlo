@@ -59,6 +59,9 @@ Route::get('/repair-guides/{guide_slug}', [RepairGuideController::class, 'show']
 // Direktori Service Center Resmi
 Route::get('/service-centers', [ServiceCenterController::class, 'index'])->name('service-centers.index');
 
+// Ruang Komunitas (halaman kosong jujur / segera hadir sesuai tahap pengembangan)
+Route::view('/community', 'community.index')->name('community.index');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [AccountController::class, 'dashboard'])->name('dashboard');
     Route::post('/repair-guides/{guide}/save', [AccountController::class, 'toggleSavedGuide'])->name('repair-guides.save');
