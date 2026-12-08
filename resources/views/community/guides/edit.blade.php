@@ -3,7 +3,7 @@
 @section('title', 'Kelola Panduan: ' . $guide->title . ' - Fixlo')
 
 @section('content')
-<div class="max-w-[1230px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
+<div class="w-full max-w-[1280px] mx-auto px-4 sm:px-8 py-10 sm:py-12">
     <div class="max-w-4xl space-y-8">
 
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -32,14 +32,14 @@
     </header>
 
     @if($guide->moderation_notes)
-        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm">
+        <div class="p-4 rounded-[3px] bg-amber-50 border border-amber-200 text-amber-950 text-sm">
             <p class="font-bold">Catatan Moderator Admin:</p>
             <p class="mt-1">{{ $guide->moderation_notes }}</p>
         </div>
     @endif
 
     @if($errors->any())
-        <div class="p-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-xl text-sm">
+        <div class="p-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-[3px] text-sm">
             <p class="font-bold mb-1">Periksa kembali isian formulir:</p>
             <ul class="list-disc list-inside space-y-0.5">
                 @foreach($errors->all() as $error)
@@ -50,7 +50,7 @@
     @endif
 
     <!-- Form Informasi Utama -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+    <section class="bg-white border border-slate-200 rounded-[3px] p-6 space-y-4">
         <h2 class="text-lg font-bold text-slate-900">1. Informasi Utama Panduan</h2>
         <form action="{{ route('community.guides.update', $guide->id) }}" method="POST" class="space-y-4">
             @csrf
@@ -125,7 +125,7 @@
 
     <!-- Perkakas & Suku Cadang -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-[3px] p-6 space-y-4">
             <h2 class="text-base font-bold text-slate-900">2. Perkakas yang Dibutuhkan</h2>
             <form action="{{ route('community.guides.tools.sync', $guide->id) }}" method="POST" class="space-y-4">
                 @csrf
@@ -141,7 +141,7 @@
             </form>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-[3px] p-6 space-y-4">
             <h2 class="text-base font-bold text-slate-900">3. Suku Cadang (Sparepart)</h2>
             <form action="{{ route('community.guides.parts.sync', $guide->id) }}" method="POST" class="space-y-4">
                 @csrf
@@ -159,12 +159,12 @@
     </section>
 
     <!-- Langkah Perbaikan -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
+    <section class="bg-white border border-slate-200 rounded-[3px] p-6 space-y-5">
         <h2 class="text-lg font-bold text-slate-900">4. Langkah-Langkah Perbaikan ({{ $guide->steps->count() }})</h2>
         @if($guide->steps->isNotEmpty())
             <div class="space-y-3">
                 @foreach($guide->steps as $step)
-                    <div class="p-4 border border-slate-200 rounded-xl flex items-start justify-between gap-4">
+                    <div class="p-4 border border-slate-200 rounded-[3px] flex items-start justify-between gap-4">
                         <div class="space-y-1">
                             <p class="font-bold text-slate-900 text-sm">Langkah {{ $step->step_number }}: {{ $step->title }}</p>
                             <p class="text-sm text-slate-700">{{ $step->content }}</p>

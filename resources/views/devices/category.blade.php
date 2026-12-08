@@ -36,9 +36,9 @@
                     $score = $device->overallRepairabilityScore();
                     $imgUrl = \App\Support\MediaStorage::url($device->image);
                 @endphp
-                <a href="{{ route('devices.show', $device->slug) }}" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-500 transition-colors flex flex-col justify-between group">
+                <a href="{{ route('devices.show', $device->slug) }}" class="bg-white p-5 rounded-[3px] border border-slate-200 hover:border-blue-500 transition-colors flex flex-col justify-between group">
                     <div>
-                        <div class="aspect-video bg-slate-100 rounded-xl mb-4 overflow-hidden flex items-center justify-center border border-slate-200/70">
+                        <div class="aspect-video bg-slate-100 rounded-[3px] mb-4 overflow-hidden flex items-center justify-center border border-slate-200/70">
                             @if($imgUrl)
                                 <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="180" loading="lazy" class="w-full h-full object-cover">
                             @else
@@ -60,7 +60,7 @@
             {{ $devices->links() }}
         </div>
     @else
-        <div class="text-center py-12 bg-white rounded-2xl border border-slate-200 space-y-2">
+        <div class="text-center py-12 bg-white rounded-[3px] border border-slate-200 space-y-2">
             <h2 class="text-lg font-bold text-slate-900">Perangkat belum tersedia</h2>
             <p class="text-sm text-slate-600">Belum ada model yang cocok untuk filter kategori ini.</p>
             <a href="{{ route('devices.index') }}" class="inline-block mt-2 text-sm font-bold text-blue-600 hover:underline">Kembali ke katalog perangkat</a>
