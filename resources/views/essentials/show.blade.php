@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $tool->name . ' - Peralatan Servis Fixlo')
+@section('title', $tool->name . ' - Fixlo')
 
 @section('content')
 @php $toolImg = \App\Support\MediaStorage::url($tool->image); @endphp

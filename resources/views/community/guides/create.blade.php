@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Tulis Panduan Komunitas - Fixlo')
+@section('title', 'Tulis Panduan - Fixlo')
 
 @section('content')
 <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-8 py-10 sm:py-12">

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Komunitas Perbaikan Fixlo')
+@section('title', 'Komunitas - Fixlo')
 
 @section('content')
 

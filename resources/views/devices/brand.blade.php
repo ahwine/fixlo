@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Perangkat ' . $brand->name . ' - Fixlo')
+@section('title', $brand->name . ' - Fixlo')
 
 @section('content')
 <div class="max-w-[1230px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">

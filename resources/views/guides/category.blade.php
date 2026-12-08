@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $category->name . ' - Pilih Merek di Fixlo')
+@section('title', $category->name . ' - Fixlo')
 
 @section('content')
 

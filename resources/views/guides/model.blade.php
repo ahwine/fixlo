@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Panduan Servis ' . $device->name . ' - Fixlo')
+@section('title', $device->name . ' - Fixlo')
 
 @section('content')
     @include('partials.device-manual', [

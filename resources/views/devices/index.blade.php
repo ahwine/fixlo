@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Katalog Perangkat - Fixlo')
+@section('title', 'Perangkat - Fixlo')
 
 @section('content')
 <div class="max-w-[1230px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-10">

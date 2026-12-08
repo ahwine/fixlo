@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Fixlo - Dokumentasi Servis & Cek Gejala Perangkat')
+@section('title', 'Fixlo')
 
 @section('content')
 

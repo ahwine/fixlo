@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Hasil Pemeriksaan: ' . $result->name . ' - Fixlo')
+@section('title', $result->name . ' - Fixlo')
 
 @section('content')
 
