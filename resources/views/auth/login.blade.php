@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Masuk - Fixlo">
     <div class="space-y-5 max-w-md">
 
         <div>

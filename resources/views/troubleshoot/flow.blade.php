@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $flow->name . ' - Cek Gejala Fixlo')
+@section('title', $flow->name . ' - Fixlo')
 
 @section('content')
 @php

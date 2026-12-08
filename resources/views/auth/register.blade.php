@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="Daftar - Fixlo">
     <div class="space-y-5 max-w-md">
 
         <div>

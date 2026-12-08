@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Cari di Fixlo' . ($query ? ': ' . $query : ''))
+@section('title', ($query ?: 'Cari') . ' - Fixlo')
 
 @section('content')
 

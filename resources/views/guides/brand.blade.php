@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $brand->name . ' (' . $category->name . ') - Pilih Model di Fixlo')
+@section('title', $brand->name . ' - Fixlo')
 
 @section('content')
 

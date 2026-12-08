@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Temukan Service Center Resmi - Fixlo')
+@section('title', 'Service Center - Fixlo')
 
 @push('head')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />

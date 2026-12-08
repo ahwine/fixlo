@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', config('app.name', 'Fixlo') . ' - Akun')
+@section('title', $title)
 
 @section('content')
 <div class="w-full max-w-[1160px] mx-auto px-4 sm:px-8 py-9 sm:py-12">
