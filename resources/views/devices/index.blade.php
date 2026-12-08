@@ -3,7 +3,7 @@
 @section('title', 'Katalog Perangkat - Fixlo')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-10">
     <div>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Katalog Perangkat</h1>
         <p class="mt-2 text-slate-700 text-sm sm:text-base">Pilih kategori atau merek gadget untuk melihat masalah umum, skor kemudahan servis, dan panduan perbaikannya.</p>

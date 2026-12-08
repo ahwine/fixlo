@@ -1,59 +1,64 @@
 @extends('layouts.public')
 
-@section('title', 'Cari Service Center Resmi - Fixlo')
+@section('title', 'Temukan Service Center Resmi - Fixlo')
 
 @push('head')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 @endpush
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 pb-8">
 
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div class="pt-10 sm:pt-12 pb-7 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Cari Service Center Resmi
+            <nav aria-label="Breadcrumb" class="text-[13px] text-[#556070] mb-5 flex flex-wrap items-center gap-1.5">
+                <a href="{{ route('home') }}" class="font-bold text-[#245cd7] hover:underline">Beranda</a>
+                <span aria-hidden="true">/</span>
+                <span>Service Center</span>
+            </nav>
+            <h1 class="text-3xl sm:text-[42px] font-extrabold text-[#101a2c] tracking-tight leading-tight">
+                Temukan service center resmi
             </h1>
-            <p class="mt-2 text-slate-700 text-sm sm:text-base">
-                Temukan pusat servis resmi dan authorized berdasarkan merek, kota, atau jarak terdekat dari lokasimu.
+            <p class="mt-2 text-sm sm:text-[15px] text-[#556070]">
+                Cari berdasarkan merek dan lokasi pusat servis resmi atau authorized.
             </p>
         </div>
 
         <button
             type="button"
             id="btn-use-location"
-            class="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-[#0c1527] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors self-start"
+            class="px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-[#101a2c] hover:bg-slate-800 text-white text-xs sm:text-[13px] font-bold transition-colors self-start"
         >
-            <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <svg class="w-4 h-4 text-[#ffad20]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span>{{ $hasUserCoords ? 'Perbarui Lokasi Saya' : 'Urutkan dari Lokasi Saya' }}</span>
+            <span>{{ $hasUserCoords ? 'Perbarui lokasi saya' : 'Urutkan dari lokasi saya' }}</span>
         </button>
     </div>
 
-    <div id="geo-status" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
+    <div id="geo-status" class="hidden mb-4 rounded-xl p-3.5 text-sm font-medium"></div>
 
-    <!-- Filter Bar -->
-    <form id="sc-filter-form" action="{{ route('service-centers.index') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-white p-4 rounded-2xl border border-slate-200 items-center">
+    <!-- Toolbar Filter -->
+    <form id="sc-filter-form" action="{{ route('service-centers.index') }}" method="GET" class="flex flex-wrap gap-3 mb-6">
         <input type="hidden" name="lat" id="input-lat" value="{{ request('lat') }}">
         <input type="hidden" name="lng" id="input-lng" value="{{ request('lng') }}">
 
-        <div class="sm:col-span-4">
-            <label for="sc-q" class="sr-only">Kota atau alamat</label>
+        <div class="flex-1 min-w-[220px]">
+            <label for="sc-q" class="sr-only">Kota atau nama pusat servis</label>
             <input
                 id="sc-q"
                 type="text"
                 name="q"
                 value="{{ request('q') }}"
-                placeholder="Kota, provinsi, atau nama tempat"
-                class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 placeholder-slate-500 bg-white"
+                placeholder="Kota atau nama pusat servis"
+                class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#d8dee7] rounded-lg bg-white text-sm text-[#101a2c] placeholder-[#556070]"
             >
         </div>
 
-        <div class="sm:col-span-3">
+        <div>
             <label for="sc-brand" class="sr-only">Pilih merek</label>
-            <select id="sc-brand" name="brand" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 text-slate-800 bg-white">
+            <select id="sc-brand" name="brand" class="px-3.5 py-2.5 min-h-[44px] border border-[#d8dee7] rounded-lg bg-white text-sm text-[#101a2c]">
                 <option value="">Semua merek</option>
                 @foreach($brands as $brand)
                     <option value="{{ $brand->id }}" {{ (string) request('brand') === (string) $brand->id ? 'selected' : '' }}>
@@ -63,37 +68,25 @@
             </select>
         </div>
 
-        <div class="sm:col-span-3">
+        <div>
             <label for="sc-type" class="sr-only">Pilih jenis layanan</label>
-            <select id="sc-type" name="type" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-blue-500 text-slate-800 bg-white">
+            <select id="sc-type" name="type" class="px-3.5 py-2.5 min-h-[44px] border border-[#d8dee7] rounded-lg bg-white text-sm text-[#101a2c]">
                 <option value="">Semua jenis</option>
                 <option value="official" {{ request('type') === 'official' ? 'selected' : '' }}>Resmi (Official)</option>
                 <option value="authorized" {{ request('type') === 'authorized' ? 'selected' : '' }}>Authorized</option>
             </select>
         </div>
 
-        <div class="sm:col-span-2">
-            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 min-h-[44px] px-6 rounded-lg text-sm transition-colors">
-                Cari
-            </button>
-        </div>
+        <button type="submit" class="px-5 py-2.5 min-h-[44px] rounded-lg bg-[#ffad20] hover:bg-[#f3a112] text-[#142033] font-bold text-sm transition-colors">
+            Cari
+        </button>
     </form>
 
-    <!-- Konten 2 Kolom: Peta Kiri/Atas (Mobile-first) & Daftar Kanan/Bawah -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Split List + Peta -->
+    <div class="grid grid-cols-1 lg:grid-cols-[390px_1fr] gap-5 items-start">
 
-        <!-- Peta Lokasi Interaktif (tampil dahulu di mobile sesuai DESIGN-SYSTEM.md) -->
-        <div class="lg:col-span-7 lg:order-2 lg:sticky lg:top-24">
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-                <div id="service-center-map" class="w-full h-[360px] sm:h-[480px] lg:h-[560px] bg-slate-100 flex items-center justify-center text-sm text-slate-600">
-                    Memuat peta lokasi service center...
-                </div>
-            </div>
-        </div>
-
-        <!-- Daftar Kartu Service Center -->
-        <div class="lg:col-span-5 lg:order-1 space-y-4">
-            @forelse($centers as $center)
+        <div class="border border-[#e4e8ee] rounded-xl overflow-y-auto max-h-[400px] lg:h-[550px] lg:max-h-none bg-white divide-y divide-[#e4e8ee]" id="sc-results-list">
+            @forelse($centers as $index => $center)
                 @php
                     $distance = $center->getAttribute('distance_km');
                     $hoursText = $serviceCenterService->formatOpeningHours($center->opening_hours);
@@ -105,75 +98,88 @@
                 @endphp
                 <article
                     data-center-id="{{ $center->id }}"
-                    class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-2.5 hover:border-blue-400 transition-colors"
+                    data-center-label="{{ $center->name }} · {{ $center->city }}"
+                    class="js-result-row p-5 transition-colors {{ $index === 0 ? 'bg-[#fff6e6]' : 'hover:bg-[#f7f8fa]' }}"
                 >
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             @if($center->type === 'official')
-                                <span class="bg-blue-100 text-blue-900 text-xs font-bold px-2.5 py-0.5 rounded">Resmi</span>
+                                <span class="inline-block bg-[#fff0d4] text-[#885300] text-[11px] font-bold px-2 py-0.5 rounded-[5px]">Resmi</span>
                             @else
-                                <span class="bg-slate-100 text-slate-800 text-xs font-bold px-2.5 py-0.5 rounded">Authorized</span>
+                                <span class="inline-block bg-[#f1f3f6] text-[#465366] text-[11px] font-bold px-2 py-0.5 rounded-[5px]">Authorized</span>
                             @endif
-                            <span class="text-xs font-bold text-slate-700">{{ $center->brand?->name }}</span>
+                            @if($center->brand)
+                                <span class="inline-block bg-[#f1f3f6] text-[#465366] text-[11px] font-bold px-2 py-0.5 rounded-[5px]">{{ $center->brand->name }}</span>
+                            @endif
                         </div>
+
                         @if($distance !== null)
-                            <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200">
+                            <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                                 {{ number_format((float) $distance, 1) }} km
                             </span>
                         @endif
                     </div>
 
-                    <h2 class="text-base font-bold text-slate-900">{{ $center->name }}</h2>
+                    <h2 class="text-base font-bold text-[#101a2c]">
+                        {{ $center->name }}
+                    </h2>
 
-                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <p class="mt-1 text-xs sm:text-[13px] text-[#556070] leading-relaxed">
                         {{ $center->address }}, {{ $center->city }}{{ $center->province ? ', ' . $center->province : '' }}
                     </p>
 
-                    @if($center->supported_services)
-                        <p class="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5">
-                            Layanan: {{ $center->supported_services }}
-                        </p>
-                    @endif
+                    <p class="mt-1 text-xs text-[#556070]">{{ $hoursText }}</p>
 
-                    <p class="text-xs text-slate-600">{{ $hoursText }}</p>
-
-                    @if($center->verification_source)
-                        <p class="text-[11px] text-slate-600">
-                            Sumber verifikasi: {{ $center->verification_source }}
-                            @if($center->verified_at)
-                                ({{ $center->verified_at->translatedFormat('d M Y') }})
-                            @endif
-                        </p>
-                    @endif
-
-                    <div class="flex flex-wrap items-center gap-4 pt-2 text-xs font-bold text-blue-700">
-                        @if($center->phone)
-                            <a href="tel:{{ $center->phone }}" class="hover:underline py-1">Telepon: {{ $center->phone }}</a>
-                        @endif
-                        <a href="{{ $directions }}" target="_blank" rel="noopener noreferrer" class="hover:underline py-1">Petunjuk arah</a>
+                    <div class="mt-3 flex flex-wrap items-center gap-4 text-[13px] font-bold">
                         @if($center->latitude && $center->longitude)
-                            <button type="button" class="js-focus-marker hover:underline text-slate-800 py-1" data-lat="{{ $center->latitude }}" data-lng="{{ $center->longitude }}" data-id="{{ $center->id }}">
-                                Fokus di peta
+                            <button
+                                type="button"
+                                class="js-focus-marker text-[#245cd7] hover:underline py-1"
+                                data-lat="{{ $center->latitude }}"
+                                data-lng="{{ $center->longitude }}"
+                                data-id="{{ $center->id }}"
+                                data-label="{{ $center->name }} · {{ $center->city }}"
+                            >
+                                Fokus pada peta
                             </button>
+                        @endif
+                        <a href="{{ $directions }}" target="_blank" rel="noopener noreferrer" class="text-[#245cd7] hover:underline py-1">
+                            Petunjuk arah
+                        </a>
+                        @if($center->phone)
+                            <a href="tel:{{ $center->phone }}" class="text-[#101a2c] hover:underline py-1">
+                                {{ $center->phone }}
+                            </a>
                         @endif
                     </div>
                 </article>
             @empty
-                <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2">
-                    <h2 class="text-base font-bold text-slate-900">Service center tidak ditemukan</h2>
-                    <p class="text-sm text-slate-600">Belum ada lokasi service center yang cocok dengan pencarianmu.</p>
-                    <a href="{{ route('service-centers.index') }}" class="inline-block text-xs font-bold text-blue-700 hover:underline">Reset filter</a>
+                <div class="p-8 text-center space-y-2">
+                    <h2 class="text-sm font-bold text-[#101a2c]">Tidak ada lokasi yang cocok</h2>
+                    <p class="text-xs text-[#556070]">Ubah kata kunci kota atau reset filter merek.</p>
+                    <a href="{{ route('service-centers.index') }}" class="inline-block text-xs font-bold text-[#245cd7] hover:underline">Reset filter</a>
                 </div>
             @endforelse
+        </div>
 
-            @if($centers->hasPages())
-                <div class="pt-4">
-                    {{ $centers->links() }}
+        <div class="relative rounded-xl overflow-hidden border border-[#e4e8ee] bg-[#e8efed] h-[360px] lg:h-[550px]">
+            <div id="service-center-map" class="w-full h-full flex items-center justify-center text-sm text-[#556070]">
+                Memuat peta lokasi service center...
+            </div>
+            @if($centers->isNotEmpty())
+                <div id="map-active-note" class="pointer-events-none absolute bottom-3.5 left-3.5 z-[500] bg-white/95 border border-[#e4e8ee] px-3.5 py-2 rounded-lg text-xs font-bold text-[#101a2c] shadow-sm">
+                    {{ $centers->first()->name }} · {{ $centers->first()->city }}
                 </div>
             @endif
         </div>
 
     </div>
+
+    @if($centers->hasPages())
+        <div class="mt-6">
+            {{ $centers->links() }}
+        </div>
+    @endif
 
 </div>
 @endsection
@@ -184,6 +190,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     const markersData = @json($mapMarkers);
     const mapEl = document.getElementById('service-center-map');
+    const mapNote = document.getElementById('map-active-note');
     const geoBtn = document.getElementById('btn-use-location');
     const geoStatus = document.getElementById('geo-status');
     const filterForm = document.getElementById('sc-filter-form');
@@ -194,14 +201,25 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!geoStatus) return;
         geoStatus.textContent = message;
         geoStatus.className = isError
-            ? 'rounded-xl p-3.5 text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900'
-            : 'rounded-xl p-3.5 text-sm font-medium bg-blue-50 border border-blue-200 text-blue-900';
+            ? 'mb-4 rounded-xl p-3.5 text-sm font-medium bg-[#fff8eb] border border-[#f5d491] text-[#6e4200]'
+            : 'mb-4 rounded-xl p-3.5 text-sm font-medium bg-[#f2f5f8] border border-[#dce2e9] text-[#101a2c]';
+    }
+
+    function highlightRow(id, label) {
+        document.querySelectorAll('.js-result-row').forEach(function (row) {
+            const active = Number(row.getAttribute('data-center-id')) === Number(id);
+            row.classList.toggle('bg-[#fff6e6]', active);
+            row.classList.toggle('hover:bg-[#f7f8fa]', !active);
+        });
+        if (mapNote && label) {
+            mapNote.textContent = label;
+        }
     }
 
     if (geoBtn) {
         geoBtn.addEventListener('click', function () {
             if (!navigator.geolocation) {
-                showGeoStatus('Browser ini tidak mendukung akses lokasi otomatis. Gunakan pencarian nama kota di bawah.', true);
+                showGeoStatus('Browser ini tidak mendukung akses lokasi otomatis. Ketik nama kota secara manual.', true);
                 return;
             }
             showGeoStatus('Meminta izin lokasi dari browser...', false);
@@ -212,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     filterForm.submit();
                 },
                 function () {
-                    showGeoStatus('Akses lokasi ditolak atau tidak tersedia. Silakan ketik nama kota atau alamat secara manual.', true);
+                    showGeoStatus('Akses lokasi ditolak atau tidak tersedia. Ketik nama kota secara manual.', true);
                 },
                 { timeout: 8000 }
             );
@@ -221,7 +239,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (typeof L === 'undefined' || !mapEl) {
         if (mapEl) {
-            mapEl.innerHTML = '<div class="p-6 text-center text-sm text-slate-600">Peta interaktif tidak dapat dimuat (periksa koneksi internet). Gunakan daftar alamat dan tombol Petunjuk arah di samping.</div>';
+            mapEl.innerHTML = '<div class="p-6 text-center text-sm text-[#556070]">Peta interaktif tidak dapat dimuat. Gunakan daftar alamat dan tautan Petunjuk arah di sebelah kiri.</div>';
         }
         return;
     }
@@ -248,17 +266,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const popupHtml = `
             <div style="min-width:200px;font-family:sans-serif;font-size:12px;line-height:1.45;">
-                <div style="font-weight:700;color:#1d4ed8;">${item.brand_name} - ${item.type_label}</div>
-                <div style="font-weight:700;font-size:13px;margin-top:2px;color:#0f172a;">${item.name}</div>
-                <div style="color:#475569;margin-top:4px;">${item.address}, ${item.city}</div>
+                <div style="font-weight:700;color:#245cd7;">${item.brand_name} · ${item.type_label}</div>
+                <div style="font-weight:700;font-size:13px;margin-top:2px;color:#101a2c;">${item.name}</div>
+                <div style="color:#556070;margin-top:4px;">${item.address}, ${item.city}</div>
                 ${distanceHtml}
                 <div style="margin-top:6px;">
-                    <a href="${item.directions_url}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;">Petunjuk arah &rarr;</a>
+                    <a href="${item.directions_url}" target="_blank" rel="noopener noreferrer" style="color:#245cd7;font-weight:700;">Petunjuk arah</a>
                 </div>
             </div>
         `;
 
         const marker = L.marker([item.latitude, item.longitude]).addTo(map).bindPopup(popupHtml);
+        marker.on('click', function () {
+            highlightRow(item.id, item.name + ' · ' + item.city);
+        });
         leafletMarkers[item.id] = marker;
         bounds.push([item.latitude, item.longitude]);
     });
@@ -272,6 +293,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const id = Number(btn.getAttribute('data-id'));
             const lat = Number(btn.getAttribute('data-lat'));
             const lng = Number(btn.getAttribute('data-lng'));
+            const label = btn.getAttribute('data-label');
+            highlightRow(id, label);
             map.setView([lat, lng], 15);
             if (leafletMarkers[id]) {
                 leafletMarkers[id].openPopup();

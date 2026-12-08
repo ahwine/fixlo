@@ -3,7 +3,7 @@
 @section('title', 'Kelola Panduan: ' . $guide->title . ' - Fixlo')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
     <div class="max-w-4xl space-y-8">
 
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

@@ -1,149 +1,119 @@
 @extends('layouts.public')
 
-@section('title', 'Diagnosa: ' . $flow->name . ' - Fixlo')
+@section('title', $flow->name . ' - Cek Gejala Fixlo')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+@php
+    $progressPercent = min(100, max(10, (int) round(($currentStepNumber / max($totalQuestions, 1)) * 100)));
+@endphp
 
-    <div class="space-y-4">
-        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-slate-600 font-medium flex flex-wrap items-center gap-2">
-            <a href="{{ route('troubleshoot.index') }}" class="hover:text-blue-600">Diagnosa</a>
-            <span>/</span>
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 pb-8">
+
+    <div class="pt-10 sm:pt-12 pb-7">
+        <nav aria-label="Breadcrumb" class="text-[13px] text-[#556070] mb-5 flex flex-wrap items-center gap-1.5">
+            <a href="{{ route('home') }}" class="font-bold text-[#245cd7] hover:underline">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ route('troubleshoot.index') }}" class="font-bold text-[#245cd7] hover:underline">Cek Gejala</a>
             @if($device)
-                <a href="{{ route('devices.show', $device->slug) }}" class="hover:text-blue-600">{{ $device->name }}</a>
-                <span>/</span>
+                <span aria-hidden="true">/</span>
+                <a href="{{ route('devices.show', $device->slug) }}" class="font-bold text-[#245cd7] hover:underline">{{ $device->name }}</a>
             @endif
-            <span class="text-slate-900 font-bold">{{ $flow->name }}</span>
         </nav>
-
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-            <span class="bg-slate-200 text-slate-800 font-semibold px-4 py-1.5 rounded-full">
-                1 Perangkat{{ $device ? ': ' . $device->name : '' }}
-            </span>
-            <span class="bg-blue-600 text-white font-semibold px-4 py-1.5 rounded-full">
-                2 Kenali masalah
-            </span>
-            <span class="bg-slate-200 text-slate-700 font-semibold px-4 py-1.5 rounded-full">
-                3 Kemungkinan solusi
-            </span>
-        </div>
+        <h1 class="text-3xl sm:text-[38px] font-extrabold text-[#101a2c] tracking-tight leading-tight">
+            {{ $flow->name }}
+        </h1>
+        <p class="mt-1.5 text-sm sm:text-[15px] text-[#556070]">
+            Pemeriksaan singkat{{ $device ? ' · ' . $device->name : '' }}
+        </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+    <div class="border border-[#e4e8ee] rounded-xl p-6 sm:p-8 max-w-[750px] mx-auto bg-white">
+        @if($question)
+            <span class="inline-block bg-[#f1f3f6] text-[#465366] text-[11px] font-bold px-2.5 py-1 rounded-[5px]">
+                Pertanyaan {{ $currentStepNumber }} dari {{ $totalQuestions }}
+            </span>
 
-        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10">
-            @if($question)
-                <form action="{{ route('troubleshoot.process', $flow->slug) }}" method="POST">
+            <div class="h-[5px] bg-[#e8ebef] my-4 rounded">
+                <div class="h-[5px] bg-[#ffad20] rounded transition-all" style="width: {{ $progressPercent }}%"></div>
+            </div>
+
+            <h2 class="text-xl sm:text-[26px] font-extrabold text-[#101a2c] tracking-tight leading-snug mb-5">
+                {{ $question->question_text }}
+            </h2>
+
+            @error('option_id')
+                <div class="mb-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 text-sm font-medium">
+                    {{ $message }}
+                </div>
+            @enderror
+
+            @if($question->options->isNotEmpty())
+                <form action="{{ route('troubleshoot.process', $flow->slug) }}" method="POST" class="space-y-2.5">
                     @csrf
+                    <input type="hidden" name="action" value="next">
+                    <input type="hidden" name="question_id" value="{{ $question->id }}">
                     @if($device)
                         <input type="hidden" name="device_id" value="{{ $device->id }}">
                     @endif
-                    <input type="hidden" name="question_id" value="{{ $question->id }}">
 
-                    <span class="text-xs font-bold uppercase tracking-wider text-blue-700 block mb-2">
-                        Pertanyaan {{ $currentStepNumber }} dari {{ $totalQuestions }}
-                    </span>
-
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-6">
-                        {{ $question->question_text }}
-                    </h1>
-
-                    @error('option_id')
-                        <div class="mb-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium">
-                            {{ $message }}
-                        </div>
-                    @enderror
-
-                    @if($question->options->isNotEmpty())
-                        <fieldset class="space-y-3 mb-8">
-                            <legend class="sr-only">Pilih jawaban yang paling sesuai</legend>
-                            @foreach($question->options as $idx => $opt)
-                                <label for="opt-{{ $opt->id }}" class="flex items-center p-4 min-h-[52px] border border-slate-300 rounded-xl hover:border-blue-500 has-[:checked]:border-2 has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/50 transition-colors">
-                                    <input
-                                        id="opt-{{ $opt->id }}"
-                                        type="radio"
-                                        name="option_id"
-                                        value="{{ $opt->id }}"
-                                        class="text-blue-600 focus:ring-blue-500 h-4 w-4 border-slate-400"
-                                        {{ $idx === 0 ? 'checked' : '' }}
-                                    >
-                                    <span class="ml-3.5 text-sm font-semibold text-slate-900">
-                                        {{ $opt->label }}
-                                    </span>
-                                </label>
-                            @endforeach
-                        </fieldset>
-                    @else
-                        <div class="p-6 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm mb-8">
-                            Pertanyaan ini belum memiliki pilihan jawaban. Tambahkan pilihan jawaban melalui panel Admin.
-                        </div>
-                    @endif
-
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-slate-200">
-                        <div class="flex items-center gap-3">
-                            @if(count($answeredHistory) > 0)
-                                <button type="submit" name="action" value="back" formnovalidate class="px-4 py-2.5 min-h-[44px] rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
-                                    Kembali
-                                </button>
-                            @else
-                                <a href="{{ route('troubleshoot.index') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
-                                    Daftar Diagnosa
-                                </a>
-                            @endif
-
-                            <button type="submit" name="action" value="restart" formnovalidate class="px-3 py-2.5 min-h-[44px] text-sm font-semibold text-slate-600 hover:text-slate-900">
-                                Ulangi
-                            </button>
-                        </div>
-
-                        @if($question->options->isNotEmpty())
-                            <button type="submit" name="action" value="next" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-2.5 min-h-[44px] rounded-lg text-sm transition-colors">
-                                Lanjut
-                            </button>
-                        @endif
-                    </div>
+                    @foreach($question->options as $opt)
+                        <button
+                            type="submit"
+                            name="option_id"
+                            value="{{ $opt->id }}"
+                            class="block w-full text-left bg-white hover:bg-[#fff8eb] border border-[#e4e8ee] hover:border-[#ffad20] rounded-[9px] p-4 min-h-[52px] text-sm sm:text-[15px] font-semibold text-[#101a2c] transition-colors"
+                        >
+                            {{ $opt->label }}
+                        </button>
+                    @endforeach
                 </form>
             @else
-                <div class="text-center py-10 space-y-3">
-                    <h1 class="text-xl font-bold text-slate-900">Alur diagnosa belum memiliki pertanyaan</h1>
-                    <p class="text-sm text-slate-600">Silakan lengkapi pertanyaan alur diagnosa ini melalui panel Admin.</p>
-                    <a href="{{ route('troubleshoot.index') }}" class="inline-block px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-bold">Kembali ke Daftar Diagnosa</a>
+                <div class="p-5 rounded-lg bg-[#fff8eb] border border-[#f5d491] text-[#6e4200] text-sm">
+                    Pertanyaan ini belum memiliki pilihan jawaban. Tambahkan pilihan jawaban melalui panel Admin.
                 </div>
             @endif
-        </div>
 
-        <aside class="space-y-6">
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
-                <h2 class="text-sm font-bold text-slate-900">Jawaban Kamu</h2>
-                @if(!empty($answeredHistory))
-                    <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700 border-t border-slate-100 pt-3">
-                        @foreach($answeredHistory as $index => $entry)
-                            <li>
-                                <span class="text-slate-600">{{ $index + 1 }}. {{ $entry['question']->question_text }}</span>
-                                <span class="block font-bold text-slate-900 mt-0.5">{{ $entry['option']->label }}</span>
-                            </li>
-                        @endforeach
-                    </ol>
-                @else
-                    <p class="text-xs text-slate-600 border-t border-slate-100 pt-3">Belum ada jawaban tercatat. Jawab pertanyaan di sebelah kiri untuk memulai.</p>
-                @endif
-            </div>
+            <div class="mt-6 pt-4 border-t border-[#e4e8ee] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-[13px]">
+                <div class="flex items-center gap-3">
+                    @if(count($answeredHistory) > 0)
+                        <form action="{{ route('troubleshoot.process', $flow->slug) }}" method="POST" class="inline">
+                            @csrf
+                            <input type="hidden" name="action" value="back">
+                            <button type="submit" class="px-3.5 py-2 min-h-[44px] rounded-lg border border-[#cdd5df] font-bold text-[#101a2c] hover:bg-[#f5f7fa] transition-colors">
+                                Pertanyaan sebelumnya
+                            </button>
+                        </form>
+                    @else
+                        <a href="{{ route('troubleshoot.index') }}" class="px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-lg border border-[#cdd5df] font-bold text-[#101a2c] hover:bg-[#f5f7fa] transition-colors">
+                            Daftar gejala
+                        </a>
+                    @endif
 
-            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 space-y-2">
-                <h2 class="text-sm font-bold text-amber-950">Catatan Keselamatan</h2>
-                <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
-                    Matikan perangkat dan cabut kabel daya sebelum memeriksa bagian dalam. Jika baterai menggembung atau tercium bau terbakar, jangan lanjutkan pembongkaran sendiri.
-                </p>
-            </div>
+                    <form action="{{ route('troubleshoot.process', $flow->slug) }}" method="POST" class="inline">
+                        @csrf
+                        <input type="hidden" name="action" value="restart">
+                        @if($device)
+                            <input type="hidden" name="device_id" value="{{ $device->id }}">
+                        @endif
+                        <button type="submit" class="py-2 min-h-[44px] font-semibold text-[#556070] hover:text-[#101a2c]">
+                            Ulangi dari awal
+                        </button>
+                    </form>
+                </div>
 
-            <div class="bg-[#0c1527] text-white rounded-2xl p-6 space-y-3">
-                <h2 class="text-sm font-bold text-white">Butuh pemeriksaan langsung?</h2>
-                <a href="{{ route('service-centers.index', ['brand' => $device?->brand_id]) }}" class="inline-flex items-center text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors">
+                <a href="{{ route('service-centers.index', ['brand' => $device?->brand_id]) }}" class="font-bold text-[#245cd7] hover:underline py-2">
                     Cari service center resmi
                 </a>
             </div>
-        </aside>
-
+        @else
+            <div class="text-center py-8 space-y-3">
+                <h2 class="text-xl font-bold text-[#101a2c]">Alur pemeriksaan belum memiliki pertanyaan</h2>
+                <p class="text-sm text-[#556070]">Lengkapi pertanyaan alur ini melalui panel Admin.</p>
+                <a href="{{ route('troubleshoot.index') }}" class="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-lg bg-[#ffad20] text-[#142033] text-sm font-bold">
+                    Kembali ke Cek Gejala
+                </a>
+            </div>
+        @endif
     </div>
 
 </div>

@@ -3,7 +3,7 @@
 @section('title', 'Perangkat ' . $brand->name . ' - Fixlo')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
     <div class="space-y-3">
         <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs sm:text-sm text-slate-600 font-medium">
             <a href="{{ route('devices.index') }}" class="hover:text-blue-600">Perangkat</a>

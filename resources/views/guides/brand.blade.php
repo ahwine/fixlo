@@ -1,65 +1,66 @@
 @extends('layouts.public')
 
-@section('title', 'Model ' . $brand->name . ' (' . $category->name . ') - Guide Fixlo')
+@section('title', $brand->name . ' (' . $category->name . ') - Pilih Model di Fixlo')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+<div class="max-w-[1230px] mx-auto px-4 sm:px-6 pb-6">
 
-    <header class="space-y-3">
-        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
-            <a href="{{ route('guides.index') }}" class="hover:text-blue-600">Guide</a>
-            <span>/</span>
-            <a href="{{ route('guides.category', $category->slug) }}" class="hover:text-blue-600">{{ $category->name }}</a>
-            <span>/</span>
-            <span class="text-slate-900 font-bold">{{ $brand->name }}</span>
-        </nav>
-
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">{{ $brand->name }} ({{ $category->name }})</h1>
-                <p class="text-sm sm:text-base text-slate-700 mt-1">Langkah 3 dari 4: pilih model perangkat yang sesuai dengan nomor model gadgetmu.</p>
-            </div>
-            <a href="{{ route('service-centers.index', ['brand' => $brand->id]) }}" class="inline-flex items-center px-4 py-2.5 min-h-[44px] rounded-lg bg-[#0c1527] hover:bg-slate-800 text-white text-xs font-bold transition-colors self-start">
-                Service Center Resmi {{ $brand->name }}
-            </a>
+    <div class="pt-10 sm:pt-12 pb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+            <nav aria-label="Breadcrumb" class="text-[13px] text-[#556070] mb-5 flex flex-wrap items-center gap-1.5">
+                <a href="{{ route('home') }}" class="font-bold text-[#245cd7] hover:underline">Beranda</a>
+                <span aria-hidden="true">/</span>
+                <a href="{{ route('guides.index') }}" class="font-bold text-[#245cd7] hover:underline">Panduan</a>
+                <span aria-hidden="true">/</span>
+                <a href="{{ route('guides.category', $category->slug) }}" class="font-bold text-[#245cd7] hover:underline">{{ $category->name }}</a>
+                <span aria-hidden="true">/</span>
+                <span>{{ $brand->name }}</span>
+            </nav>
+            <h1 class="text-3xl sm:text-[42px] font-extrabold text-[#101a2c] tracking-tight leading-tight">
+                {{ $brand->name }}
+            </h1>
+            <p class="mt-2 text-sm sm:text-[15px] text-[#556070]">
+                Pilih model yang sesuai dengan perangkatmu.
+            </p>
         </div>
-    </header>
+
+        <a href="{{ route('service-centers.index', ['brand' => $brand->id]) }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-lg border border-[#cdd5df] bg-white hover:bg-[#f5f7fa] text-[#101a2c] text-xs sm:text-sm font-bold transition-colors self-start">
+            Service center resmi {{ $brand->name }}
+        </a>
+    </div>
 
     @if($devices->isNotEmpty())
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <section class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             @foreach($devices as $device)
                 @php
                     $score = $device->overallRepairabilityScore();
                     $imgUrl = \App\Support\MediaStorage::url($device->image);
                 @endphp
-                <a href="{{ route('guides.model', [$category->slug, $brand->slug, $device->slug]) }}" class="bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-5 flex flex-col justify-between transition-colors group">
-                    <div>
-                        <div class="aspect-video bg-slate-100 rounded-xl mb-4 overflow-hidden flex items-center justify-center border border-slate-200/70">
-                            @if($imgUrl)
-                                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="180" loading="lazy" class="w-full h-full object-cover">
-                            @else
-                                <x-gadget-icon :slug="$category->slug" class="w-8 h-8 text-slate-500" />
-                            @endif
-                        </div>
-                        <h2 class="text-base font-bold text-slate-900 group-hover:text-blue-600">{{ $device->name }}</h2>
-                        <p class="text-xs text-slate-600 mt-1">Model {{ $device->model_number ?? '-' }} / Rilis {{ $device->release_year ?? '-' }}</p>
+                <a href="{{ route('guides.model', [$category->slug, $brand->slug, $device->slug]) }}" class="group block min-w-0 transition-transform hover:-translate-y-0.5">
+                    <div class="h-[120px] sm:h-[145px] bg-[#f5f7fa] rounded-xl flex items-center justify-center overflow-hidden">
+                        @if($imgUrl)
+                            <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="160" loading="lazy" class="w-full h-full object-cover">
+                        @else
+                            <x-device-art :slug="$category->slug" :variant="$loop->index" />
+                        @endif
                     </div>
-                    <div class="pt-3 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                        <span class="font-semibold text-slate-700">{{ $device->repair_guides_count }} panduan</span>
-                        <span class="font-bold text-blue-700">{{ $score !== null ? 'Skor ' . number_format($score, 1) . '/10' : 'Lihat detail' }}</span>
-                    </div>
+                    <h2 class="mt-3 text-base sm:text-[17px] font-bold text-[#101a2c] group-hover:text-[#245cd7]">
+                        {{ $device->name }}
+                    </h2>
+                    <p class="mt-0.5 text-[13px] text-[#556070]">
+                        {{ $device->model_number ? 'Model ' . $device->model_number . ' · ' : '' }}{{ $device->repair_guides_count }} panduan{{ $score !== null ? ' · Skor ' . number_format($score, 1) . '/10' : '' }}
+                    </p>
                 </a>
             @endforeach
-        </div>
+        </section>
 
         @if($devices->hasPages())
-            <div class="mt-6">{{ $devices->links() }}</div>
+            <div class="mt-8">{{ $devices->links() }}</div>
         @endif
     @else
-        <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-2">
-            <h2 class="text-lg font-bold text-slate-900">Belum ada model {{ $brand->name }} di kategori {{ $category->name }}</h2>
-            <p class="text-sm text-slate-600">Pilih brand atau kategori lain untuk melihat panduan servis yang tersedia.</p>
-            <a href="{{ route('guides.category', $category->slug) }}" class="inline-block mt-2 text-xs font-bold text-blue-700 hover:underline">Kembali ke pilihan brand</a>
+        <div class="border border-[#e4e8ee] rounded-xl p-10 text-center space-y-2">
+            <p class="text-sm font-bold text-[#101a2c]">Belum ada model {{ $brand->name }} pada kategori {{ $category->name }}.</p>
+            <a href="{{ route('guides.category', $category->slug) }}" class="inline-block text-xs font-bold text-[#245cd7] hover:underline">Pilih merek lain</a>
         </div>
     @endif
 
