@@ -22,7 +22,7 @@
         </div>
 
         <a href="{{ route('community.guides.create') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-xs sm:text-sm transition-colors self-start">
-            + Tulis panduan baru
+            Tulis panduan baru
         </a>
     </div>
 </div>

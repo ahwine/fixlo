@@ -32,7 +32,7 @@
             </div>
             <div>
                 <label for="troubleshoot-cat" class="sr-only">Filter jenis perangkat</label>
-                <select id="troubleshoot-cat" name="category" class="px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
+                <select id="troubleshoot-cat" name="category" class="pl-3.5 pr-10 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
                     <option value="">Semua perangkat</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" {{ (string) request('category') === (string) $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
