@@ -33,8 +33,6 @@
         hoveredNav: null,
         navOpen: false,
         megaOpen: false,
-        megaPinned: false,
-        megaCloseTimer: null,
         selectedNav() {
             if (this.hoveredNav !== null) {
                 return this.hoveredNav;
@@ -45,80 +43,53 @@
             return this.activeNav;
         },
         enterPanduan() {
-            clearTimeout(this.megaCloseTimer);
             this.hoveredNav = 'panduan';
             this.megaOpen = true;
         },
-        leavePanduan() {
-            if (this.hoveredNav === 'panduan') {
+        leavePanduan(event) {
+            const next = event ? event.relatedTarget : null;
+            if (next && this.$refs.megaPanel && this.$refs.megaPanel.contains(next)) {
                 this.hoveredNav = null;
-            }
-            if (this.megaPinned) {
+                this.megaOpen = true;
                 return;
             }
-            clearTimeout(this.megaCloseTimer);
-            this.megaCloseTimer = setTimeout(() => {
-                if (!this.megaPinned && this.hoveredNav !== 'panduan') {
-                    this.megaOpen = false;
-                }
-            }, 90);
+            this.hoveredNav = null;
+            this.megaOpen = false;
         },
         enterMegaPanel() {
-            clearTimeout(this.megaCloseTimer);
             this.hoveredNav = null;
             this.megaOpen = true;
         },
-        leaveMegaPanel() {
-            if (this.megaPinned) {
+        leaveMegaPanel(event) {
+            const next = event ? event.relatedTarget : null;
+            if (next && this.$refs.panduanTrigger && this.$refs.panduanTrigger.contains(next)) {
+                this.hoveredNav = 'panduan';
+                this.megaOpen = true;
                 return;
             }
-            clearTimeout(this.megaCloseTimer);
-            this.megaCloseTimer = setTimeout(() => {
-                if (!this.megaPinned && this.hoveredNav !== 'panduan') {
-                    this.megaOpen = false;
-                }
-            }, 90);
+            this.megaOpen = false;
         },
         enterSiblingNav(key) {
-            clearTimeout(this.megaCloseTimer);
             this.hoveredNav = key;
-            if (!this.megaPinned) {
-                this.megaOpen = false;
-            }
+            this.megaOpen = false;
         },
         leaveSiblingNav(key) {
             if (this.hoveredNav === key) {
                 this.hoveredNav = null;
             }
         },
-        clearHoverOutsideNav() {
-            this.hoveredNav = null;
-            if (!this.megaPinned) {
-                clearTimeout(this.megaCloseTimer);
-                this.megaOpen = false;
-            }
-        },
-        togglePinMega() {
-            clearTimeout(this.megaCloseTimer);
-            if (this.megaOpen && this.megaPinned) {
-                this.megaPinned = false;
-                this.megaOpen = false;
-            } else {
-                this.megaPinned = true;
-                this.megaOpen = true;
-            }
-        },
         closeMegaAll() {
-            clearTimeout(this.megaCloseTimer);
-            this.megaPinned = false;
+            this.hoveredNav = null;
             this.megaOpen = false;
         }
     }"
+    @pageshow.window="closeMegaAll()"
 >
 
     <!-- Header Gelap Matte (#11161d) dengan Seleksi Blok Hover Penuh -->
     <header
         class="sticky top-0 z-40 w-full bg-[#11161d] text-white border-b border-[#232d3b]"
+        @mouseleave="closeMegaAll()"
         @keydown.escape.window="closeMegaAll(); navOpen = false"
         @click.outside="closeMegaAll()"
     >
@@ -129,7 +100,7 @@
                 <div class="flex items-stretch gap-3 xl:gap-5 h-full flex-shrink-0">
                     <a
                         href="{{ route('home') }}"
-                        @mouseenter="clearHoverOutsideNav()"
+                        @mouseenter="closeMegaAll()"
                         class="flex items-center pr-2 hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffad20]"
                     >
                         <x-fixlo-logo variant="white" class="h-[26px] sm:h-7 w-auto" />
@@ -141,23 +112,28 @@
                         class="hidden lg:flex items-stretch h-full text-[14px] font-bold"
                     >
                         <div
+                            x-ref="panduanTrigger"
                             class="relative flex items-stretch h-full"
                             @mouseenter="enterPanduan()"
-                            @mousemove="if (hoveredNav !== 'panduan') enterPanduan()"
-                            @mouseleave="leavePanduan()"
+                            @mousemove="if (!megaOpen || hoveredNav !== 'panduan') enterPanduan()"
+                            @mouseleave="leavePanduan($event)"
                         >
-                            <button
-                                type="button"
-                                @click="togglePinMega()"
+                            <a
+                                href="{{ route('guides.index') }}"
+                                @click="closeMegaAll()"
                                 @focus="hoveredNav = 'panduan'"
                                 @blur="if (hoveredNav === 'panduan') hoveredNav = null"
-                                :aria-expanded="megaOpen.toString()"
-                                aria-controls="desktop-guide-mega"
-                                class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                                class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
                                 :class="selectedNav() === 'panduan' ? 'bg-[#232d3b]' : 'bg-transparent'"
                             >
-                                <span>Panduan</span>
-                            </button>
+                                Panduan
+                            </a>
+                            <span
+                                x-show="megaOpen"
+                                style="display: none;"
+                                aria-hidden="true"
+                                class="absolute left-0 right-0 top-full h-[2px] z-50"
+                            ></span>
                         </div>
 
                         <a
@@ -212,7 +188,7 @@
                 </div>
 
                 <!-- Tengah: Search Bar Siku Tajam (0px) dengan Shortcut "/" -->
-                <div class="hidden md:block flex-1 max-w-[450px] xl:max-w-[520px]" @mouseenter="clearHoverOutsideNav()">
+                <div class="hidden md:block flex-1 max-w-[450px] xl:max-w-[520px]" @mouseenter="closeMegaAll()">
                     <form action="{{ route('search') }}" method="GET" role="search" class="relative flex items-center bg-[#f4f6f9] focus-within:bg-white rounded-none border border-[#2d3d5b] focus-within:border-[#ffad20]">
                         <label for="header-search-input" class="sr-only">Cari perangkat, model, gejala, atau panduan</label>
                         <svg class="w-4 h-4 text-[#4b5668] ml-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -235,7 +211,7 @@
                 </div>
 
                 <!-- Kanan: Tombol Masuk & Daftar Siku Tajam Industrial (0px Non-Rounded) -->
-                <div class="hidden lg:flex items-center gap-2 text-xs font-extrabold flex-shrink-0">
+                <div class="hidden lg:flex items-center gap-2 text-xs font-extrabold flex-shrink-0" @mouseenter="closeMegaAll()">
                     @auth
                         <a href="{{ route('community.guides.create') }}" class="px-4 h-10 inline-flex items-center rounded-none border border-[#3a4d70] bg-[#141f35] hover:border-white text-white uppercase tracking-[0.8px] transition-colors">
                             Tulis Panduan
@@ -299,13 +275,15 @@
         @if(isset($navCategories) && $navCategories->isNotEmpty())
             <div
                 id="desktop-guide-mega"
+                x-ref="megaPanel"
                 x-show="megaOpen"
                 @mouseenter="enterMegaPanel()"
-                @mouseleave="leaveMegaPanel()"
+                @mouseleave="leaveMegaPanel($event)"
+                @click="if ($event.target.closest('a')) closeMegaAll()"
                 style="display: none;"
                 class="hidden lg:block absolute top-full left-0 right-0 bg-white text-[#101a2c] border-b border-[#cfd6e0] shadow-xl"
             >
-                <div class="w-full max-w-[1400px] mx-auto px-8 pt-6 pb-6">
+                <div class="w-full max-w-[1400px] mx-auto px-8 pt-6 pb-7">
                     <div class="grid grid-cols-6 gap-6">
                         @foreach($navCategories as $navCat)
                             <div class="flex flex-col">
@@ -345,19 +323,6 @@
                                 </ul>
                             </div>
                         @endforeach
-                    </div>
-                </div>
-
-                <!-- Baris Bawah Mega-Menu yang Bersih & Terarah -->
-                <div class="w-full bg-[#f4f6f9] border-t border-[#e2e7ef]">
-                    <div class="w-full max-w-[1400px] mx-auto px-8 py-3 flex items-center gap-2 text-[13px]">
-                        <span class="text-[#4b5668]">Tidak menemukan merek atau model perangkatmu?</span>
-                        <a
-                            href="{{ route('guides.index') }}"
-                            class="font-extrabold text-[#0b111e] underline underline-offset-4 hover:text-[#245cd7]"
-                        >
-                            Telusuri katalog perangkat
-                        </a>
                     </div>
                 </div>
             </div>
