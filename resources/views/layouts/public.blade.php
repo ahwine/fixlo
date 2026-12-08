@@ -58,11 +58,32 @@
         authDrawerOpen: {{ $initialAuthDrawerOpen ? 'true' : 'false' }},
         authMode: '{{ $resolvedAuthMode }}',
         lastAuthTrigger: null,
+        authFocusTimer: null,
+        authUnlockTimer: null,
         init() {
             if (this.authDrawerOpen) {
-                document.documentElement.classList.add('overflow-hidden');
-                this.$nextTick(() => this.focusAuthDrawerInput());
+                this.lockBodyScroll();
+                this.authFocusTimer = setTimeout(() => {
+                    if (this.authDrawerOpen) {
+                        this.focusAuthDrawerInput();
+                    }
+                }, 210);
             }
+        },
+        lockBodyScroll() {
+            clearTimeout(this.authUnlockTimer);
+            if (document.body.style.overflow === 'hidden') {
+                return;
+            }
+            const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+            if (scrollbarWidth > 0) {
+                document.body.style.paddingRight = `${scrollbarWidth}px`;
+            }
+            document.body.style.overflow = 'hidden';
+        },
+        unlockBodyScroll() {
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
         },
         selectedNav() {
             if (this.hoveredNav !== null) {
@@ -118,9 +139,14 @@
             this.navOpen = false;
             this.lastAuthTrigger = triggerEl || document.activeElement;
             this.authMode = mode === 'register' ? 'register' : 'login';
+            this.lockBodyScroll();
             this.authDrawerOpen = true;
-            document.documentElement.classList.add('overflow-hidden');
-            this.$nextTick(() => this.focusAuthDrawerInput());
+            clearTimeout(this.authFocusTimer);
+            this.authFocusTimer = setTimeout(() => {
+                if (this.authDrawerOpen) {
+                    this.focusAuthDrawerInput();
+                }
+            }, 210);
         },
         switchAuthMode(mode) {
             this.authMode = mode === 'register' ? 'register' : 'login';
@@ -130,16 +156,23 @@
             if (!this.authDrawerOpen) {
                 return;
             }
+            clearTimeout(this.authFocusTimer);
             this.authDrawerOpen = false;
-            document.documentElement.classList.remove('overflow-hidden');
+            clearTimeout(this.authUnlockTimer);
+            this.authUnlockTimer = setTimeout(() => {
+                if (!this.authDrawerOpen) {
+                    this.unlockBodyScroll();
+                }
+            }, 160);
             if (this.lastAuthTrigger && typeof this.lastAuthTrigger.focus === 'function') {
-                this.$nextTick(() => this.lastAuthTrigger.focus());
+                const trigger = this.lastAuthTrigger;
+                this.$nextTick(() => trigger.focus({ preventScroll: true }));
             }
         },
         focusAuthDrawerInput() {
             const target = this.authMode === 'register' ? this.$refs.registerNameInput : this.$refs.loginEmailInput;
             if (target && typeof target.focus === 'function') {
-                target.focus();
+                target.focus({ preventScroll: true });
             }
         },
         trapAuthFocus(event) {
@@ -166,7 +199,7 @@
     }"
     @open-auth-drawer.window="openAuthDrawer($event.detail?.mode || 'login')"
     @keydown.escape.window="if (authDrawerOpen) { closeAuthDrawer(); } else { closeMegaAll(); navOpen = false; }"
-    @pageshow.window="closeMegaAll(); if ($event.persisted && !authDrawerOpen) { document.documentElement.classList.remove('overflow-hidden'); }"
+    @pageshow.window="closeMegaAll(); if ($event.persisted && !authDrawerOpen) { unlockBodyScroll(); }"
 >
 
     <!-- Header Gelap Matte (#11161d) dengan Seleksi Blok Hover Penuh -->
@@ -176,7 +209,7 @@
         @click.outside="closeMegaAll()"
     >
         <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-7 xl:px-12">
-            <div class="flex items-center justify-between gap-4 lg:gap-6 h-16">
+            <div class="flex items-center justify-between gap-4 lg:gap-5 h-16">
 
                 <!-- Kiri: Logo Hexagon Amber Isometrik + Navigasi Seleksi Tunggal Instan 0ms -->
                 <div class="flex items-stretch gap-3 xl:gap-5 h-full flex-shrink-0">
@@ -269,11 +302,11 @@
                     </nav>
                 </div>
 
-                <!-- Tengah: Search Bar Siku Tajam (0px) dengan Shortcut "/" -->
-                <div class="hidden md:block flex-1 max-w-[450px] xl:max-w-[520px]" @mouseenter="closeMegaAll()">
-                    <form action="{{ route('search') }}" method="GET" role="search" class="relative flex items-center bg-[#f4f6f9] focus-within:bg-white rounded-none border border-[#2d3d5b] focus-within:border-[#ffad20]">
+                <!-- Tengah: Search Bar Siku Tajam (0px) Diperpanjang Mengisi Ruang Header -->
+                <div class="hidden md:block flex-1 lg:ml-3 max-w-[680px] xl:max-w-[760px] 2xl:max-w-[820px]" @mouseenter="closeMegaAll()">
+                    <form action="{{ route('search') }}" method="GET" role="search" class="relative flex items-center h-[42px] bg-[#f4f6f9] focus-within:bg-white rounded-none border border-[#2d3d5b] focus-within:border-[#ffad20]">
                         <label for="header-search-input" class="sr-only">Cari perangkat, model, gejala, atau panduan</label>
-                        <svg class="w-4 h-4 text-[#4b5668] ml-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <svg class="w-[17px] h-[17px] text-[#4b5668] ml-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                         <input
@@ -282,7 +315,7 @@
                             name="q"
                             value="{{ request('q') }}"
                             placeholder="Cari perangkat, nomor model, atau panduan..."
-                            class="w-full bg-transparent text-[#101a2c] placeholder-[#4b5668] text-[13.5px] px-2.5 py-2 border-0 focus:ring-0"
+                            class="w-full h-full bg-transparent text-[#101a2c] placeholder-[#4b5668] text-[13.5px] px-2.5 py-0 border-0 focus:ring-0"
                         >
                         <kbd
                             title="Tekan / untuk fokus mencari"
@@ -292,7 +325,7 @@
                     </form>
                 </div>
 
-                <!-- Kanan: Ikon Akun SVG (Guest -> Buka Authentication Drawer) / Kontrol Akun Aktif -->
+                <!-- Kanan: Ikon Akun SVG Sejajar Search Bar (Guest -> Buka Authentication Drawer) / Kontrol Akun Aktif -->
                 <div class="hidden lg:flex items-center gap-2 text-xs font-extrabold flex-shrink-0" @mouseenter="closeMegaAll()">
                     @auth
                         <a href="{{ route('community.guides.create') }}" class="px-4 h-10 inline-flex items-center rounded-none border border-[#3a4d70] bg-[#141f35] hover:border-white text-white uppercase tracking-[0.8px] transition-colors">
@@ -318,9 +351,9 @@
                             class="w-11 h-11 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
                             :class="authDrawerOpen ? 'bg-[#232d3b]' : ''"
                         >
-                            <svg class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                <circle cx="12" cy="8.25" r="3.6" stroke-width="1.85" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M4.8 19.6L7.7 15h8.6l2.9 4.6" />
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <circle cx="12" cy="7.75" r="4.05" stroke-width="1.9" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3.8 20.25L7.1 14.8h9.8l3.3 5.45" />
                             </svg>
                         </button>
                     @endauth
@@ -346,9 +379,9 @@
                             aria-controls="auth-drawer"
                             class="inline-flex items-center justify-center w-11 h-11 rounded-none border border-[#2d3e5e] text-slate-100 hover:bg-[#17233a]"
                         >
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                <circle cx="12" cy="8.25" r="3.6" stroke-width="1.85" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" d="M4.8 19.6L7.7 15h8.6l2.9 4.6" />
+                            <svg class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <circle cx="12" cy="7.75" r="4.05" stroke-width="1.9" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3.8 20.25L7.1 14.8h9.8l3.3 5.45" />
                             </svg>
                         </button>
                     @endguest

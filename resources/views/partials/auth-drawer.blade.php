@@ -7,6 +7,8 @@
     <div
         id="auth-drawer"
         x-show="authDrawerOpen"
+        x-transition:enter="transition-none duration-200"
+        x-transition:leave="transition-none duration-150"
         style="display: none;"
         class="fixed inset-0 z-50 overflow-hidden"
         role="dialog"
@@ -24,11 +26,11 @@
             x-transition:leave-end="opacity-0"
             @click="closeAuthDrawer()"
             aria-hidden="true"
-            class="fixed inset-0 bg-[#0b111e]/60"
+            class="absolute inset-0 bg-[#0b111e]/60"
         ></div>
 
         <!-- Panel Geser Kanan (Authentication Drawer) -->
-        <div class="fixed inset-y-0 right-0 flex max-w-full pl-8 sm:pl-12 pointer-events-none">
+        <div class="absolute inset-y-0 right-0 flex max-w-full pl-8 sm:pl-12 pointer-events-none overflow-hidden">
             <div
                 x-ref="authDrawerPanel"
                 x-show="authDrawerOpen"
