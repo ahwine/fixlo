@@ -12,65 +12,99 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="bg-white text-[#101a2c] antialiased font-sans flex flex-col min-h-screen" x-data="{ navOpen: false, megaOpen: false }">
+<body
+    class="bg-white text-[#101a2c] antialiased font-sans flex flex-col min-h-screen"
+    x-data="{
+        navOpen: false,
+        megaOpen: false,
+        megaPinned: false,
+        megaTimer: null,
+        hoverOpenMega() {
+            clearTimeout(this.megaTimer);
+            this.megaOpen = true;
+        },
+        hoverCloseMega() {
+            clearTimeout(this.megaTimer);
+            if (this.megaPinned) return;
+            this.megaTimer = setTimeout(() => {
+                if (!this.megaPinned) {
+                    this.megaOpen = false;
+                }
+            }, 220);
+        },
+        togglePinMega() {
+            clearTimeout(this.megaTimer);
+            if (this.megaOpen && this.megaPinned) {
+                this.megaPinned = false;
+                this.megaOpen = false;
+            } else {
+                this.megaPinned = true;
+                this.megaOpen = true;
+            }
+        },
+        closeMegaAll() {
+            clearTimeout(this.megaTimer);
+            this.megaPinned = false;
+            this.megaOpen = false;
+        }
+    }"
+>
 
-    <!-- Header Gelap Melebar Penuh (Industrial Sharp Layout) -->
-    <header class="sticky top-0 z-40 w-full bg-[#101a2c] text-white border-b border-[#1e2d47]" @keydown.escape.window="megaOpen = false; navOpen = false">
+    <!-- Header Gelap Obsidian Tegas (#0b111e) + Pemisah Bawah Tegas agar Kontras dari Hero -->
+    <header
+        class="sticky top-0 z-40 w-full bg-[#0b111e] text-white border-b border-[#25334d]"
+        @keydown.escape.window="closeMegaAll(); navOpen = false"
+        @click.outside="closeMegaAll()"
+    >
         <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-7 xl:px-12">
             <div class="flex items-center justify-between gap-4 lg:gap-7 h-16">
 
                 <!-- Kiri: Logo + Navigasi Utama -->
-                <div class="flex items-center gap-6 xl:gap-8 flex-shrink-0">
+                <div class="flex items-center gap-6 xl:gap-8 h-full flex-shrink-0">
                     <a href="{{ route('home') }}" class="flex items-center py-1 hover:opacity-90 transition-opacity">
                         <img src="{{ asset('images/fixlo-logo-white.png') }}" alt="Fixlo" width="118" height="35" fetchpriority="high" class="h-7 sm:h-8 w-auto">
                     </a>
 
-                    <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13.5px] font-bold">
+                    <nav aria-label="Navigasi utama" class="hidden lg:flex items-stretch gap-5 xl:gap-6 h-full text-[13.5px] font-bold">
+                        <!-- Trigger Mega-Menu Panduan: Mendukung Klik (Pin) & Hover Stabil tanpa Hilang Saat Kursor Geser -->
                         <div
-                            class="relative"
-                            @mouseenter="megaOpen = true"
-                            @mouseleave="megaOpen = false"
+                            class="relative flex items-center h-full"
+                            @mouseenter="hoverOpenMega()"
+                            @mouseleave="hoverCloseMega()"
                         >
-                            <div class="inline-flex items-center gap-0.5">
-                                <a
-                                    href="{{ route('guides.index') }}"
-                                    class="py-2.5 transition-colors {{ request()->is('guides*') || request()->is('devices*') || request()->is('repair-guides*') || request()->is('brands*') ? 'text-[#ffad20]' : 'text-slate-100 hover:text-[#ffad20]' }}"
-                                >
-                                    Panduan
-                                </a>
-                                <button
-                                    type="button"
-                                    @click="megaOpen = !megaOpen"
-                                    :aria-expanded="megaOpen.toString()"
-                                    aria-controls="desktop-guide-mega"
-                                    aria-label="Buka daftar kategori panduan"
-                                    class="p-1 min-h-[44px] inline-flex items-center text-slate-300 hover:text-[#ffad20]"
-                                >
-                                    <svg class="w-3.5 h-3.5 transition-transform" :class="megaOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                            </div>
+                            <button
+                                type="button"
+                                @click="togglePinMega()"
+                                :aria-expanded="megaOpen.toString()"
+                                aria-controls="desktop-guide-mega"
+                                class="h-full inline-flex items-center gap-1.5 border-b-2 transition-colors {{ request()->is('guides*') || request()->is('devices*') || request()->is('repair-guides*') || request()->is('brands*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}"
+                                :class="megaOpen ? 'border-[#ffad20] text-[#ffad20]' : ''"
+                            >
+                                <span>Panduan</span>
+                                <svg class="w-3.5 h-3.5 transition-transform" :class="megaOpen ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
                         </div>
 
-                        <a href="{{ route('troubleshoot.index') }}" class="py-2.5 transition-colors {{ request()->is('troubleshoot*') ? 'text-[#ffad20]' : 'text-slate-100 hover:text-[#ffad20]' }}">
+                        <a href="{{ route('troubleshoot.index') }}" class="inline-flex items-center border-b-2 transition-colors {{ request()->is('troubleshoot*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}">
                             Cek Gejala
                         </a>
-                        <a href="{{ route('essentials.index') }}" class="py-2.5 transition-colors {{ request()->is('essentials*') ? 'text-[#ffad20]' : 'text-slate-100 hover:text-[#ffad20]' }}">
+                        <a href="{{ route('essentials.index') }}" class="inline-flex items-center border-b-2 transition-colors {{ request()->is('essentials*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}">
                             Peralatan
                         </a>
-                        <a href="{{ route('community.index') }}" class="py-2.5 transition-colors {{ request()->is('community*') ? 'text-[#ffad20]' : 'text-slate-100 hover:text-[#ffad20]' }}">
+                        <a href="{{ route('community.index') }}" class="inline-flex items-center border-b-2 transition-colors {{ request()->is('community*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}">
                             Komunitas
                         </a>
-                        <a href="{{ route('service-centers.index') }}" class="py-2.5 transition-colors {{ request()->is('service-centers*') ? 'text-[#ffad20]' : 'text-slate-100 hover:text-[#ffad20]' }}">
+                        <a href="{{ route('service-centers.index') }}" class="inline-flex items-center border-b-2 transition-colors {{ request()->is('service-centers*') ? 'border-[#ffad20] text-[#ffad20]' : 'border-transparent text-slate-100 hover:text-[#ffad20]' }}">
                             Service Center
                         </a>
                     </nav>
                 </div>
 
-                <!-- Tengah: Search Bar Tegas dengan Placeholder & Shortcut "/" -->
-                <div class="hidden md:block flex-1 max-w-[460px] xl:max-w-[540px]">
-                    <form action="{{ route('search') }}" method="GET" role="search" class="relative flex items-center bg-[#f4f6f9] focus-within:bg-white rounded-[3px] border border-[#2a3c5c] focus-within:border-[#ffad20]">
+                <!-- Tengah: Search Bar Siku Tajam (0px) dengan Shortcut "/" -->
+                <div class="hidden md:block flex-1 max-w-[450px] xl:max-w-[520px]">
+                    <form action="{{ route('search') }}" method="GET" role="search" class="relative flex items-center bg-[#f4f6f9] focus-within:bg-white rounded-none border border-[#2d3d5b] focus-within:border-[#ffad20]">
                         <label for="header-search-input" class="sr-only">Cari perangkat, model, gejala, atau panduan</label>
                         <svg class="w-4 h-4 text-[#4b5668] ml-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -86,42 +120,50 @@
                         <kbd
                             title="Tekan / untuk fokus mencari"
                             aria-hidden="true"
-                            class="mr-2.5 px-1.5 py-0.5 text-[11px] font-mono font-bold text-[#4b5668] bg-white border border-[#cbd5e1] rounded-[2px] flex-shrink-0"
+                            class="mr-2.5 px-1.5 py-0.5 text-[11px] font-mono font-bold text-[#4b5668] bg-white border border-[#cbd5e1] rounded-none flex-shrink-0"
                         >/</kbd>
                     </form>
                 </div>
 
-                <!-- Kanan: Aksi Pengguna -->
-                <div class="hidden lg:flex items-center gap-3.5 text-[13.5px] font-bold flex-shrink-0">
+                <!-- Kanan: Tombol Masuk & Daftar Siku Tajam Industrial (0px Non-Rounded) -->
+                <div class="hidden lg:flex items-center gap-2 text-xs font-extrabold flex-shrink-0">
                     @auth
-                        <a href="{{ route('community.guides.create') }}" class="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-[3px] border border-[#34496e] bg-[#17263f] hover:bg-[#1f3252] text-white text-xs font-bold transition-colors">
+                        <a href="{{ route('community.guides.create') }}" class="px-4 h-10 inline-flex items-center rounded-none border border-[#3a4d70] bg-[#141f35] hover:border-white text-white uppercase tracking-[0.8px] transition-colors">
                             Tulis Panduan
                         </a>
-                        <a href="{{ route('dashboard') }}" class="px-2 py-2 text-slate-100 hover:text-[#ffad20] transition-colors">
+                        <a href="{{ route('dashboard') }}" class="px-3.5 h-10 inline-flex items-center rounded-none border border-transparent hover:border-[#3a4d70] text-slate-100 hover:text-[#ffad20] uppercase tracking-[0.8px] transition-colors">
                             Akun Saya
                         </a>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
-                            <button type="submit" class="px-2 py-2 text-xs font-semibold text-[#c3cfdf] hover:text-white transition-colors">
+                            <button type="submit" class="px-3 h-10 inline-flex items-center rounded-none text-[#c3cfdf] hover:text-white uppercase tracking-[0.8px] transition-colors">
                                 Keluar
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="px-2.5 py-2 min-h-[44px] inline-flex items-center text-slate-100 hover:text-[#ffad20] transition-colors">
-                            Masuk
-                        </a>
-                        <a href="{{ route('register') }}" class="px-4 py-2 min-h-[40px] inline-flex items-center justify-center rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-[13px] transition-colors">
-                            Daftar
-                        </a>
+                        <div class="inline-flex items-stretch">
+                            <a
+                                href="{{ route('login') }}"
+                                class="px-4 h-10 inline-flex items-center justify-center rounded-none border border-[#3d5073] hover:border-white bg-transparent hover:bg-white/5 text-white uppercase tracking-[0.9px] transition-colors"
+                            >
+                                Masuk
+                            </a>
+                            <a
+                                href="{{ route('register') }}"
+                                class="px-4 h-10 inline-flex items-center justify-center rounded-none border border-[#ffad20] bg-[#ffad20] hover:bg-[#ffc04d] text-[#0b111e] uppercase tracking-[0.9px] transition-colors"
+                            >
+                                Daftar
+                            </a>
+                        </div>
                     @endauth
                 </div>
 
-                <!-- Tombol Mobile -->
+                <!-- Tombol Mobile (0px Sharp) -->
                 <div class="flex items-center gap-2 lg:hidden">
                     <a
                         href="{{ route('search') }}"
                         aria-label="Cari di Fixlo"
-                        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-[3px] border border-[#2c3f61] text-slate-100 hover:bg-[#192842]"
+                        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-none border border-[#2d3e5e] text-slate-100 hover:bg-[#17233a]"
                     >
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -132,7 +174,7 @@
                         @click="navOpen = !navOpen"
                         :aria-expanded="navOpen.toString()"
                         aria-controls="mobile-nav-drawer"
-                        class="inline-flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-[3px] border border-[#2c3f61] text-slate-100 hover:bg-[#192842] text-sm font-bold"
+                        class="inline-flex items-center gap-2 px-3.5 h-11 rounded-none border border-[#2d3e5e] text-slate-100 hover:bg-[#17233a] text-xs font-extrabold uppercase tracking-wider"
                     >
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -144,32 +186,71 @@
             </div>
         </div>
 
-        <!-- Mega-Menu Panduan Desktop (Tajam 0px, Lebar Terpisah dari Header) -->
+        <!-- Mega-Menu Panduan 6 Kolom Editorial dengan Banner SVG Horizontal -->
         @if(isset($navCategories) && $navCategories->isNotEmpty())
             <div
                 id="desktop-guide-mega"
                 x-show="megaOpen"
-                @mouseenter="megaOpen = true"
-                @mouseleave="megaOpen = false"
+                @mouseenter="hoverOpenMega()"
+                @mouseleave="hoverCloseMega()"
                 style="display: none;"
-                class="hidden lg:block absolute top-full left-0 right-0 bg-white text-[#101a2c] border-b-2 border-[#101a2c] shadow-lg py-6 px-8"
+                class="hidden lg:block absolute top-full left-0 right-0 bg-white text-[#101a2c] border-b-2 border-[#0b111e] shadow-2xl"
             >
-                <div class="max-w-[1360px] mx-auto grid grid-cols-6 gap-6">
-                    @foreach($navCategories as $navCat)
-                        <div class="space-y-1.5 border-l border-[#dfe4ec] pl-4 first:border-l-0 first:pl-0">
-                            <a href="{{ route('guides.category', $navCat->slug) }}" class="block font-extrabold text-sm text-[#101a2c] hover:text-[#245cd7]">
-                                {{ $navCat->name }}
-                            </a>
-                            @foreach($navCat->navBrands as $navBrand)
-                                <a href="{{ route('guides.brand', [$navCat->slug, $navBrand->slug]) }}" class="block text-[13px] text-[#4b5668] hover:text-[#245cd7] py-0.5">
-                                    {{ $navBrand->name }}
+                <div class="w-full max-w-[1400px] mx-auto px-8 pt-7 pb-6">
+                    <div class="grid grid-cols-6 gap-6">
+                        @foreach($navCategories as $navCat)
+                            <div class="flex flex-col">
+                                <a
+                                    href="{{ route('guides.category', $navCat->slug) }}"
+                                    class="block text-xs font-extrabold uppercase tracking-[1.4px] text-[#101a2c] hover:text-[#245cd7] mb-3"
+                                >
+                                    {{ $navCat->name }}
                                 </a>
-                            @endforeach
-                            <a href="{{ route('guides.category', $navCat->slug) }}" class="inline-block text-xs font-extrabold text-[#245cd7] hover:underline pt-1">
-                                Lihat semua
+
+                                <a
+                                    href="{{ route('guides.category', $navCat->slug) }}"
+                                    class="block mb-3.5 border border-[#dfe4ec] hover:border-[#101a2c] transition-colors"
+                                >
+                                    <x-mega-category-banner :slug="$navCat->slug" />
+                                </a>
+
+                                <ul class="space-y-1.5 text-[13px] text-[#4b5668]">
+                                    @foreach($navCat->navBrands as $navBrand)
+                                        <li>
+                                            <a
+                                                href="{{ route('guides.brand', [$navCat->slug, $navBrand->slug]) }}"
+                                                class="block py-0.5 hover:text-[#101a2c] hover:underline"
+                                            >
+                                                {{ $navBrand->name }}
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                    <li class="pt-1">
+                                        <a
+                                            href="{{ route('guides.category', $navCat->slug) }}"
+                                            class="inline-block text-xs font-extrabold text-[#101a2c] hover:text-[#245cd7] hover:underline"
+                                        >
+                                            Semua {{ $navCat->name }}
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-[#e5e9f0] flex items-center justify-between text-xs">
+                        <a href="{{ route('guides.index') }}" class="font-extrabold uppercase tracking-wider text-[#101a2c] hover:text-[#245cd7] hover:underline">
+                            Buka Direktori Lengkap Semua Perangkat
+                        </a>
+                        <div class="flex items-center gap-6">
+                            <a href="{{ route('repair-guides.index') }}" class="font-bold text-[#4b5668] hover:text-[#101a2c] hover:underline">
+                                Semua Prosedur Terbit
+                            </a>
+                            <a href="{{ route('community.guides.create') }}" class="font-extrabold text-[#245cd7] hover:underline">
+                                + Tulis Panduan Baru
                             </a>
                         </div>
-                    @endforeach
+                    </div>
                 </div>
             </div>
         @endif
@@ -179,42 +260,42 @@
             id="mobile-nav-drawer"
             x-show="navOpen"
             style="display: none;"
-            class="lg:hidden bg-[#152238] border-t border-[#243654] px-4 py-4 space-y-2 text-sm font-bold"
+            class="lg:hidden bg-[#121c30] border-t border-[#243654] px-4 py-4 space-y-2 text-sm font-bold"
         >
             <form action="{{ route('search') }}" method="GET" role="search" class="md:hidden pb-2">
                 <label for="mobile-search-input" class="sr-only">Cari perangkat atau panduan</label>
-                <div class="flex gap-1.5">
+                <div class="flex">
                     <input
                         id="mobile-search-input"
                         type="search"
                         name="q"
                         value="{{ request('q') }}"
                         placeholder="Cari perangkat, model, atau gejala..."
-                        class="flex-1 bg-white text-[#101a2c] placeholder-[#4b5668] text-sm px-3 py-2.5 rounded-[3px] border-0"
+                        class="flex-1 bg-white text-[#101a2c] placeholder-[#4b5668] text-sm px-3 py-2.5 rounded-none border-0"
                     >
-                    <button type="submit" class="px-4 py-2.5 min-h-[44px] rounded-[3px] bg-[#ffad20] text-[#101a2c] font-extrabold text-xs">
+                    <button type="submit" class="px-4 py-2.5 min-h-[44px] rounded-none bg-[#ffad20] text-[#0b111e] font-extrabold text-xs uppercase tracking-wider">
                         Cari
                     </button>
                 </div>
             </form>
 
-            <a href="{{ route('guides.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-[3px] hover:bg-[#1d2e4a] {{ request()->is('guides*') ? 'text-[#ffad20] bg-[#1d2e4a]' : 'text-slate-100' }}">Panduan</a>
-            <a href="{{ route('troubleshoot.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-[3px] hover:bg-[#1d2e4a] {{ request()->is('troubleshoot*') ? 'text-[#ffad20] bg-[#1d2e4a]' : 'text-slate-100' }}">Cek Gejala</a>
-            <a href="{{ route('essentials.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-[3px] hover:bg-[#1d2e4a] {{ request()->is('essentials*') ? 'text-[#ffad20] bg-[#1d2e4a]' : 'text-slate-100' }}">Peralatan</a>
-            <a href="{{ route('community.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-[3px] hover:bg-[#1d2e4a] {{ request()->is('community*') ? 'text-[#ffad20] bg-[#1d2e4a]' : 'text-slate-100' }}">Komunitas</a>
-            <a href="{{ route('service-centers.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-[3px] hover:bg-[#1d2e4a] {{ request()->is('service-centers*') ? 'text-[#ffad20] bg-[#1d2e4a]' : 'text-slate-100' }}">Service Center</a>
+            <a href="{{ route('guides.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('guides*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Panduan</a>
+            <a href="{{ route('troubleshoot.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('troubleshoot*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Cek Gejala</a>
+            <a href="{{ route('essentials.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('essentials*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Peralatan</a>
+            <a href="{{ route('community.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('community*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Komunitas</a>
+            <a href="{{ route('service-centers.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('service-centers*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Service Center</a>
 
             <div class="pt-3 mt-2 border-t border-[#243654] flex flex-wrap gap-2">
                 @auth
-                    <a href="{{ route('community.guides.create') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-[3px] border border-[#364d75] text-white font-bold">Tulis Panduan</a>
-                    <a href="{{ route('dashboard') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-[3px] bg-white text-[#101a2c] font-bold">Akun Saya</a>
+                    <a href="{{ route('community.guides.create') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-none border border-[#3d5073] text-white text-xs uppercase tracking-wider font-extrabold">Tulis Panduan</a>
+                    <a href="{{ route('dashboard') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-none bg-white text-[#0b111e] text-xs uppercase tracking-wider font-extrabold">Akun Saya</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="px-4 py-2.5 min-h-[44px] rounded-[3px] border border-[#364d75] text-[#c3cfdf]">Keluar</button>
+                        <button type="submit" class="px-4 py-2.5 min-h-[44px] rounded-none border border-[#3d5073] text-[#c3cfdf] text-xs uppercase tracking-wider">Keluar</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-[3px] border border-[#364d75] text-white">Masuk</a>
-                    <a href="{{ route('register') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-[3px] bg-[#ffad20] text-[#101a2c] font-extrabold">Daftar</a>
+                    <a href="{{ route('login') }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-none border border-[#3d5073] text-white text-xs uppercase tracking-wider font-extrabold">Masuk</a>
+                    <a href="{{ route('register') }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-none bg-[#ffad20] text-[#0b111e] text-xs uppercase tracking-wider font-extrabold">Daftar</a>
                 @endauth
             </div>
         </div>
@@ -223,14 +304,14 @@
     <main class="flex-grow">
         @if(session('success'))
             <div class="max-w-[1360px] mx-auto px-4 sm:px-8 pt-6">
-                <div class="bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-[3px] px-4 py-3 text-sm font-semibold">
+                <div class="bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-none px-4 py-3 text-sm font-semibold">
                     {{ session('success') }}
                 </div>
             </div>
         @endif
         @if(session('error'))
             <div class="max-w-[1360px] mx-auto px-4 sm:px-8 pt-6">
-                <div class="bg-rose-50 border border-rose-300 text-rose-950 rounded-[3px] px-4 py-3 text-sm font-semibold">
+                <div class="bg-rose-50 border border-rose-300 text-rose-950 rounded-none px-4 py-3 text-sm font-semibold">
                     {{ session('error') }}
                 </div>
             </div>
@@ -239,7 +320,7 @@
         @yield('content')
     </main>
 
-    <footer class="bg-[#101a2c] text-white border-t border-[#1e2d47] py-11 mt-16">
+    <footer class="bg-[#0b111e] text-white border-t border-[#1e2d47] py-11 mt-16">
         <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-7">
             <div class="space-y-2">
                 <a href="{{ route('home') }}" class="inline-flex items-center hover:opacity-90 transition-opacity">

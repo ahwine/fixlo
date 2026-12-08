@@ -26,7 +26,7 @@
                     required
                     autofocus
                     autocomplete="username"
-                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-none bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
                 />
                 <x-input-error :messages="$errors->get('email')" class="mt-1" />
             </div>
@@ -47,18 +47,18 @@
                     placeholder="Masukkan kata sandi"
                     required
                     autocomplete="current-password"
-                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-none bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
                 />
                 <x-input-error :messages="$errors->get('password')" class="mt-1" />
             </div>
 
             <div class="flex items-center">
-                <input id="remember_me" type="checkbox" name="remember" class="rounded-[2px] border-slate-400 text-[#245cd7] focus:ring-[#245cd7] h-4 w-4">
+                <input id="remember_me" type="checkbox" name="remember" class="rounded-none border-slate-400 text-[#245cd7] focus:ring-[#245cd7] h-4 w-4">
                 <label for="remember_me" class="ml-2 text-xs font-semibold text-[#4b5668] py-1">Ingat saya</label>
             </div>
 
             <div>
-                <button type="submit" class="w-full py-3 min-h-[44px] px-4 rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
+                <button type="submit" class="w-full py-3 min-h-[44px] px-4 rounded-none bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
                     Masuk
                 </button>
             </div>

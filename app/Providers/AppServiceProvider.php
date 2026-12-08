@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
                     Brand::where('is_active', true)
                         ->whereHas('devices', fn ($q) => $q->where('device_category_id', $cat->id)->where('is_active', true))
                         ->orderBy('name')
-                        ->take(4)
+                        ->take(8)
                         ->get()
                 );
             }

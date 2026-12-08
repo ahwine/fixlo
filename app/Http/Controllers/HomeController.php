@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Device;
 use App\Models\DeviceCategory;
 use App\Models\RepairGuide;
 use App\Models\ServiceCenter;
@@ -54,29 +53,12 @@ class HomeController extends Controller
 
         $serviceCenterCount = ServiceCenter::where('is_active', true)->count();
 
-        $popularDevices = Device::where('is_active', true)
-            ->whereHas('category', fn ($q) => $q->where('is_active', true))
-            ->whereHas('brand', fn ($q) => $q->where('is_active', true))
-            ->with(['category', 'brand'])
-            ->whereIn('slug', ['iphone-13', 'sony-playstation-5'])
-            ->get();
-
-        if ($popularDevices->isEmpty()) {
-            $popularDevices = Device::where('is_active', true)
-                ->whereHas('category', fn ($q) => $q->where('is_active', true))
-                ->whereHas('brand', fn ($q) => $q->where('is_active', true))
-                ->with(['category', 'brand'])
-                ->take(2)
-                ->get();
-        }
-
         return view('welcome', compact(
             'categories',
             'publishedGuideCounts',
             'essentials',
             'recentGuides',
-            'serviceCenterCount',
-            'popularDevices'
+            'serviceCenterCount'
         ));
     }
 }
