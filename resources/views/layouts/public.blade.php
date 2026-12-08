@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Fixlo')</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=4">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=4">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=4">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=4">
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800,900&display=swap" rel="stylesheet" />
@@ -16,28 +16,90 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
+@php
+    $activeNav = match (true) {
+        request()->is('guides*') || request()->is('devices*') || request()->is('repair-guides*') || request()->is('brands*') => 'panduan',
+        request()->is('troubleshoot*') => 'troubleshoot',
+        request()->is('essentials*') => 'essentials',
+        request()->is('community*') => 'community',
+        request()->is('service-centers*') => 'service',
+        default => '',
+    };
+@endphp
 <body
     class="bg-white text-[#101a2c] antialiased font-sans flex flex-col min-h-screen"
     x-data="{
+        activeNav: '{{ $activeNav }}',
+        hoveredNav: null,
         navOpen: false,
         megaOpen: false,
         megaPinned: false,
-        megaTimer: null,
-        hoverOpenMega() {
-            clearTimeout(this.megaTimer);
+        megaCloseTimer: null,
+        selectedNav() {
+            if (this.hoveredNav !== null) {
+                return this.hoveredNav;
+            }
+            if (this.megaOpen) {
+                return 'panduan';
+            }
+            return this.activeNav;
+        },
+        enterPanduan() {
+            clearTimeout(this.megaCloseTimer);
+            this.hoveredNav = 'panduan';
             this.megaOpen = true;
         },
-        hoverCloseMega() {
-            clearTimeout(this.megaTimer);
-            if (this.megaPinned) return;
-            this.megaTimer = setTimeout(() => {
-                if (!this.megaPinned) {
+        leavePanduan() {
+            if (this.hoveredNav === 'panduan') {
+                this.hoveredNav = null;
+            }
+            if (this.megaPinned) {
+                return;
+            }
+            clearTimeout(this.megaCloseTimer);
+            this.megaCloseTimer = setTimeout(() => {
+                if (!this.megaPinned && this.hoveredNav !== 'panduan') {
                     this.megaOpen = false;
                 }
-            }, 220);
+            }, 90);
+        },
+        enterMegaPanel() {
+            clearTimeout(this.megaCloseTimer);
+            this.hoveredNav = null;
+            this.megaOpen = true;
+        },
+        leaveMegaPanel() {
+            if (this.megaPinned) {
+                return;
+            }
+            clearTimeout(this.megaCloseTimer);
+            this.megaCloseTimer = setTimeout(() => {
+                if (!this.megaPinned && this.hoveredNav !== 'panduan') {
+                    this.megaOpen = false;
+                }
+            }, 90);
+        },
+        enterSiblingNav(key) {
+            clearTimeout(this.megaCloseTimer);
+            this.hoveredNav = key;
+            if (!this.megaPinned) {
+                this.megaOpen = false;
+            }
+        },
+        leaveSiblingNav(key) {
+            if (this.hoveredNav === key) {
+                this.hoveredNav = null;
+            }
+        },
+        clearHoverOutsideNav() {
+            this.hoveredNav = null;
+            if (!this.megaPinned) {
+                clearTimeout(this.megaCloseTimer);
+                this.megaOpen = false;
+            }
         },
         togglePinMega() {
-            clearTimeout(this.megaTimer);
+            clearTimeout(this.megaCloseTimer);
             if (this.megaOpen && this.megaPinned) {
                 this.megaPinned = false;
                 this.megaOpen = false;
@@ -47,7 +109,7 @@
             }
         },
         closeMegaAll() {
-            clearTimeout(this.megaTimer);
+            clearTimeout(this.megaCloseTimer);
             this.megaPinned = false;
             this.megaOpen = false;
         }
@@ -63,25 +125,36 @@
         <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-7 xl:px-12">
             <div class="flex items-center justify-between gap-4 lg:gap-6 h-16">
 
-                <!-- Kiri: Logo Baru Minimalis + Navigasi Blok Hover Penuh (h-full) -->
+                <!-- Kiri: Logo Hexagon Amber Isometrik + Navigasi Seleksi Tunggal Instan 0ms -->
                 <div class="flex items-stretch gap-3 xl:gap-5 h-full flex-shrink-0">
-                    <a href="{{ route('home') }}" class="flex items-center pr-2 hover:opacity-95 transition-opacity">
-                        <x-fixlo-logo variant="white" class="h-7 sm:h-[30px] w-auto" />
+                    <a
+                        href="{{ route('home') }}"
+                        @mouseenter="clearHoverOutsideNav()"
+                        class="flex items-center pr-2 hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffad20]"
+                    >
+                        <x-fixlo-logo variant="white" class="h-[26px] sm:h-7 w-auto" />
                     </a>
 
-                    <nav aria-label="Navigasi utama" class="hidden lg:flex items-stretch h-full text-[14px] font-bold">
+                    <nav
+                        aria-label="Navigasi utama"
+                        @mouseleave="hoveredNav = null"
+                        class="hidden lg:flex items-stretch h-full text-[14px] font-bold"
+                    >
                         <div
                             class="relative flex items-stretch h-full"
-                            @mouseenter="hoverOpenMega()"
-                            @mouseleave="hoverCloseMega()"
+                            @mouseenter="enterPanduan()"
+                            @mousemove="if (hoveredNav !== 'panduan') enterPanduan()"
+                            @mouseleave="leavePanduan()"
                         >
                             <button
                                 type="button"
                                 @click="togglePinMega()"
+                                @focus="hoveredNav = 'panduan'"
+                                @blur="if (hoveredNav === 'panduan') hoveredNav = null"
                                 :aria-expanded="megaOpen.toString()"
                                 aria-controls="desktop-guide-mega"
-                                class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('guides*') || request()->is('devices*') || request()->is('repair-guides*') || request()->is('brands*') ? 'bg-[#1b2330]' : '' }}"
-                                :class="megaOpen ? '!bg-[#232d3b]' : ''"
+                                class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                                :class="selectedNav() === 'panduan' ? 'bg-[#232d3b]' : 'bg-transparent'"
                             >
                                 <span>Panduan</span>
                             </button>
@@ -89,25 +162,49 @@
 
                         <a
                             href="{{ route('troubleshoot.index') }}"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('troubleshoot*') ? 'bg-[#1b2330]' : '' }}"
+                            @mouseenter="enterSiblingNav('troubleshoot')"
+                            @mousemove="if (hoveredNav !== 'troubleshoot') enterSiblingNav('troubleshoot')"
+                            @mouseleave="leaveSiblingNav('troubleshoot')"
+                            @focus="enterSiblingNav('troubleshoot')"
+                            @blur="leaveSiblingNav('troubleshoot')"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="selectedNav() === 'troubleshoot' ? 'bg-[#232d3b]' : 'bg-transparent'"
                         >
                             Cek Gejala
                         </a>
                         <a
                             href="{{ route('essentials.index') }}"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('essentials*') ? 'bg-[#1b2330]' : '' }}"
+                            @mouseenter="enterSiblingNav('essentials')"
+                            @mousemove="if (hoveredNav !== 'essentials') enterSiblingNav('essentials')"
+                            @mouseleave="leaveSiblingNav('essentials')"
+                            @focus="enterSiblingNav('essentials')"
+                            @blur="leaveSiblingNav('essentials')"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="selectedNav() === 'essentials' ? 'bg-[#232d3b]' : 'bg-transparent'"
                         >
                             Peralatan
                         </a>
                         <a
                             href="{{ route('community.index') }}"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('community*') ? 'bg-[#1b2330]' : '' }}"
+                            @mouseenter="enterSiblingNav('community')"
+                            @mousemove="if (hoveredNav !== 'community') enterSiblingNav('community')"
+                            @mouseleave="leaveSiblingNav('community')"
+                            @focus="enterSiblingNav('community')"
+                            @blur="leaveSiblingNav('community')"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="selectedNav() === 'community' ? 'bg-[#232d3b]' : 'bg-transparent'"
                         >
                             Komunitas
                         </a>
                         <a
                             href="{{ route('service-centers.index') }}"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] transition-colors {{ request()->is('service-centers*') ? 'bg-[#1b2330]' : '' }}"
+                            @mouseenter="enterSiblingNav('service')"
+                            @mousemove="if (hoveredNav !== 'service') enterSiblingNav('service')"
+                            @mouseleave="leaveSiblingNav('service')"
+                            @focus="enterSiblingNav('service')"
+                            @blur="leaveSiblingNav('service')"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="selectedNav() === 'service' ? 'bg-[#232d3b]' : 'bg-transparent'"
                         >
                             Service Center
                         </a>
@@ -115,7 +212,7 @@
                 </div>
 
                 <!-- Tengah: Search Bar Siku Tajam (0px) dengan Shortcut "/" -->
-                <div class="hidden md:block flex-1 max-w-[450px] xl:max-w-[520px]">
+                <div class="hidden md:block flex-1 max-w-[450px] xl:max-w-[520px]" @mouseenter="clearHoverOutsideNav()">
                     <form action="{{ route('search') }}" method="GET" role="search" class="relative flex items-center bg-[#f4f6f9] focus-within:bg-white rounded-none border border-[#2d3d5b] focus-within:border-[#ffad20]">
                         <label for="header-search-input" class="sr-only">Cari perangkat, model, gejala, atau panduan</label>
                         <svg class="w-4 h-4 text-[#4b5668] ml-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -203,8 +300,8 @@
             <div
                 id="desktop-guide-mega"
                 x-show="megaOpen"
-                @mouseenter="hoverOpenMega()"
-                @mouseleave="hoverCloseMega()"
+                @mouseenter="enterMegaPanel()"
+                @mouseleave="leaveMegaPanel()"
                 style="display: none;"
                 class="hidden lg:block absolute top-full left-0 right-0 bg-white text-[#101a2c] border-b border-[#cfd6e0] shadow-xl"
             >
