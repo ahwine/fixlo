@@ -412,7 +412,7 @@
                                         role="menuitem"
                                         aria-label="Buka pusat notifikasi"
                                         @click="accountMenuOpen = false; $dispatch('open-fixlo-notifications', { trigger: $refs.accountMenuBtn })"
-                                        class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left bg-white text-[#101a2c] border-l-[3px] border-l-transparent hover:bg-[#f2f4f8] hover:border-l-[#11161d] transition-colors"
+                                        class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left text-xs font-extrabold uppercase tracking-[0.7px] bg-white text-[#101a2c] border-l-[3px] border-l-transparent hover:bg-[#f2f4f8] hover:border-l-[#11161d] transition-colors"
                                     >
                                         <span class="flex items-center gap-3">
                                             <svg class="w-4 h-4 text-[#526075] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
