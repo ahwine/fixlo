@@ -63,6 +63,7 @@ class FixloDropdownAlertNotificationTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('id="fixlo-toast-region"', false)
+            ->assertDontSee('id="desktop-account-menu"', false)
             ->assertDontSee('id="fixlo-notification-manager"', false)
             ->assertDontSee('Buka pusat notifikasi', false);
     }
@@ -90,6 +91,7 @@ class FixloDropdownAlertNotificationTest extends TestCase
         $this->actingAs($user)
             ->get('/')
             ->assertOk()
+            ->assertSee('id="desktop-account-menu"', false)
             ->assertSee('id="fixlo-notification-manager"', false)
             ->assertSee('Buka pusat notifikasi', false)
             ->assertSee('Selamat Datang di Fixlo');
