@@ -22,7 +22,9 @@ class FixloDropdownAlertNotificationTest extends TestCase
         $response->assertOk()
             ->assertDontSee('<select', false)
             ->assertSee('fixloSelect(', false)
-            ->assertSee('Semua merek');
+            ->assertSee('Semua merek')
+            ->assertSee('Apple', false)
+            ->assertSee('Samsung', false);
 
         $html = $response->getContent();
         $this->assertDoesNotMatchRegularExpression('/"label"\s*:\s*"Semua merek"/i', $html);
@@ -34,7 +36,24 @@ class FixloDropdownAlertNotificationTest extends TestCase
             ->assertDontSee('[Laptop]', false)
             ->assertDontSee('[Handphone]', false)
             ->assertSee("opt.icon === 'laptop'", false)
-            ->assertSee('ASUS VivoBook 14 (A1404ZA)', false);
+            ->assertSee('ASUS VivoBook 14 (A1404ZA)', false)
+            ->assertSee('Baterai cepat habis atau mati mendadak', false);
+
+        $admin = User::where('email', 'admin@fixlo.test')->firstOrFail();
+        $this->actingAs($admin)
+            ->get('/admin/devices/create')
+            ->assertOk()
+            ->assertDontSee('<select', false)
+            ->assertSee('Handphone', false)
+            ->assertSee('Apple', false)
+            ->assertSee('Samsung', false);
+
+        $this->actingAs($admin)
+            ->get('/admin/guides/create')
+            ->assertOk()
+            ->assertDontSee('<select', false)
+            ->assertSee('iPhone 13', false)
+            ->assertSee('Baterai cepat habis atau mati mendadak', false);
     }
 
     public function test_guest_does_not_see_notification_manager_but_receives_slide_in_toast_region(): void
