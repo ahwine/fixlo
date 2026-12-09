@@ -27,31 +27,38 @@
     font-weight: 600;
 }
 
-/* Custom mapcn Marker (Pin + Brand Label) */
+/* Custom mapcn Marker (Host preserves MapLibre's absolute top:0 left:0 anchor) */
+.mapcn-marker-host.maplibregl-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.mapcn-marker-host:hover,
+.mapcn-marker-host:focus-within {
+    z-index: 25;
+}
+
+.mapcn-marker-host.is-active {
+    z-index: 35;
+}
+
 .mapcn-marker-wrap {
     position: relative;
-    display: inline-flex;
+    display: flex;
     flex-direction: column;
     align-items: center;
     background: transparent;
     border: 0;
-    padding: 0;
+    padding: 0 0 7px 0;
     cursor: pointer;
-    z-index: 10;
-    transform-origin: bottom center;
-}
-
-.mapcn-marker-wrap:hover,
-.mapcn-marker-wrap:focus-visible {
-    z-index: 25;
-}
-
-.mapcn-marker-wrap.is-active {
-    z-index: 35;
 }
 
 .mapcn-marker-label {
-    margin-bottom: 5px;
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
     padding: 2px 7px;
     background: #ffffff;
     color: #101a2c;
@@ -64,27 +71,27 @@
     white-space: nowrap;
     box-shadow: 0 2px 6px rgba(16, 26, 44, 0.12);
     opacity: 0;
-    transform: translateY(3px);
+    transform: translate(-50%, 3px);
     transition: opacity 120ms ease, transform 120ms ease;
     pointer-events: none;
 }
 
 .mapcn-marker-wrap:hover .mapcn-marker-label,
 .mapcn-marker-wrap:focus-visible .mapcn-marker-label,
-.mapcn-marker-wrap.is-active .mapcn-marker-label {
+.mapcn-marker-host.is-active .mapcn-marker-label {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(-50%, 0);
 }
 
-.mapcn-marker-wrap.is-active .mapcn-marker-label {
+.mapcn-marker-host.is-active .mapcn-marker-label {
     background: #101a2c;
     color: #ffffff;
     border-color: #101a2c;
 }
 
-.mapcn-marker-wrap.has-popup .mapcn-marker-label {
+.mapcn-marker-host.has-popup .mapcn-marker-label {
     opacity: 0;
-    transform: translateY(3px);
+    transform: translate(-50%, 3px);
 }
 
 .mapcn-marker-pin {
@@ -127,7 +134,7 @@
     box-shadow: 0 0 0 3px #ffad20, 0 4px 10px rgba(16, 26, 44, 0.25);
 }
 
-.mapcn-marker-wrap.is-active .mapcn-marker-pin {
+.mapcn-marker-host.is-active .mapcn-marker-pin {
     background: #ffad20;
     color: #101a2c;
     border-color: #101a2c;
@@ -135,12 +142,15 @@
     box-shadow: 0 0 0 4px rgba(255, 173, 32, 0.3), 0 8px 18px rgba(16, 26, 44, 0.24);
 }
 
-.mapcn-marker-wrap.is-active .mapcn-marker-pin::after {
+.mapcn-marker-host.is-active .mapcn-marker-pin::after {
     border-top-color: #101a2c;
 }
 
 /* User current location marker */
-.mapcn-user-dot {
+.mapcn-user-dot.maplibregl-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 16px;
     height: 16px;
     background: #245cd7;
