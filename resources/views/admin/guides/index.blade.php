@@ -13,6 +13,10 @@
     </a>
     <a
         href="{{ route('admin.guides.index', ['status' => 'pending']) }}"
+        data-tip-title="Antrean Moderasi"
+        data-tip-swatch="{{ $pendingCount > 0 ? '#ffad20' : '#047857' }}"
+        data-tip-text="Pending: {{ $pendingCount }} kiriman komunitas"
+        data-tip-pos="top"
         class="min-h-[38px] px-3.5 py-2 inline-flex items-center gap-1.5 border rounded-none transition-colors {{ $statusFilter === 'pending' ? 'bg-[#ffad20] text-[#11161d] border-[#e0930c]' : 'bg-white text-[#3e4a5c] border-[#cfd6e0] hover:border-[#11161d] hover:text-[#101a2c]' }}"
     >
         <span>Menunggu Persetujuan</span>
@@ -67,6 +71,13 @@
                 @forelse($items as $item)
                     @php
                         $stepPct = min(100, (int) round(($item->steps_count / 6) * 100));
+                        $stepHex = $item->steps_count >= 3 ? '#047857' : '#ffad20';
+                        $statusMeta = match ($item->status) {
+                            'published' => ['Terbit', 'bg-emerald-700 text-white', '#047857'],
+                            'pending' => ['Pending', 'bg-[#ffad20] text-[#11161d]', '#ffad20'],
+                            'rejected' => ['Revisi', 'bg-rose-700 text-white', '#be123c'],
+                            default => [ucfirst($item->status), 'bg-[#eef1f6] text-[#3e4a5c]', '#64748b'],
+                        };
                     @endphp
                     <tr class="hover:bg-[#f8fafc]">
                         <td class="px-6 py-4">
@@ -84,7 +95,15 @@
                             {{ $item->device?->name ?? 'Umum' }}
                         </td>
                         <td class="px-6 py-4">
-                            <div class="w-28">
+                            <div
+                                tabindex="0"
+                                data-tip-title="{{ \Illuminate\Support\Str::limit($item->title, 32) }}"
+                                data-tip-swatch="{{ $stepHex }}"
+                                data-tip-text="Langkah: {{ $item->steps_count }} tahap"
+                                data-tip-sub="Perkakas: {{ $item->tools_count ?? 0 }} · Suku cadang: {{ $item->parts_count ?? 0 }}{{ $item->estimated_minutes ? ' · '.$item->estimated_minutes.' mnt' : '' }}"
+                                data-tip-pos="top"
+                                class="w-28 cursor-help py-0.5"
+                            >
                                 <span class="block font-mono text-xs font-bold text-[#101a2c] mb-1">{{ $item->steps_count }} langkah</span>
                                 <div class="w-full h-1.5 bg-[#e5e9f0] rounded-none overflow-hidden">
                                     <div class="h-full rounded-none {{ $item->steps_count >= 3 ? 'bg-emerald-700' : 'bg-[#ffad20]' }}" style="width: {{ $item->steps_count > 0 ? max(16, $stepPct) : 0 }}%;"></div>
@@ -92,15 +111,17 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            @if($item->status === 'published')
-                                <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider bg-emerald-700 text-white rounded-none">Terbit</span>
-                            @elseif($item->status === 'pending')
-                                <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider bg-[#ffad20] text-[#11161d] rounded-none">Pending</span>
-                            @elseif($item->status === 'rejected')
-                                <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider bg-rose-700 text-white rounded-none">Revisi</span>
-                            @else
-                                <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider bg-[#eef1f6] text-[#3e4a5c] rounded-none">{{ ucfirst($item->status) }}</span>
-                            @endif
+                            <span
+                                tabindex="0"
+                                data-tip-title="Status Moderasi"
+                                data-tip-swatch="{{ $statusMeta[2] }}"
+                                data-tip-text="Status: {{ $statusMeta[0] }}"
+                                data-tip-sub="Kesulitan: {{ $item->difficulty }} · Risiko: {{ $item->risk_level }}"
+                                data-tip-pos="top"
+                                class="inline-block cursor-help px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $statusMeta[1] }}"
+                            >
+                                {{ $statusMeta[0] }}
+                            </span>
                         </td>
                         <td class="px-6 py-4 text-right whitespace-nowrap space-x-2.5">
                             @if($item->status === 'pending' || $item->status === 'rejected')

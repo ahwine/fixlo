@@ -126,9 +126,21 @@
                     @php
                         $scoreVal = (float) $score->score;
                         $scorePct = min(100, max(0, (int) round($scoreVal * 10)));
+                        $scoreHex = $scoreVal >= 7 ? '#047857' : ($scoreVal >= 4 ? '#ffad20' : '#be123c');
+                        $scoreSummary = $scoreVal >= 7
+                            ? 'Modular & mudah diganti mandiri'
+                            : ($scoreVal >= 4 ? 'Butuh ketelitian & alat pembuka presisi' : 'Pembongkaran berisiko tinggi');
                     @endphp
                     <div class="p-4 bg-[#f8fafc] border border-[#dfe4ec] rounded-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex-1 min-w-0">
+                        <div
+                            tabindex="0"
+                            data-tip-title="{{ $score->component_name }}"
+                            data-tip-swatch="{{ $scoreHex }}"
+                            data-tip-text="Skor Servis: {{ number_format($scoreVal, 1) }} / 10 ({{ $scorePct }}%)"
+                            data-tip-sub="{{ $scoreSummary }}"
+                            data-tip-pos="top"
+                            class="flex-1 min-w-0 cursor-help"
+                        >
                             <div class="flex items-center gap-2.5">
                                 <span class="font-extrabold text-sm text-[#101a2c]">{{ $score->component_name }}</span>
                                 <span class="px-2 py-0.5 bg-[#11161d] text-[#ffad20] font-mono font-extrabold text-xs rounded-none">

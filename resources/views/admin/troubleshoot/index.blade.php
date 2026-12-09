@@ -38,11 +38,34 @@
                         <td class="px-6 py-4 text-xs font-semibold text-[#3e4a5c]">
                             <span class="font-bold text-[#101a2c]">{{ $item->problem?->name ?? '-' }}</span> · {{ $item->device?->name ?? $item->deviceCategory?->name ?? 'Umum' }}
                         </td>
-                        <td class="px-6 py-4 font-mono text-xs font-bold text-[#101a2c]">
-                            {{ $item->questions_count }} tanya · {{ $item->results_count }} hasil
+                        <td class="px-6 py-4">
+                            <div
+                                tabindex="0"
+                                data-tip-title="{{ \Illuminate\Support\Str::limit($item->name, 30) }}"
+                                data-tip-swatch="#047857"
+                                data-tip-text="Pertanyaan: {{ $item->questions_count }} simpul"
+                                data-tip-sub="Kemungkinan hasil: {{ $item->results_count }} diagnosa"
+                                data-tip-pos="top"
+                                class="inline-block cursor-help py-0.5"
+                            >
+                                <span class="block font-mono text-xs font-bold text-[#101a2c]">
+                                    {{ $item->questions_count }} tanya · {{ $item->results_count }} hasil
+                                </span>
+                                <div class="mt-1 w-28 h-1.5 bg-[#e5e9f0] rounded-none overflow-hidden">
+                                    <div class="h-full rounded-none bg-emerald-700" style="width: {{ min(100, max(18, ($item->questions_count + $item->results_count) * 18)) }}%;"></div>
+                                </div>
+                            </div>
                         </td>
                         <td class="px-6 py-4">
-                            <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $item->status === 'published' ? 'bg-emerald-700 text-white' : 'bg-[#ffad20] text-[#11161d]' }}">
+                            <span
+                                tabindex="0"
+                                data-tip-title="Status Kuesioner"
+                                data-tip-swatch="{{ $item->status === 'published' ? '#047857' : '#ffad20' }}"
+                                data-tip-text="Status: {{ $item->status === 'published' ? 'Tayang di Cek Gejala' : 'Draf internal' }}"
+                                data-tip-sub="Target: {{ $item->device?->name ?? $item->deviceCategory?->name ?? 'Umum' }}"
+                                data-tip-pos="top"
+                                class="inline-block cursor-help px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $item->status === 'published' ? 'bg-emerald-700 text-white' : 'bg-[#ffad20] text-[#11161d]' }}"
+                            >
                                 {{ $item->status === 'published' ? 'Terbit' : 'Draf' }}
                             </span>
                         </td>

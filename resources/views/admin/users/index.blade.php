@@ -42,7 +42,15 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $item->role === 'admin' ? 'bg-[#11161d] text-[#ffad20]' : 'bg-[#eef1f6] text-[#3e4a5c]' }}">
+                            <span
+                                tabindex="0"
+                                data-tip-title="Hak Akses Akun"
+                                data-tip-swatch="{{ $item->role === 'admin' ? '#ffad20' : '#047857' }}"
+                                data-tip-text="Peran: {{ $item->role === 'admin' ? 'Administrator Penuh' : 'Kontributor Komunitas' }}"
+                                data-tip-sub="{{ $item->role === 'admin' ? 'Akses penuh CRUD katalog & moderasi' : 'Mengirim panduan & menyimpan bookmark' }}"
+                                data-tip-pos="top"
+                                class="inline-block cursor-help px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $item->role === 'admin' ? 'bg-[#11161d] text-[#ffad20]' : 'bg-[#eef1f6] text-[#3e4a5c]' }}"
+                            >
                                 {{ $item->role === 'admin' ? 'Administrator' : 'Kontributor / Pengguna' }}
                             </span>
                         </td>

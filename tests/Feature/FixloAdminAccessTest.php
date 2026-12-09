@@ -48,8 +48,12 @@ class FixloAdminAccessTest extends TestCase
             ->assertOk()
             ->assertSee('Ringkasan Data Fixlo')
             ->assertSee('Model per Kategori Perangkat')
+            ->assertSee('Sebaran Prosedur per Kategori')
             ->assertSee('Status Publikasi Panduan')
-            ->assertSee('Jejak Pembaruan Katalog');
+            ->assertSee('Jejak Pembaruan Katalog')
+            ->assertSee('adminFloatingTip', false)
+            ->assertSee('data-tip-title=', false)
+            ->assertSee('data-tip-swatch=', false);
 
         // 1. Kategori
         $this->actingAs($admin)->get('/admin/categories')->assertOk()->assertSee('Kategori Perangkat');

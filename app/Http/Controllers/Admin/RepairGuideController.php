@@ -22,7 +22,7 @@ class RepairGuideController extends Controller
     {
         $statusFilter = $request->query('status');
 
-        $query = RepairGuide::with(['device', 'problem', 'author'])->withCount('steps');
+        $query = RepairGuide::with(['device', 'problem', 'author'])->withCount(['steps', 'tools', 'parts']);
 
         if (in_array($statusFilter, ['pending', 'published', 'draft', 'rejected', 'archived'], true)) {
             $query->where('status', $statusFilter);

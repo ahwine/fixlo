@@ -30,7 +30,15 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-[#eef1f6]">
+                @php
+                    $maxCategoryDevicesOnPage = max(1, (int) $items->max('devices_count'));
+                @endphp
                 @forelse($items as $item)
+                    @php
+                        $covPct = $item->devices_count > 0
+                            ? max(16, (int) round(($item->devices_count / $maxCategoryDevicesOnPage) * 100))
+                            : 0;
+                    @endphp
                     <tr class="hover:bg-[#f8fafc]">
                         <td class="px-6 py-4">
                             <p class="font-extrabold text-[#101a2c]">{{ $item->name }}</p>
@@ -39,7 +47,22 @@
                             @endif
                         </td>
                         <td class="px-6 py-4 font-mono text-xs text-[#3e4a5c]">{{ $item->slug }}</td>
-                        <td class="px-6 py-4 text-xs font-bold text-[#101a2c]">{{ $item->devices_count }} perangkat</td>
+                        <td class="px-6 py-4">
+                            <div
+                                tabindex="0"
+                                data-tip-title="{{ $item->name }}"
+                                data-tip-swatch="{{ $item->devices_count > 0 ? '#047857' : '#64748b' }}"
+                                data-tip-text="Cakupan: {{ $item->devices_count }} perangkat"
+                                data-tip-sub="Status katalog: {{ $item->is_active ? 'Aktif di mega-menu' : 'Nonaktif' }}"
+                                data-tip-pos="top"
+                                class="w-28 cursor-help py-0.5"
+                            >
+                                <span class="block text-xs font-bold text-[#101a2c] mb-1">{{ $item->devices_count }} perangkat</span>
+                                <div class="w-full h-1.5 bg-[#e5e9f0] rounded-none overflow-hidden">
+                                    <div class="h-full rounded-none bg-emerald-700" style="width: {{ $covPct }}%;"></div>
+                                </div>
+                            </div>
+                        </td>
                         <td class="px-6 py-4">
                             <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $item->is_active ? 'bg-emerald-700 text-white' : 'bg-[#eef1f6] text-[#3e4a5c]' }}">
                                 {{ $item->is_active ? 'Aktif' : 'Nonaktif' }}
