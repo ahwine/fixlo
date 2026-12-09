@@ -180,6 +180,7 @@
         >
             <div
                 id="service-center-map"
+                data-worker-url="{{ asset('vendor/maplibre/maplibre-gl-worker.js') }}"
                 class="fixlo-mapcn-canvas w-full h-full"
                 role="region"
                 aria-label="Peta interaktif lokasi service center"

@@ -4,6 +4,7 @@ import {
     MapLibreMap,
     Marker,
     Popup,
+    setWorkerUrl,
 } from 'maplibre-gl';
 
 /**
@@ -269,6 +270,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     mapEl.textContent = '';
 
+    const workerAttr = mapEl.getAttribute('data-worker-url') || '/vendor/maplibre/maplibre-gl-worker.js';
+    setWorkerUrl(new URL(workerAttr, window.location.href).href);
+
+    let loadingDismissed = false;
+    function dismissLoadingOverlay() {
+        if (loadingDismissed || !loadingEl) {
+            return;
+        }
+        loadingDismissed = true;
+        loadingEl.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            if (loadingEl && loadingEl.parentNode) {
+                loadingEl.remove();
+            }
+        }, 180);
+    }
+
     let map;
     try {
         map = new MapLibreMap({
@@ -287,9 +305,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     map.addControl(new AttributionControl({ compact: true }), 'bottom-right');
 
+    let mapReady = false;
     let usedFallbackStyle = false;
+
     map.on('error', (err) => {
-        if (!usedFallbackStyle && err && err.error && String(err.error.message || '').toLowerCase().includes('style')) {
+        const msg = String(err?.error?.message || '').toLowerCase();
+        if (!mapReady && !usedFallbackStyle && (msg.includes('style') || msg.includes('worker') || msg.includes('tile') || msg.includes('fetch'))) {
             usedFallbackStyle = true;
             map.setStyle(MAPCN_FIXLO_LIGHT_CONFIG.fallbackRasterStyle);
         }
@@ -297,13 +318,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     map.on('style.load', () => {
         applyMapcnLightRicing(map);
+        setTimeout(dismissLoadingOverlay, 1200);
     });
 
     map.on('load', () => {
-        if (loadingEl) {
-            loadingEl.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => loadingEl.remove(), 180);
-        }
+        mapReady = true;
+        dismissLoadingOverlay();
+    });
+
+    map.once('idle', () => {
+        mapReady = true;
+        dismissLoadingOverlay();
     });
 
     // Optional User Location Dot when ?lat=&lng= is active
@@ -375,8 +400,11 @@ document.addEventListener('DOMContentLoaded', () => {
             activePopup.remove();
             activePopup = null;
         }
+        markerRegistry.forEach((itemEntry) => itemEntry.el.classList.remove('has-popup'));
+        entry.el.classList.add('has-popup');
+
         const popup = new Popup({
-            offset: [0, -38],
+            offset: [0, -40],
             closeButton: true,
             closeOnClick: false,
             maxWidth: '300px',
@@ -385,6 +413,10 @@ document.addEventListener('DOMContentLoaded', () => {
             .setLngLat([Number(entry.item.longitude), Number(entry.item.latitude)])
             .setHTML(buildPopupHtml(entry.item))
             .addTo(map);
+
+        popup.on('close', () => {
+            entry.el.classList.remove('has-popup');
+        });
 
         activePopup = popup;
     }
