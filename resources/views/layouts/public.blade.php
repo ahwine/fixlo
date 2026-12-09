@@ -52,6 +52,8 @@
         hoveredNav: null,
         navOpen: false,
         megaOpen: false,
+        accountMenuOpen: false,
+        notifUnread: {{ (int) ($authUnreadNotificationsCount ?? 0) }},
         authDrawerOpen: {{ $initialAuthDrawerOpen ? 'true' : 'false' }},
         authMode: '{{ $resolvedAuthMode }}',
         lastAuthTrigger: null,
@@ -92,6 +94,7 @@
             return this.activeNav;
         },
         enterPanduan() {
+            this.accountMenuOpen = false;
             this.hoveredNav = 'panduan';
             this.megaOpen = true;
         },
@@ -119,6 +122,7 @@
             this.megaOpen = false;
         },
         enterSiblingNav(key) {
+            this.accountMenuOpen = false;
             this.hoveredNav = key;
             this.megaOpen = false;
         },
@@ -195,8 +199,9 @@
         }
     }"
     @open-auth-drawer.window="openAuthDrawer($event.detail?.mode || 'login')"
-    @keydown.escape.window="if (authDrawerOpen) { closeAuthDrawer(); } else { closeMegaAll(); navOpen = false; }"
-    @pageshow.window="closeMegaAll(); if ($event.persisted && !authDrawerOpen) { unlockBodyScroll(); }"
+    @fixlo-notif-count.window="notifUnread = Number($event.detail?.unread ?? 0)"
+    @keydown.escape.window="if (authDrawerOpen) { closeAuthDrawer(); } else { accountMenuOpen = false; closeMegaAll(); navOpen = false; }"
+    @pageshow.window="accountMenuOpen = false; closeMegaAll(); if ($event.persisted && !authDrawerOpen) { unlockBodyScroll(); }"
 >
 
     <!-- Header Gelap Matte (#11161d) dengan Seleksi Blok Hover Penuh -->
@@ -323,22 +328,151 @@
                     </form>
                 </div>
 
-                <!-- Kanan: Ikon Akun SVG Sejajar Search Bar (Guest -> Buka Authentication Drawer) / Kontrol Akun Aktif -->
-                <div class="hidden lg:flex items-center gap-2 text-xs font-extrabold flex-shrink-0" @mouseenter="closeMegaAll()">
+                <!-- Kanan: Satu Ikon Akun SVG Rapi & Konsisten (Guest -> Auth Drawer | Login -> Dropdown Menu Akun) -->
+                <div class="hidden lg:flex items-center flex-shrink-0" @mouseenter="closeMegaAll()">
                     @auth
-                        <a href="{{ route('community.guides.create') }}" class="px-4 h-10 inline-flex items-center whitespace-nowrap rounded-none border {{ request()->routeIs('community.guides.*') ? 'border-[#ffad20] bg-[#232d3b] text-[#ffad20]' : 'border-[#3a4d70] bg-[#141f35] hover:border-white text-white' }} uppercase tracking-[0.8px] transition-colors">
-                            Tulis Panduan
-                        </a>
-                        <a href="{{ route('dashboard') }}" class="px-3.5 h-10 inline-flex items-center whitespace-nowrap rounded-none border {{ request()->routeIs('dashboard') || request()->routeIs('profile.*') ? 'bg-[#232d3b] border-[#3a4d70] text-[#ffad20]' : 'border-transparent hover:border-[#3a4d70] text-slate-100 hover:text-[#ffad20]' }} uppercase tracking-[0.8px] transition-colors">
-                            Akun Saya
-                        </a>
-                        <x-notification-bell variant="dark" :unread-count="$authUnreadNotificationsCount ?? 0" />
-                        <form method="POST" action="{{ route('logout') }}" class="inline">
-                            @csrf
-                            <button type="submit" class="px-3 h-10 inline-flex items-center whitespace-nowrap rounded-none text-[#c3cfdf] hover:text-white uppercase tracking-[0.8px] transition-colors">
-                                Keluar
+                        @php
+                            $navUser = Auth::user();
+                            $navIsAdmin = $navUser && $navUser->role === 'admin';
+                        @endphp
+                        <div class="relative" @click.outside="accountMenuOpen = false">
+                            <button
+                                type="button"
+                                x-ref="accountMenuBtn"
+                                @click="closeMegaAll(); accountMenuOpen = !accountMenuOpen"
+                                aria-label="Menu akun {{ $navUser->name }}"
+                                title="Menu akun"
+                                aria-haspopup="menu"
+                                :aria-expanded="accountMenuOpen.toString()"
+                                aria-controls="desktop-account-menu"
+                                class="w-11 h-11 inline-flex items-center justify-center rounded-none text-white hover:bg-[#232d3b] active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                                :class="accountMenuOpen ? 'bg-[#232d3b] text-[#ffad20]' : ''"
+                            >
+                                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <circle cx="12" cy="7.75" r="4.05" stroke-width="1.9" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3.8 20.25L7.1 14.8h9.8l3.3 5.45" />
+                                </svg>
                             </button>
-                        </form>
+
+                            <!-- Dropdown Menu Akun Siku 0px Fixlo -->
+                            <div
+                                id="desktop-account-menu"
+                                x-show="accountMenuOpen"
+                                x-transition:enter="transition ease-out duration-140"
+                                x-transition:enter-start="opacity-0 -translate-y-1"
+                                x-transition:enter-end="opacity-100 translate-y-0"
+                                x-transition:leave="transition ease-in duration-100"
+                                x-transition:leave-start="opacity-100 translate-y-0"
+                                x-transition:leave-end="opacity-0 -translate-y-1"
+                                style="display: none;"
+                                role="menu"
+                                aria-label="Menu akun pengguna"
+                                class="absolute right-0 top-full mt-2 w-64 bg-white text-[#101a2c] border border-[#11161d] shadow-2xl rounded-none z-50 overflow-hidden"
+                            >
+                                <!-- Identitas Akun Aktif -->
+                                <div class="px-4 py-3.5 bg-[#11161d] text-white border-b border-[#232d3b] flex items-center gap-3">
+                                    <div class="w-9 h-9 bg-[#232d3b] text-[#ffad20] border-l-2 border-[#ffad20] font-extrabold text-sm grid place-items-center uppercase flex-shrink-0 rounded-none" aria-hidden="true">
+                                        {{ substr($navUser->name, 0, 1) }}
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-extrabold text-white truncate">{{ $navUser->name }}</p>
+                                        <p class="text-[11px] font-mono text-[#bac7da] truncate">{{ $navUser->email }}</p>
+                                    </div>
+                                </div>
+
+                                <!-- Daftar Menu Akun -->
+                                <div class="divide-y divide-[#eef1f6] text-xs font-extrabold uppercase tracking-[0.7px]">
+                                    <a
+                                        href="{{ route('dashboard') }}"
+                                        role="menuitem"
+                                        @click="accountMenuOpen = false"
+                                        class="px-4 py-3 flex items-center gap-3 border-l-[3px] transition-colors {{ request()->routeIs('dashboard') ? 'bg-[#f2f4f8] text-[#101a2c] border-l-[#ffad20]' : 'bg-white text-[#101a2c] border-l-transparent hover:bg-[#f2f4f8] hover:border-l-[#11161d]' }}"
+                                    >
+                                        <svg class="w-4 h-4 text-[#526075] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <circle cx="12" cy="8" r="3.5" stroke-width="1.9" />
+                                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.9" d="M5 19.5L7.6 15h8.8l2.6 4.5" />
+                                        </svg>
+                                        <span>Akun Saya</span>
+                                    </a>
+
+                                    <a
+                                        href="{{ route('community.guides.create') }}"
+                                        role="menuitem"
+                                        @click="accountMenuOpen = false"
+                                        class="px-4 py-3 flex items-center gap-3 border-l-[3px] transition-colors {{ request()->routeIs('community.guides.*') ? 'bg-[#f2f4f8] text-[#101a2c] border-l-[#ffad20]' : 'bg-white text-[#101a2c] border-l-transparent hover:bg-[#f2f4f8] hover:border-l-[#11161d]' }}"
+                                    >
+                                        <svg class="w-4 h-4 text-[#526075] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.9" d="M5 4h14v16H5V4zm4 4h6m-6 4h6m-6 4h4" />
+                                        </svg>
+                                        <span>Tulis Panduan</span>
+                                    </a>
+
+                                    <button
+                                        type="button"
+                                        role="menuitem"
+                                        aria-label="Buka pusat notifikasi"
+                                        @click="accountMenuOpen = false; $dispatch('open-fixlo-notifications', { trigger: $refs.accountMenuBtn })"
+                                        class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left bg-white text-[#101a2c] border-l-[3px] border-l-transparent hover:bg-[#f2f4f8] hover:border-l-[#11161d] transition-colors"
+                                    >
+                                        <span class="flex items-center gap-3">
+                                            <svg class="w-4 h-4 text-[#526075] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.9" d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v4.2L4.5 16v1.5h15V16l-2-2.8V9A5.5 5.5 0 0 0 12 3.5zm-2.2 14a2.2 2.2 0 0 0 4.4 0" />
+                                            </svg>
+                                            <span>Pusat Notifikasi</span>
+                                        </span>
+                                        <span
+                                            x-show="notifUnread > 0"
+                                            x-text="notifUnread > 99 ? '99+' : notifUnread"
+                                            style="{{ (int) ($authUnreadNotificationsCount ?? 0) > 0 ? '' : 'display: none;' }}"
+                                            class="px-1.5 py-0.5 text-[10.5px] font-mono font-extrabold leading-none bg-[#ffad20] text-[#11161d] rounded-none"
+                                        >{{ (int) ($authUnreadNotificationsCount ?? 0) }}</span>
+                                    </button>
+
+                                    <a
+                                        href="{{ route('profile.edit') }}"
+                                        role="menuitem"
+                                        @click="accountMenuOpen = false"
+                                        class="px-4 py-3 flex items-center gap-3 border-l-[3px] transition-colors {{ request()->routeIs('profile.*') ? 'bg-[#f2f4f8] text-[#101a2c] border-l-[#ffad20]' : 'bg-white text-[#101a2c] border-l-transparent hover:bg-[#f2f4f8] hover:border-l-[#11161d]' }}"
+                                    >
+                                        <svg class="w-4 h-4 text-[#526075] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.9" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8-3-2.1-.7a6.3 6.3 0 0 0-.6-1.5l1-2-2.1-2.1-2 1a6.3 6.3 0 0 0-1.5-.6L12 4h-0l-.7 2.1a6.3 6.3 0 0 0-1.5.6l-2-1-2.1 2.1 1 2a6.3 6.3 0 0 0-.6 1.5L4 12l2.1.7c.1.5.3 1 .6 1.5l-1 2 2.1 2.1 2-1c.5.3 1 .5 1.5.6L12 20l.7-2.1c.5-.1 1-.3 1.5-.6l2 1 2.1-2.1-1-2c.3-.5.5-1 .6-1.5L20 12z" />
+                                        </svg>
+                                        <span>Pengaturan Profil</span>
+                                    </a>
+
+                                    @if($navIsAdmin)
+                                        <a
+                                            href="{{ route('admin.dashboard') }}"
+                                            role="menuitem"
+                                            @click="accountMenuOpen = false"
+                                            class="px-4 py-3 flex items-center gap-3 bg-[#fff8eb] hover:bg-[#ffefc9] text-[#11161d] border-l-[3px] border-l-[#ffad20] transition-colors"
+                                        >
+                                            <svg class="w-4 h-4 text-[#11161d] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.9" d="M4 4h7v7H4V4zm9 0h7v4h-7V4zm0 6h7v10h-7V10zM4 13h7v7H4v-7z" />
+                                            </svg>
+                                            <span>Panel Admin</span>
+                                        </a>
+                                    @endif
+                                </div>
+
+                                <!-- Keluar -->
+                                <div class="border-t border-[#d8dee8] bg-[#f8fafc]">
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button
+                                            type="submit"
+                                            role="menuitem"
+                                            class="w-full px-4 py-3 flex items-center gap-3 text-left text-xs font-extrabold uppercase tracking-[0.8px] text-rose-700 hover:bg-rose-50 transition-colors"
+                                        >
+                                            <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.9" d="M10 4H5v16h5m4-4 4-4-4-4m4 4H9" />
+                                            </svg>
+                                            <span>Keluar</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     @else
                         <button
                             type="button"
@@ -370,9 +504,20 @@
                         </svg>
                     </a>
                     @auth
-                        <x-notification-bell variant="dark" :unread-count="$authUnreadNotificationsCount ?? 0" />
-                    @endauth
-                    @guest
+                        <button
+                            type="button"
+                            @click="navOpen = !navOpen"
+                            aria-label="Menu akun {{ Auth::user()->name }}"
+                            :aria-expanded="navOpen.toString()"
+                            aria-controls="mobile-nav-drawer"
+                            class="inline-flex items-center justify-center w-11 h-11 rounded-none border border-[#2d3e5e] text-slate-100 hover:bg-[#17233a]"
+                        >
+                            <svg class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <circle cx="12" cy="7.75" r="4.05" stroke-width="1.9" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3.8 20.25L7.1 14.8h9.8l3.3 5.45" />
+                            </svg>
+                        </button>
+                    @else
                         <button
                             type="button"
                             @click="openAuthDrawer('login', $el)"
@@ -386,7 +531,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M3.8 20.25L7.1 14.8h9.8l3.3 5.45" />
                             </svg>
                         </button>
-                    @endguest
+                    @endauth
                     <button
                         type="button"
                         @click="navOpen = !navOpen"
@@ -508,8 +653,24 @@
 
             <div class="pt-3 mt-2 border-t border-[#243654] flex flex-wrap gap-2">
                 @auth
-                    <a href="{{ route('community.guides.create') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-none border border-[#3d5073] text-white text-xs uppercase tracking-wider font-extrabold">Tulis Panduan</a>
                     <a href="{{ route('dashboard') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-none bg-white text-[#0b111e] text-xs uppercase tracking-wider font-extrabold">Akun Saya</a>
+                    <a href="{{ route('community.guides.create') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-none border border-[#3d5073] text-white text-xs uppercase tracking-wider font-extrabold">Tulis Panduan</a>
+                    <button
+                        type="button"
+                        @click="navOpen = false; $dispatch('open-fixlo-notifications', { trigger: $el })"
+                        class="px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 rounded-none border border-[#3d5073] text-white text-xs uppercase tracking-wider font-extrabold"
+                    >
+                        <span>Notifikasi</span>
+                        <span
+                            x-show="notifUnread > 0"
+                            x-text="notifUnread"
+                            style="{{ (int) ($authUnreadNotificationsCount ?? 0) > 0 ? '' : 'display: none;' }}"
+                            class="px-1.5 py-0.5 text-[10px] font-mono bg-[#ffad20] text-[#11161d] rounded-none"
+                        >{{ (int) ($authUnreadNotificationsCount ?? 0) }}</span>
+                    </button>
+                    @if(Auth::user()->role === 'admin')
+                        <a href="{{ route('admin.dashboard') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center rounded-none bg-[#ffad20] text-[#11161d] text-xs uppercase tracking-wider font-extrabold">Panel Admin</a>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="px-4 py-2.5 min-h-[44px] rounded-none border border-[#3d5073] text-[#c3cfdf] text-xs uppercase tracking-wider">Keluar</button>
