@@ -159,9 +159,3 @@ Default seeded accounts for local testing: `admin@fixlo.test` (administrator) an
 ### License
 
 Fixlo is open-source software released under the [MIT License](https://opensource.org/licenses/MIT).
-
----
-
-<p align="center">
-  <sub>Designed and developed by <a href="https://github.com/ahwine">ahwine</a>.</sub>
-</p>
