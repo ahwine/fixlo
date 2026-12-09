@@ -26,20 +26,31 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
                 <label for="device_category_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Kategori Perangkat (Opsional)</label>
-                <select id="device_category_id" name="device_category_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                    <option value="">Berlaku untuk semua kategori</option>
-                    @foreach($categories as $category)
-                        <option value="{{ $category->id }}" {{ old('device_category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="device_category_id"
+                    name="device_category_id"
+                    class="mt-1.5"
+                    placeholder="Berlaku untuk semua kategori"
+                    label="Kategori Perangkat"
+                    :value="old('device_category_id')"
+                    :options="$categories"
+                />
             </div>
             <div>
                 <label for="severity_default" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tingkat Keparahan Default</label>
-                <select id="severity_default" name="severity_default" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                    <option value="low" {{ old('severity_default') == 'low' ? 'selected' : '' }}>Rendah</option>
-                    <option value="medium" {{ old('severity_default', 'medium') == 'medium' ? 'selected' : '' }}>Sedang</option>
-                    <option value="high" {{ old('severity_default') == 'high' ? 'selected' : '' }}>Tinggi</option>
-                </select>
+                <x-fixlo-select
+                    id="severity_default"
+                    name="severity_default"
+                    class="mt-1.5"
+                    label="Tingkat Keparahan Default"
+                    :required="true"
+                    :value="old('severity_default', 'medium')"
+                    :options="[
+                        'low' => 'Rendah',
+                        'medium' => 'Sedang',
+                        'high' => 'Tinggi',
+                    ]"
+                />
             </div>
         </div>
         <div>

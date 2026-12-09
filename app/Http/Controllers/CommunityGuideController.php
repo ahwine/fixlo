@@ -8,6 +8,7 @@ use App\Models\Part;
 use App\Models\Problem;
 use App\Models\RepairGuide;
 use App\Models\Tool;
+use App\Services\UserNotificationService;
 use App\Support\MediaStorage;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
@@ -50,6 +51,28 @@ class CommunityGuideController extends Controller
         $validated['status'] = Auth::user()->role === 'admin' ? 'published' : 'pending';
 
         $guide = RepairGuide::create($validated);
+
+        if ($guide->status === 'pending') {
+            UserNotificationService::notifyUser(
+                Auth::user(),
+                'Draf Panduan Menunggu Moderasi',
+                'Panduan "'.$guide->title.'" berhasil dikirim dengan status Pending. Lengkapi langkah perbaikan agar siap ditinjau Admin.',
+                'info',
+                'guide',
+                route('community.guides.edit', $guide->id, absolute: false),
+                'Kelola Langkah'
+            );
+
+            UserNotificationService::notifyAdmins(
+                'Kiriman Panduan Komunitas Baru',
+                (Auth::user()->name ?? 'Kontributor').' mengirim panduan "'.$guide->title.'" dan menunggu tinjauan moderasi.',
+                'warning',
+                'moderation',
+                route('admin.guides.edit', $guide->id, absolute: false),
+                'Tinjau Panduan',
+                Auth::id()
+            );
+        }
 
         return redirect()
             ->route('community.guides.edit', $guide->id)

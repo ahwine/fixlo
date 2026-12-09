@@ -31,10 +31,18 @@
             </div>
             <div>
                 <label for="role" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Peran</label>
-                <select id="role" name="role" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                    <option value="user" {{ old('role', $item->role) === 'user' ? 'selected' : '' }}>Pengguna Biasa</option>
-                    <option value="admin" {{ old('role', $item->role) === 'admin' ? 'selected' : '' }}>Administrator</option>
-                </select>
+                <x-fixlo-select
+                    id="role"
+                    name="role"
+                    class="mt-1.5"
+                    label="Peran Akses"
+                    :required="true"
+                    :value="old('role', $item->role)"
+                    :options="[
+                        'user' => 'Pengguna Biasa',
+                        'admin' => 'Administrator',
+                    ]"
+                />
             </div>
         </div>
         <div>

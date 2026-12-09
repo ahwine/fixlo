@@ -332,6 +332,7 @@
                         <a href="{{ route('dashboard') }}" class="px-3.5 h-10 inline-flex items-center whitespace-nowrap rounded-none border {{ request()->routeIs('dashboard') || request()->routeIs('profile.*') ? 'bg-[#232d3b] border-[#3a4d70] text-[#ffad20]' : 'border-transparent hover:border-[#3a4d70] text-slate-100 hover:text-[#ffad20]' }} uppercase tracking-[0.8px] transition-colors">
                             Akun Saya
                         </a>
+                        <x-notification-bell variant="dark" :unread-count="$authUnreadNotificationsCount ?? 0" />
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" class="px-3 h-10 inline-flex items-center whitespace-nowrap rounded-none text-[#c3cfdf] hover:text-white uppercase tracking-[0.8px] transition-colors">
@@ -368,6 +369,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                     </a>
+                    @auth
+                        <x-notification-bell variant="dark" :unread-count="$authUnreadNotificationsCount ?? 0" />
+                    @endauth
                     @guest
                         <button
                             type="button"
@@ -538,21 +542,6 @@
     @endif
 
     <main class="flex-grow">
-        @if(session('success'))
-            <div class="max-w-[1360px] mx-auto px-4 sm:px-8 pt-6">
-                <div class="bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-none px-4 py-3 text-sm font-semibold">
-                    {{ session('success') }}
-                </div>
-            </div>
-        @endif
-        @if(session('error'))
-            <div class="max-w-[1360px] mx-auto px-4 sm:px-8 pt-6">
-                <div class="bg-rose-50 border border-rose-300 text-rose-950 rounded-none px-4 py-3 text-sm font-semibold">
-                    {{ session('error') }}
-                </div>
-            </div>
-        @endif
-
         @yield('content')
     </main>
 
@@ -577,6 +566,8 @@
     </footer>
 
     @include('partials.auth-drawer')
+    @include('partials.notification-manager')
+    @include('partials.toast-alerts')
 
     <script>
         document.addEventListener('keydown', function (e) {

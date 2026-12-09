@@ -38,17 +38,6 @@
         </div>
     @endif
 
-    @if($errors->any())
-        <div class="p-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-none text-sm">
-            <p class="font-bold mb-1">Periksa kembali isian formulir:</p>
-            <ul class="list-disc list-inside space-y-0.5">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <!-- Form Informasi Utama -->
     <section class="bg-white border border-slate-200 rounded-none p-6 space-y-4">
         <h2 class="text-lg font-bold text-slate-900">1. Informasi Utama Panduan</h2>
@@ -56,15 +45,24 @@
             @csrf
             @method('PUT')
 
+            @php
+                $editDeviceOptions = $devices->map(fn ($dev) => [
+                    'value' => (string) $dev->id,
+                    'label' => '['.($dev->category?->name ?? 'Umum').'] '.($dev->brand?->name ?? '-').' - '.$dev->name,
+                ])->all();
+            @endphp
+
             <div>
                 <label for="device_id" class="block text-sm font-bold text-slate-800">Model Perangkat</label>
-                <select id="device_id" name="device_id" required class="mt-1 block w-full rounded-none border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
-                    @foreach($devices as $dev)
-                        <option value="{{ $dev->id }}" {{ (string) old('device_id', $guide->device_id) === (string) $dev->id ? 'selected' : '' }}>
-                            [{{ $dev->category?->name }}] {{ $dev->brand?->name }} - {{ $dev->name }}
-                        </option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="device_id"
+                    name="device_id"
+                    class="mt-1"
+                    label="Model Perangkat"
+                    :required="true"
+                    :value="old('device_id', $guide->device_id)"
+                    :options="$editDeviceOptions"
+                />
             </div>
 
             <div>
@@ -75,28 +73,47 @@
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                 <div>
                     <label for="problem_id" class="block text-sm font-bold text-slate-800">Gejala</label>
-                    <select id="problem_id" name="problem_id" class="mt-1 block w-full rounded-none border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
-                        <option value="">Opsional</option>
-                        @foreach($problems as $prob)
-                            <option value="{{ $prob->id }}" {{ (string) old('problem_id', $guide->problem_id) === (string) $prob->id ? 'selected' : '' }}>{{ $prob->name }}</option>
-                        @endforeach
-                    </select>
+                    <x-fixlo-select
+                        id="problem_id"
+                        name="problem_id"
+                        class="mt-1"
+                        placeholder="Opsional"
+                        label="Gejala"
+                        :value="old('problem_id', $guide->problem_id)"
+                        :options="$problems"
+                    />
                 </div>
                 <div>
                     <label for="difficulty" class="block text-sm font-bold text-slate-800">Kesulitan</label>
-                    <select id="difficulty" name="difficulty" required class="mt-1 block w-full rounded-none border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
-                        <option value="easy" {{ old('difficulty', $guide->difficulty) === 'easy' ? 'selected' : '' }}>Mudah</option>
-                        <option value="moderate" {{ old('difficulty', $guide->difficulty) === 'moderate' ? 'selected' : '' }}>Sedang</option>
-                        <option value="advanced" {{ old('difficulty', $guide->difficulty) === 'advanced' ? 'selected' : '' }}>Sulit</option>
-                    </select>
+                    <x-fixlo-select
+                        id="difficulty"
+                        name="difficulty"
+                        class="mt-1"
+                        label="Kesulitan"
+                        :required="true"
+                        :value="old('difficulty', $guide->difficulty)"
+                        :options="[
+                            'easy' => 'Mudah',
+                            'moderate' => 'Sedang',
+                            'advanced' => 'Sulit',
+                        ]"
+                    />
                 </div>
                 <div>
                     <label for="risk_level" class="block text-sm font-bold text-slate-800">Risiko</label>
-                    <select id="risk_level" name="risk_level" required class="mt-1 block w-full rounded-none border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
-                        <option value="low" {{ old('risk_level', $guide->risk_level) === 'low' ? 'selected' : '' }}>Rendah</option>
-                        <option value="medium" {{ old('risk_level', $guide->risk_level) === 'medium' ? 'selected' : '' }}>Sedang</option>
-                        <option value="high" {{ old('risk_level', $guide->risk_level) === 'high' ? 'selected' : '' }}>Tinggi</option>
-                    </select>
+                    <x-fixlo-select
+                        id="risk_level"
+                        name="risk_level"
+                        class="mt-1"
+                        label="Risiko"
+                        :required="true"
+                        :value="old('risk_level', $guide->risk_level)"
+                        :options="[
+                            'low' => 'Rendah',
+                            'medium' => 'Sedang',
+                            'high' => 'Tinggi',
+                        ]"
+                    />
                 </div>
                 <div>
                     <label for="estimated_minutes" class="block text-sm font-bold text-slate-800">Menit</label>

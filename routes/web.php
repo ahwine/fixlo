@@ -22,6 +22,7 @@ use App\Http\Controllers\RepairGuideController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\ServiceCenterController;
 use App\Http\Controllers\TroubleshootController;
+use App\Http\Controllers\UserNotificationController;
 use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -61,6 +62,13 @@ Route::get('/service-centers', [ServiceCenterController::class, 'index'])->name(
 
 // Ruang Komunitas (halaman kosong jujur / segera hadir sesuai tahap pengembangan)
 Route::view('/community', 'community.index')->name('community.index');
+
+Route::middleware(['auth'])->prefix('notifications')->name('notifications.')->group(function () {
+    Route::post('/read-all', [UserNotificationController::class, 'readAll'])->name('read-all');
+    Route::post('/{notification}/read', [UserNotificationController::class, 'markRead'])->name('read');
+    Route::delete('/{notification}', [UserNotificationController::class, 'destroy'])->name('destroy');
+    Route::delete('/', [UserNotificationController::class, 'clearAll'])->name('clear');
+});
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [AccountController::class, 'dashboard'])->name('dashboard');

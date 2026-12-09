@@ -35,36 +35,54 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
                     <label for="problem_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Masalah</label>
-                    <select id="problem_id" name="problem_id" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        @foreach($problems as $problem)
-                            <option value="{{ $problem->id }}" {{ old('problem_id', $item->problem_id) == $problem->id ? 'selected' : '' }}>{{ $problem->name }}</option>
-                        @endforeach
-                    </select>
+                    <x-fixlo-select
+                        id="problem_id"
+                        name="problem_id"
+                        class="mt-1.5"
+                        label="Masalah"
+                        :required="true"
+                        :value="old('problem_id', $item->problem_id)"
+                        :options="$problems"
+                    />
                 </div>
                 <div>
                     <label for="device_category_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Kategori</label>
-                    <select id="device_category_id" name="device_category_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="">Semua Kategori</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ old('device_category_id', $item->device_category_id) == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
-                        @endforeach
-                    </select>
+                    <x-fixlo-select
+                        id="device_category_id"
+                        name="device_category_id"
+                        class="mt-1.5"
+                        placeholder="Semua Kategori"
+                        label="Kategori"
+                        :value="old('device_category_id', $item->device_category_id)"
+                        :options="$categories"
+                    />
                 </div>
                 <div>
                     <label for="device_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Perangkat</label>
-                    <select id="device_id" name="device_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="">Semua Perangkat</option>
-                        @foreach($devices as $device)
-                            <option value="{{ $device->id }}" {{ old('device_id', $item->device_id) == $device->id ? 'selected' : '' }}>{{ $device->name }}</option>
-                        @endforeach
-                    </select>
+                    <x-fixlo-select
+                        id="device_id"
+                        name="device_id"
+                        class="mt-1.5"
+                        placeholder="Semua Perangkat"
+                        label="Perangkat"
+                        :value="old('device_id', $item->device_id)"
+                        :options="$devices"
+                    />
                 </div>
                 <div>
                     <label for="status" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Status</label>
-                    <select id="status" name="status" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="published" {{ old('status', $item->status) === 'published' ? 'selected' : '' }}>Terbit (Published)</option>
-                        <option value="draft" {{ old('status', $item->status) === 'draft' ? 'selected' : '' }}>Draf</option>
-                    </select>
+                    <x-fixlo-select
+                        id="status"
+                        name="status"
+                        class="mt-1.5"
+                        label="Status"
+                        :required="true"
+                        :value="old('status', $item->status)"
+                        :options="[
+                            'published' => 'Terbit (Published)',
+                            'draft' => 'Draf',
+                        ]"
+                    />
                 </div>
             </div>
             <div>
@@ -124,11 +142,19 @@
                 </div>
                 <div>
                     <label for="res_severity" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tingkat Kerusakan</label>
-                    <select id="res_severity" name="severity" class="mt-1.5 block w-full pl-3.5 pr-10 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
-                        <option value="low">Rendah</option>
-                        <option value="medium" selected>Sedang</option>
-                        <option value="high">Tinggi</option>
-                    </select>
+                    <x-fixlo-select
+                        id="res_severity"
+                        name="severity"
+                        class="mt-1.5"
+                        label="Tingkat Kerusakan"
+                        :required="true"
+                        value="medium"
+                        :options="[
+                            'low' => 'Rendah',
+                            'medium' => 'Sedang',
+                            'high' => 'Tinggi',
+                        ]"
+                    />
                 </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
@@ -154,12 +180,17 @@
                 <textarea id="res_summary" name="summary" rows="2" required class="mt-1.5 block w-full px-3.5 py-2 rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0"></textarea>
             </div>
             <div>
-                <label for="res_guides" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tautkan Panduan Servis (Opsional, tahan Ctrl untuk pilih banyak)</label>
-                <select id="res_guides" name="guide_ids[]" multiple class="mt-1.5 block w-full px-3 py-2 rounded-none border border-[#cfd6e0] text-sm h-24 focus:border-[#11161d] focus:ring-0">
-                    @foreach($guides as $guide)
-                        <option value="{{ $guide->id }}">{{ $guide->title }}</option>
-                    @endforeach
-                </select>
+                <p class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tautkan Panduan Servis (Opsional)</p>
+                <div class="mt-1.5 max-h-36 overflow-y-auto border border-[#cfd6e0] bg-[#f8fafc] p-2.5 space-y-1.5 rounded-none">
+                    @forelse($guides as $guide)
+                        <label class="flex items-center gap-2.5 px-2.5 py-1.5 bg-white border border-[#dfe4ec] hover:border-[#11161d] rounded-none text-xs sm:text-sm transition-colors">
+                            <input type="checkbox" name="guide_ids[]" value="{{ $guide->id }}" class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d] h-4 w-4">
+                            <span class="font-semibold text-[#101a2c]">{{ $guide->title }}</span>
+                        </label>
+                    @empty
+                        <p class="text-xs text-[#526075] px-2 py-1">Belum ada panduan servis tersedia.</p>
+                    @endforelse
+                </div>
             </div>
             <button type="submit" class="min-h-[40px] px-4 py-2 bg-[#11161d] hover:bg-[#1f2937] text-white text-xs font-extrabold uppercase tracking-[0.8px] rounded-none transition-colors">
                 Tambah Hasil Diagnosa
@@ -221,14 +252,22 @@
                         <label class="sr-only" for="opt_val_{{ $question->id }}">Kode nilai</label>
                         <input id="opt_val_{{ $question->id }}" type="text" name="value" required placeholder="Kode (yes)" class="block w-full px-3 py-2 min-h-[38px] rounded-none border border-[#cfd6e0] font-mono text-xs focus:border-[#11161d] focus:ring-0">
                     </div>
+                    @php
+                        $resultTargetOptions = $item->results->map(fn ($res) => [
+                            'value' => (string) $res->slug,
+                            'label' => $res->name,
+                        ])->all();
+                    @endphp
                     <div class="sm:col-span-3">
                         <label class="sr-only" for="opt_target_{{ $question->id }}">Target hasil diagnosa</label>
-                        <select id="opt_target_{{ $question->id }}" name="target_result_slug" class="block w-full pl-3 pr-9 py-2 min-h-[38px] rounded-none border border-[#cfd6e0] text-xs focus:border-[#11161d] focus:ring-0">
-                            <option value="">Target hasil (opsional)</option>
-                            @foreach($item->results as $res)
-                                <option value="{{ $res->slug }}">{{ $res->name }}</option>
-                            @endforeach
-                        </select>
+                        <x-fixlo-select
+                            id="opt_target_{{ $question->id }}"
+                            name="target_result_slug"
+                            placeholder="Target hasil (opsional)"
+                            label="Target hasil diagnosa"
+                            size="sm"
+                            :options="$resultTargetOptions"
+                        />
                     </div>
                     <div class="sm:col-span-1">
                         <label class="sr-only" for="opt_weight_{{ $question->id }}">Bobot skor</label>
@@ -255,10 +294,18 @@
             </div>
             <div class="sm:col-span-3">
                 <label for="question_type" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tipe</label>
-                <select id="question_type" name="question_type" class="mt-1.5 block w-full pl-3.5 pr-10 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
-                    <option value="single_choice">Pilihan Tunggal</option>
-                    <option value="yes_no">Ya / Tidak</option>
-                </select>
+                <x-fixlo-select
+                    id="question_type"
+                    name="question_type"
+                    class="mt-1.5"
+                    label="Tipe Pertanyaan"
+                    :required="true"
+                    value="single_choice"
+                    :options="[
+                        'single_choice' => 'Pilihan Tunggal',
+                        'yes_no' => 'Ya / Tidak',
+                    ]"
+                />
             </div>
             <div class="sm:col-span-2 flex items-end">
                 <button type="submit" class="w-full min-h-[40px] px-4 py-2 bg-[#ffad20] hover:bg-[#f2a012] text-[#11161d] text-xs font-extrabold uppercase tracking-[0.7px] rounded-none transition-colors">

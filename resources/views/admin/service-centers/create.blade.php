@@ -22,19 +22,31 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
                 <label for="brand_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Merek</label>
-                <select id="brand_id" name="brand_id" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                    <option value="">Pilih Merek</option>
-                    @foreach($brands as $brand)
-                        <option value="{{ $brand->id }}" {{ old('brand_id') == $brand->id ? 'selected' : '' }}>{{ $brand->name }}</option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="brand_id"
+                    name="brand_id"
+                    class="mt-1.5"
+                    placeholder="Pilih Merek"
+                    label="Merek"
+                    :required="true"
+                    :value="old('brand_id')"
+                    :options="$brands"
+                />
             </div>
             <div>
                 <label for="type" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Status Layanan</label>
-                <select id="type" name="type" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                    <option value="official" {{ old('type', 'official') === 'official' ? 'selected' : '' }}>Resmi (Official Service Center)</option>
-                    <option value="authorized" {{ old('type') === 'authorized' ? 'selected' : '' }}>Authorized Service Provider</option>
-                </select>
+                <x-fixlo-select
+                    id="type"
+                    name="type"
+                    class="mt-1.5"
+                    label="Status Layanan"
+                    :required="true"
+                    :value="old('type', 'official')"
+                    :options="[
+                        'official' => 'Resmi (Official Service Center)',
+                        'authorized' => 'Authorized Service Provider',
+                    ]"
+                />
             </div>
         </div>
         <div>

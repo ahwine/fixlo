@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Services\UserNotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -33,6 +34,16 @@ class ProfileController extends Controller
         }
 
         $request->user()->save();
+
+        UserNotificationService::notifyUser(
+            $request->user(),
+            'Profil Akun Diperbarui',
+            'Perubahan nama tampilan atau alamat email akunmu telah tersimpan.',
+            'info',
+            'account',
+            route('profile.edit', absolute: false),
+            'Pengaturan Profil'
+        );
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }

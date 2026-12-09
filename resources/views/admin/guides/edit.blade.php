@@ -58,39 +58,61 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label for="device_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Perangkat Terkait</label>
-                    <select id="device_id" name="device_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="">Berlaku umum</option>
-                        @foreach($devices as $opt)
-                            <option value="{{ $opt->id }}" {{ old('device_id', $item->device_id) == $opt->id ? 'selected' : '' }}>{{ $opt->name }}</option>
-                        @endforeach
-                    </select>
+                    <x-fixlo-select
+                        id="device_id"
+                        name="device_id"
+                        class="mt-1.5"
+                        placeholder="Berlaku umum"
+                        label="Perangkat Terkait"
+                        :value="old('device_id', $item->device_id)"
+                        :options="$devices"
+                    />
                 </div>
                 <div>
                     <label for="problem_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Masalah Terkait</label>
-                    <select id="problem_id" name="problem_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="">Pilih Masalah</option>
-                        @foreach($problems as $prob)
-                            <option value="{{ $prob->id }}" {{ old('problem_id', $item->problem_id) == $prob->id ? 'selected' : '' }}>{{ $prob->name }}</option>
-                        @endforeach
-                    </select>
+                    <x-fixlo-select
+                        id="problem_id"
+                        name="problem_id"
+                        class="mt-1.5"
+                        placeholder="Pilih Masalah"
+                        label="Masalah Terkait"
+                        :value="old('problem_id', $item->problem_id)"
+                        :options="$problems"
+                    />
                 </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
                     <label for="difficulty" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Kesulitan</label>
-                    <select id="difficulty" name="difficulty" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="easy" {{ old('difficulty', $item->difficulty) === 'easy' ? 'selected' : '' }}>Mudah</option>
-                        <option value="moderate" {{ old('difficulty', $item->difficulty) === 'moderate' ? 'selected' : '' }}>Sedang</option>
-                        <option value="advanced" {{ old('difficulty', $item->difficulty) === 'advanced' ? 'selected' : '' }}>Sulit</option>
-                    </select>
+                    <x-fixlo-select
+                        id="difficulty"
+                        name="difficulty"
+                        class="mt-1.5"
+                        label="Kesulitan"
+                        :required="true"
+                        :value="old('difficulty', $item->difficulty)"
+                        :options="[
+                            'easy' => 'Mudah',
+                            'moderate' => 'Sedang',
+                            'advanced' => 'Sulit',
+                        ]"
+                    />
                 </div>
                 <div>
                     <label for="risk_level" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Risiko</label>
-                    <select id="risk_level" name="risk_level" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="low" {{ old('risk_level', $item->risk_level) === 'low' ? 'selected' : '' }}>Rendah</option>
-                        <option value="medium" {{ old('risk_level', $item->risk_level) === 'medium' ? 'selected' : '' }}>Sedang</option>
-                        <option value="high" {{ old('risk_level', $item->risk_level) === 'high' ? 'selected' : '' }}>Tinggi</option>
-                    </select>
+                    <x-fixlo-select
+                        id="risk_level"
+                        name="risk_level"
+                        class="mt-1.5"
+                        label="Risiko"
+                        :required="true"
+                        :value="old('risk_level', $item->risk_level)"
+                        :options="[
+                            'low' => 'Rendah',
+                            'medium' => 'Sedang',
+                            'high' => 'Tinggi',
+                        ]"
+                    />
                 </div>
                 <div>
                     <label for="estimated_minutes" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Estimasi (Menit)</label>
@@ -98,13 +120,21 @@
                 </div>
                 <div>
                     <label for="status" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Status</label>
-                    <select id="status" name="status" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="published" {{ old('status', $item->status) === 'published' ? 'selected' : '' }}>Terbit (Published)</option>
-                        <option value="pending" {{ old('status', $item->status) === 'pending' ? 'selected' : '' }}>Menunggu Persetujuan (Pending)</option>
-                        <option value="rejected" {{ old('status', $item->status) === 'rejected' ? 'selected' : '' }}>Perlu Revisi (Rejected)</option>
-                        <option value="draft" {{ old('status', $item->status) === 'draft' ? 'selected' : '' }}>Draf</option>
-                        <option value="archived" {{ old('status', $item->status) === 'archived' ? 'selected' : '' }}>Arsip</option>
-                    </select>
+                    <x-fixlo-select
+                        id="status"
+                        name="status"
+                        class="mt-1.5"
+                        label="Status"
+                        :required="true"
+                        :value="old('status', $item->status)"
+                        :options="[
+                            'published' => 'Terbit (Published)',
+                            'pending' => 'Menunggu Persetujuan (Pending)',
+                            'rejected' => 'Perlu Revisi (Rejected)',
+                            'draft' => 'Draf',
+                            'archived' => 'Arsip',
+                        ]"
+                    />
                 </div>
             </div>
             <div>

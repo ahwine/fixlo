@@ -9,6 +9,7 @@ use App\Models\Part;
 use App\Models\Problem;
 use App\Models\RepairGuide;
 use App\Models\Tool;
+use App\Services\UserNotificationService;
 use App\Support\MediaStorage;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
@@ -112,6 +113,18 @@ class RepairGuideController extends Controller
             'moderation_notes' => null,
         ]);
 
+        if ($guide->user_id && (int) $guide->user_id !== (int) Auth::id()) {
+            UserNotificationService::notifyUser(
+                (int) $guide->user_id,
+                'Panduan Disetujui & Terbit',
+                'Panduan "'.$guide->title.'" telah diverifikasi Admin dan sekarang tayang di katalog publik Fixlo.',
+                'success',
+                'moderation',
+                route('repair-guides.show', $guide->slug, absolute: false),
+                'Lihat Panduan'
+            );
+        }
+
         return back()->with('success', 'Panduan "'.$guide->title.'" disetujui dan sekarang tayang di publik.');
     }
 
@@ -122,10 +135,24 @@ class RepairGuideController extends Controller
             'moderation_notes' => ['nullable', 'string', 'max:500'],
         ]);
 
+        $notes = $validated['moderation_notes'] ?? 'Perlu dilengkapi langkah atau catatan keselamatan sebelum diterbitkan.';
+
         $guide->update([
             'status' => 'rejected',
-            'moderation_notes' => $validated['moderation_notes'] ?? 'Perlu dilengkapi langkah atau catatan keselamatan sebelum diterbitkan.',
+            'moderation_notes' => $notes,
         ]);
+
+        if ($guide->user_id && (int) $guide->user_id !== (int) Auth::id()) {
+            UserNotificationService::notifyUser(
+                (int) $guide->user_id,
+                'Panduan Perlu Revisi',
+                'Catatan moderator untuk "'.$guide->title.'": '.$notes,
+                'warning',
+                'moderation',
+                route('community.guides.edit', $guide->id, absolute: false),
+                'Perbaiki Panduan'
+            );
+        }
 
         return back()->with('success', 'Panduan "'.$guide->title.'" dikembalikan untuk revisi.');
     }
