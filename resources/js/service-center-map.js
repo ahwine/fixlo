@@ -208,11 +208,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputLng = document.getElementById('input-lng');
 
     function showGeoStatus(message, isError) {
+        if (typeof window.fixloToast === 'function') {
+            window.fixloToast({
+                type: isError ? 'warning' : 'info',
+                title: isError ? 'Lokasi Tidak Tersedia' : 'Mencari Lokasi',
+                message,
+            });
+        }
         if (!geoStatus) return;
         geoStatus.textContent = message;
         geoStatus.className = isError
-            ? 'mb-4 rounded-[3px] p-3.5 text-sm font-semibold bg-[#fff8eb] border border-[#e5c174] text-[#6e4200]'
-            : 'mb-4 rounded-[3px] p-3.5 text-sm font-semibold bg-[#f4f6f9] border border-[#cfd6e0] text-[#101a2c]';
+            ? 'mb-4 rounded-none p-3.5 text-sm font-semibold bg-[#fff8eb] border-l-4 border-[#ffad20] border-y border-r border-[#e5c174] text-[#6e4200]'
+            : 'mb-4 rounded-none p-3.5 text-sm font-semibold bg-[#f4f6f9] border-l-4 border-[#11161d] border-y border-r border-[#cfd6e0] text-[#101a2c]';
     }
 
     function requestUserGeolocation() {
