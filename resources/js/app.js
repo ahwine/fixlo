@@ -38,12 +38,20 @@ Alpine.data('fixloSelect', (config) => ({
         return this.placeholder || (this.options[0] ? this.options[0].label : '');
     },
 
+    selectedIcon() {
+        const found = this.options.find((opt) => opt.value === String(this.selected));
+        return found && found.icon ? found.icon : '';
+    },
+
     filteredOptions() {
         const q = this.query.trim().toLowerCase();
         if (!q) {
             return this.options;
         }
-        return this.options.filter((opt) => opt.label.toLowerCase().includes(q));
+        return this.options.filter((opt) => {
+            const haystack = `${opt.label || ''} ${opt.keywords || ''}`.toLowerCase();
+            return haystack.includes(q);
+        });
     },
 
     computeDirection() {

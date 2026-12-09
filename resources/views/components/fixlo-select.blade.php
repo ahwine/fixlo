@@ -15,16 +15,55 @@
     $initialValue = $value === null ? '' : (string) $value;
     $hasPlaceholder = $placeholder !== null && $placeholder !== '';
 
+    $resolveCategoryIcon = static function (?string $rawSlug): ?string {
+        if (! $rawSlug) {
+            return null;
+        }
+        $slug = strtolower(trim($rawSlug));
+        if (str_contains($slug, 'tablet')) {
+            return 'tablet';
+        }
+        if (str_contains($slug, 'laptop')) {
+            return 'laptop';
+        }
+        if ($slug === 'pc' || str_contains($slug, 'desktop')) {
+            return 'pc';
+        }
+        if ($slug === 'mac' || str_contains($slug, 'macbook')) {
+            return 'mac';
+        }
+        if (str_contains($slug, 'console') || str_contains($slug, 'konsol')) {
+            return 'console';
+        }
+        if (str_contains($slug, 'handphone') || str_contains($slug, 'phone') || str_contains($slug, 'hp')) {
+            return 'handphone';
+        }
+
+        return null;
+    };
+
     $normalizedOptions = [];
     $isAssoc = is_array($options) && array_keys($options) !== range(0, count($options) - 1);
 
     foreach ($options as $optKey => $optItem) {
+        $optIcon = null;
+        $optKeywords = '';
+
         if (is_array($optItem) || $optItem instanceof \ArrayAccess) {
             $optVal = isset($optItem['value']) ? (string) $optItem['value'] : '';
             $optLabel = isset($optItem['label']) ? trim((string) $optItem['label']) : $optVal;
+            $optIcon = isset($optItem['icon']) ? $resolveCategoryIcon((string) $optItem['icon']) : null;
+            $optKeywords = isset($optItem['keywords']) ? trim((string) $optItem['keywords']) : '';
         } elseif (is_object($optItem) && isset($optItem->id)) {
             $optVal = (string) $optItem->id;
             $optLabel = trim((string) ($optItem->label ?? $optItem->name ?? $optItem->title ?? $optVal));
+
+            if ($optItem instanceof \App\Models\DeviceCategory) {
+                $optIcon = $resolveCategoryIcon($optItem->slug ?? $optItem->name);
+            } elseif ($optItem instanceof \App\Models\Device && $optItem->relationLoaded('category') && $optItem->category) {
+                $optIcon = $resolveCategoryIcon($optItem->category->slug ?? $optItem->category->name);
+                $optKeywords = (string) $optItem->category->name;
+            }
         } elseif ($isAssoc) {
             $optVal = (string) $optKey;
             $optLabel = trim((string) $optItem);
@@ -44,6 +83,8 @@
         $normalizedOptions[] = [
             'value' => $optVal,
             'label' => $optLabel,
+            'icon' => $optIcon,
+            'keywords' => $optKeywords,
         ];
     }
 
@@ -52,6 +93,7 @@
         $initialValue = $normalizedOptions[0]['value'];
     }
 
+    $hasAnyIcon = collect($normalizedOptions)->contains(fn ($o) => ! empty($o['icon']));
     $isSearchable = $searchable !== null ? (bool) $searchable : count($normalizedOptions) >= 8;
     $resolvedLabel = $label ?: ($hasPlaceholder ? $placeholder : ucfirst(str_replace(['_id', '_'], ['', ' '], $name)));
 
@@ -103,13 +145,30 @@
             :aria-expanded="open.toString()"
             class="flex-1 min-w-0 flex items-center justify-between gap-2.5 text-left rounded-none {{ $sizeClasses }}"
         >
-            <span
-                class="truncate"
-                :class="hasSelection()
-                    ? 'text-[#101a2c] font-semibold'
-                    : (required ? 'text-[#526075] font-medium' : 'text-[#101a2c] font-medium')"
-                x-text="displayLabel()"
-            ></span>
+            <span class="flex items-center gap-2 min-w-0">
+                @if($hasAnyIcon)
+                    <span
+                        x-show="selectedIcon() !== ''"
+                        style="display: none;"
+                        class="w-4 h-4 flex-shrink-0 text-[#11161d] inline-flex items-center justify-center"
+                        aria-hidden="true"
+                    >
+                        <svg x-show="selectedIcon() === 'handphone'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="7" y="2.5" width="10" height="19" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="2" d="M11 18h2" /></svg>
+                        <svg x-show="selectedIcon() === 'tablet'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="4" y="3" width="16" height="18" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="2" d="M11 18h2" /></svg>
+                        <svg x-show="selectedIcon() === 'laptop'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="4" y="5" width="16" height="11" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="1.8" d="M2 18h20" /></svg>
+                        <svg x-show="selectedIcon() === 'pc'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="4" width="11" height="10" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="1.8" d="M6 18h5M8.5 14v4" /><rect x="16" y="4" width="5" height="15" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="2" d="M18.5 8h.01M18.5 15h.01" /></svg>
+                        <svg x-show="selectedIcon() === 'mac'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="4" width="18" height="12" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="1.8" d="M9 20h6M12 16v4M3 13.5h18" /></svg>
+                        <svg x-show="selectedIcon() === 'console'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M5 9h14l1.5 6.5-2.5 2-3.5-2.5h-5L6 17.5l-2.5-2L5 9z" /><path stroke-linecap="square" stroke-width="1.8" d="M8 12.5h2M9 11.5v2M15.5 12h.01M17 13.5h.01" /></svg>
+                    </span>
+                @endif
+                <span
+                    class="truncate"
+                    :class="hasSelection()
+                        ? 'text-[#101a2c] font-semibold'
+                        : (required ? 'text-[#526075] font-medium' : 'text-[#101a2c] font-medium')"
+                    x-text="displayLabel()"
+                ></span>
+            </span>
 
             <svg
                 class="w-4 h-4 text-[#3e4a5c] flex-shrink-0 transition-transform duration-150"
@@ -194,7 +253,24 @@
                             ? 'bg-[#f2f4f8] text-[#101a2c] font-semibold border-l-[#11161d]'
                             : 'bg-white text-[#101a2c] font-medium border-l-transparent hover:bg-[#f2f4f8]')"
                 >
-                    <span class="truncate" x-text="opt.label"></span>
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        @if($hasAnyIcon)
+                            <span
+                                x-show="opt.icon"
+                                class="w-4 h-4 flex-shrink-0 inline-flex items-center justify-center"
+                                :class="selected === opt.value ? 'text-[#ffad20]' : 'text-[#526075]'"
+                                aria-hidden="true"
+                            >
+                                <svg x-show="opt.icon === 'handphone'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="7" y="2.5" width="10" height="19" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="2" d="M11 18h2" /></svg>
+                                <svg x-show="opt.icon === 'tablet'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="4" y="3" width="16" height="18" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="2" d="M11 18h2" /></svg>
+                                <svg x-show="opt.icon === 'laptop'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="4" y="5" width="16" height="11" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="1.8" d="M2 18h20" /></svg>
+                                <svg x-show="opt.icon === 'pc'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="4" width="11" height="10" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="1.8" d="M6 18h5M8.5 14v4" /><rect x="16" y="4" width="5" height="15" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="2" d="M18.5 8h.01M18.5 15h.01" /></svg>
+                                <svg x-show="opt.icon === 'mac'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="4" width="18" height="12" stroke-width="1.8" /><path stroke-linecap="square" stroke-width="1.8" d="M9 20h6M12 16v4M3 13.5h18" /></svg>
+                                <svg x-show="opt.icon === 'console'" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M5 9h14l1.5 6.5-2.5 2-3.5-2.5h-5L6 17.5l-2.5-2L5 9z" /><path stroke-linecap="square" stroke-width="1.8" d="M8 12.5h2M9 11.5v2M15.5 12h.01M17 13.5h.01" /></svg>
+                            </span>
+                        @endif
+                        <span class="truncate" x-text="opt.label"></span>
+                    </span>
                     <svg
                         x-show="selected === opt.value"
                         class="w-4 h-4 text-[#ffad20] flex-shrink-0"

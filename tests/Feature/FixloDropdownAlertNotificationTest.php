@@ -26,6 +26,15 @@ class FixloDropdownAlertNotificationTest extends TestCase
 
         $html = $response->getContent();
         $this->assertDoesNotMatchRegularExpression('/"label"\s*:\s*"Semua merek"/i', $html);
+
+        $user = User::where('email', 'user@fixlo.test')->firstOrFail();
+        $this->actingAs($user)
+            ->get('/community/guides/create')
+            ->assertOk()
+            ->assertDontSee('[Laptop]', false)
+            ->assertDontSee('[Handphone]', false)
+            ->assertSee("opt.icon === 'laptop'", false)
+            ->assertSee('ASUS VivoBook 14 (A1404ZA)', false);
     }
 
     public function test_guest_does_not_see_notification_manager_but_receives_slide_in_toast_region(): void

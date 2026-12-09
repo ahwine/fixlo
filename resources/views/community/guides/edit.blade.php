@@ -46,10 +46,20 @@
             @method('PUT')
 
             @php
-                $editDeviceOptions = $devices->map(fn ($dev) => [
-                    'value' => (string) $dev->id,
-                    'label' => '['.($dev->category?->name ?? 'Umum').'] '.($dev->brand?->name ?? '-').' - '.$dev->name,
-                ])->all();
+                $editDeviceOptions = $devices->map(function ($dev) {
+                    $brandName = trim((string) ($dev->brand?->name ?? ''));
+                    $devName = trim((string) $dev->name);
+                    $display = ($brandName !== '' && ! str_starts_with(strtolower($devName), strtolower($brandName)))
+                        ? $brandName.' - '.$devName
+                        : $devName;
+
+                    return [
+                        'value' => (string) $dev->id,
+                        'label' => $display.($dev->model_number ? ' ('.$dev->model_number.')' : ''),
+                        'icon' => $dev->category?->slug ?? $dev->category?->name ?? 'handphone',
+                        'keywords' => trim(($dev->category?->name ?? '').' '.$brandName),
+                    ];
+                })->all();
             @endphp
 
             <div>

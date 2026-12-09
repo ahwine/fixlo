@@ -37,7 +37,7 @@ class RepairGuideController extends Controller
 
     public function create(): View
     {
-        $devices = Device::orderBy('name')->get();
+        $devices = Device::with('category')->orderBy('name')->get();
         $problems = Problem::orderBy('name')->get();
 
         return view('admin.guides.create', compact('devices', 'problems'));
@@ -70,7 +70,7 @@ class RepairGuideController extends Controller
     public function edit(int $id): View
     {
         $item = RepairGuide::with(['steps', 'tools', 'parts', 'author'])->findOrFail($id);
-        $devices = Device::orderBy('name')->get();
+        $devices = Device::with('category')->orderBy('name')->get();
         $problems = Problem::orderBy('name')->get();
         $tools = Tool::orderBy('name')->get();
         $parts = Part::orderBy('name')->get();
