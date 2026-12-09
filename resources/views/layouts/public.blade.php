@@ -204,12 +204,13 @@
 
     <!-- Header Gelap Matte (#11161d) dengan Seleksi Blok Hover Penuh -->
     <header
-        class="sticky top-0 z-40 w-full bg-[#11161d] text-white border-b border-[#232d3b]"
+        class="sticky top-0 z-40 w-full bg-[#11161d] text-white"
         @mouseleave="closeMegaAll()"
         @click.outside="closeMegaAll()"
     >
-        <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-7 xl:px-12">
-            <div class="flex items-center justify-between gap-4 lg:gap-5 h-16">
+        <div class="relative z-20 bg-[#11161d] border-b border-[#232d3b]">
+            <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-7 xl:px-12">
+                <div class="flex items-center justify-between gap-4 lg:gap-5 h-16">
 
                 <!-- Kiri: Logo Hexagon Amber Isometrik + Navigasi Seleksi Tunggal Instan 0ms -->
                 <div class="flex items-stretch gap-3 xl:gap-5 h-full flex-shrink-0">
@@ -258,8 +259,8 @@
                             @mouseleave="leaveSiblingNav('troubleshoot')"
                             @focus="enterSiblingNav('troubleshoot')"
                             @blur="leaveSiblingNav('troubleshoot')"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
-                            :class="selectedNav() === 'troubleshoot' ? 'bg-[#232d3b]' : 'bg-transparent'"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="selectedNav() === 'troubleshoot' ? 'bg-[#232d3b] text-white' : (megaOpen ? 'bg-transparent text-white/65' : 'bg-transparent text-white')"
                         >
                             Cek Gejala
                         </a>
@@ -270,8 +271,8 @@
                             @mouseleave="leaveSiblingNav('essentials')"
                             @focus="enterSiblingNav('essentials')"
                             @blur="leaveSiblingNav('essentials')"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
-                            :class="selectedNav() === 'essentials' ? 'bg-[#232d3b]' : 'bg-transparent'"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="selectedNav() === 'essentials' ? 'bg-[#232d3b] text-white' : (megaOpen ? 'bg-transparent text-white/65' : 'bg-transparent text-white')"
                         >
                             Peralatan
                         </a>
@@ -282,8 +283,8 @@
                             @mouseleave="leaveSiblingNav('community')"
                             @focus="enterSiblingNav('community')"
                             @blur="leaveSiblingNav('community')"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
-                            :class="selectedNav() === 'community' ? 'bg-[#232d3b]' : 'bg-transparent'"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="selectedNav() === 'community' ? 'bg-[#232d3b] text-white' : (megaOpen ? 'bg-transparent text-white/65' : 'bg-transparent text-white')"
                         >
                             Komunitas
                         </a>
@@ -294,8 +295,8 @@
                             @mouseleave="leaveSiblingNav('service')"
                             @focus="enterSiblingNav('service')"
                             @blur="leaveSiblingNav('service')"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
-                            :class="selectedNav() === 'service' ? 'bg-[#232d3b]' : 'bg-transparent'"
+                            class="h-full px-5 inline-flex items-center justify-center rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            :class="selectedNav() === 'service' ? 'bg-[#232d3b] text-white' : (megaOpen ? 'bg-transparent text-white/65' : 'bg-transparent text-white')"
                         >
                             Service Center
                         </a>
@@ -399,61 +400,76 @@
                     </button>
                 </div>
 
+                </div>
             </div>
         </div>
 
-        <!-- Mega-Menu Panduan 6 Kolom Editorial dengan Banner SVG Horizontal Sejajar Teks -->
+        <!-- Mega-Menu Panduan 6 Kolom Editorial dengan Animasi Slide Ke Bawah Halus -->
         @if(isset($navCategories) && $navCategories->isNotEmpty())
             <div
-                id="desktop-guide-mega"
                 x-ref="megaPanel"
                 x-show="megaOpen"
-                @mouseenter="enterMegaPanel()"
+                x-transition:enter="transition-none duration-[460ms]"
+                x-transition:leave="transition-none duration-[320ms]"
+                @mouseenter="if (megaOpen) enterMegaPanel()"
                 @mouseleave="leaveMegaPanel($event)"
                 @click="if ($event.target.closest('a')) closeMegaAll()"
                 style="display: none;"
-                class="hidden lg:block absolute top-full left-0 right-0 bg-white text-[#101a2c] border-b border-[#cfd6e0] shadow-xl"
+                class="hidden lg:block absolute top-full left-0 right-0 z-10 overflow-hidden"
+                :class="megaOpen ? 'pointer-events-auto' : 'pointer-events-none'"
             >
-                <div class="w-full max-w-[1400px] mx-auto px-8 pt-6 pb-7">
-                    <div class="grid grid-cols-6 gap-6">
-                        @foreach($navCategories as $navCat)
-                            <div class="flex flex-col">
-                                <a
-                                    href="{{ route('guides.category', $navCat->slug) }}"
-                                    class="block text-[11.5px] font-extrabold uppercase tracking-[1.4px] text-[#0b111e] hover:text-[#245cd7] mb-2.5"
-                                >
-                                    {{ $navCat->name }}
-                                </a>
+                <div
+                    id="desktop-guide-mega"
+                    x-show="megaOpen"
+                    x-transition:enter="transform transition-[transform,opacity] duration-[460ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    x-transition:enter-start="-translate-y-full opacity-95"
+                    x-transition:enter-end="translate-y-0 opacity-100"
+                    x-transition:leave="transform transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
+                    x-transition:leave-start="translate-y-0 opacity-100"
+                    x-transition:leave-end="-translate-y-full opacity-95"
+                    class="bg-white text-[#101a2c] border-b border-[#cfd6e0] shadow-xl will-change-transform"
+                >
+                    <div class="w-full max-w-[1400px] mx-auto px-8 pt-6 pb-7">
+                        <div class="grid grid-cols-6 gap-6">
+                            @foreach($navCategories as $navCat)
+                                <div class="flex flex-col">
+                                    <a
+                                        href="{{ route('guides.category', $navCat->slug) }}"
+                                        class="block text-[11.5px] font-extrabold uppercase tracking-[1.4px] text-[#0b111e] hover:text-[#245cd7] mb-2.5"
+                                    >
+                                        {{ $navCat->name }}
+                                    </a>
 
-                                <a
-                                    href="{{ route('guides.category', $navCat->slug) }}"
-                                    class="block w-full mb-2.5 hover:opacity-95 transition-opacity"
-                                >
-                                    <x-mega-category-banner :slug="$navCat->slug" />
-                                </a>
+                                    <a
+                                        href="{{ route('guides.category', $navCat->slug) }}"
+                                        class="block w-full mb-2.5 hover:opacity-95 transition-opacity"
+                                    >
+                                        <x-mega-category-banner :slug="$navCat->slug" />
+                                    </a>
 
-                                <ul class="space-y-0 text-[13px] leading-[1.35]">
-                                    @foreach($navCat->navBrands as $navBrand)
-                                        <li>
+                                    <ul class="space-y-0 text-[13px] leading-[1.35]">
+                                        @foreach($navCat->navBrands as $navBrand)
+                                            <li>
+                                                <a
+                                                    href="{{ route('guides.brand', [$navCat->slug, $navBrand->slug]) }}"
+                                                    class="block py-[3px] font-medium text-[#3e4a5c] hover:text-[#0b111e] hover:underline"
+                                                >
+                                                    {{ $navBrand->name }}
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                        <li class="pt-1.5">
                                             <a
-                                                href="{{ route('guides.brand', [$navCat->slug, $navBrand->slug]) }}"
-                                                class="block py-[3px] font-medium text-[#3e4a5c] hover:text-[#0b111e] hover:underline"
+                                                href="{{ route('guides.category', $navCat->slug) }}"
+                                                class="inline-block text-xs font-extrabold text-[#0b111e] hover:text-[#245cd7] hover:underline"
                                             >
-                                                {{ $navBrand->name }}
+                                                Semua {{ $navCat->name }}
                                             </a>
                                         </li>
-                                    @endforeach
-                                    <li class="pt-1.5">
-                                        <a
-                                            href="{{ route('guides.category', $navCat->slug) }}"
-                                            class="inline-block text-xs font-extrabold text-[#0b111e] hover:text-[#245cd7] hover:underline"
-                                        >
-                                            Semua {{ $navCat->name }}
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        @endforeach
+                                    </ul>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
             </div>
@@ -504,6 +520,25 @@
             </div>
         </div>
     </header>
+
+    <!-- Lapisan Gelap + Blur pada Konten Halaman saat Mega-Menu Panduan Aktif -->
+    @if(isset($navCategories) && $navCategories->isNotEmpty())
+        <div
+            id="desktop-mega-backdrop"
+            x-show="megaOpen"
+            x-transition:enter="transition-opacity duration-[460ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-[320ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            @click="closeMegaAll()"
+            style="display: none;"
+            aria-hidden="true"
+            class="hidden lg:block fixed inset-x-0 top-16 bottom-0 z-30 bg-[#0b111e]/45 backdrop-blur-[5px]"
+            :class="megaOpen ? 'pointer-events-auto' : 'pointer-events-none'"
+        ></div>
+    @endif
 
     <main class="flex-grow">
         @if(session('success'))
