@@ -1,36 +1,54 @@
 @extends('layouts.admin')
-@section('title', 'Ubah Suku Cadang - Admin')
+@section('title', 'Ubah Suku Cadang - Admin Fixlo')
+@section('breadcrumb', 'Ubah Suku Cadang')
+
 @section('content')
-<div class="mb-6 flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-slate-900">Ubah Suku Cadang</h1>
-    <a href="{{ route('admin.parts.index') }}" class="text-sm font-medium text-slate-600 hover:text-blue-600">Kembali ke daftar</a>
-</div>
-<div class="bg-white rounded-xl border border-slate-200 p-6 max-w-2xl">
-    <form action="{{ route('admin.parts.update', $item->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+<div class="mt-5 max-w-3xl bg-white border border-[#d8dee8] rounded-none shadow-sm">
+    <div class="mx-4 sm:mx-5 -mt-5 px-5 py-4 bg-[#11161d] text-white border-l-4 border-[#ffad20] shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight">Ubah Suku Cadang: {{ $item->name }}</h1>
+            <p class="text-xs text-[#bac7da] mt-0.5">Perbarui spesifikasi teknis, foto komponen, atau status aktifnya.</p>
+        </div>
+        <a
+            href="{{ route('admin.parts.index') }}"
+            class="min-h-[36px] px-3.5 py-1.5 inline-flex items-center border border-[#3a4d70] hover:border-white text-xs font-bold text-white rounded-none transition-colors"
+        >
+            Kembali ke daftar
+        </a>
+    </div>
+
+    <form action="{{ route('admin.parts.update', $item->id) }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
         @csrf
         @method('PUT')
-        <div>
-            <label for="name" class="block text-sm font-semibold text-slate-700">Nama Suku Cadang</label>
-            <input id="name" type="text" name="name" value="{{ old('name', $item->name) }}" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="name" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Nama Suku Cadang</label>
+                <input id="name" type="text" name="name" value="{{ old('name', $item->name) }}" required class="mt-1.5 block w-full px-3.5 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
+            </div>
+            <div>
+                <label for="slug" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Slug URL</label>
+                <input id="slug" type="text" name="slug" value="{{ old('slug', $item->slug) }}" class="mt-1.5 block w-full px-3.5 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white font-mono text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
+            </div>
         </div>
         <div>
-            <label for="slug" class="block text-sm font-semibold text-slate-700">Slug URL</label>
-            <input id="slug" type="text" name="slug" value="{{ old('slug', $item->slug) }}" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+            <label for="description" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Spesifikasi / Keterangan</label>
+            <textarea id="description" name="description" rows="3" class="mt-1.5 block w-full px-3.5 py-2.5 rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">{{ old('description', $item->description) }}</textarea>
         </div>
         <div>
-            <label for="description" class="block text-sm font-semibold text-slate-700">Spesifikasi / Keterangan</label>
-            <textarea id="description" name="description" rows="3" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('description', $item->description) }}</textarea>
+            <label for="image" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Ganti Foto (Opsional)</label>
+            <input id="image" type="file" name="image" accept="image/*" class="mt-1.5 block w-full text-sm text-[#3e4a5c] file:mr-3 file:py-2 file:px-3.5 file:border-0 file:rounded-none file:text-xs file:font-extrabold file:bg-[#11161d] file:text-white hover:file:bg-[#1f2937]">
         </div>
-        <div>
-            <label for="image" class="block text-sm font-semibold text-slate-700">Ganti Foto (Opsional)</label>
-            <input id="image" type="file" name="image" accept="image/*" class="mt-1 block w-full text-sm text-slate-600">
+        <div class="flex items-center gap-2.5 pt-1">
+            <input id="is_active" type="checkbox" name="is_active" value="1" {{ old('is_active', $item->is_active) ? 'checked' : '' }} class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d] h-4 w-4">
+            <label for="is_active" class="text-sm font-semibold text-[#101a2c]">Aktif</label>
         </div>
-        <div class="flex items-center gap-2">
-            <input id="is_active" type="checkbox" name="is_active" value="1" {{ old('is_active', $item->is_active) ? 'checked' : '' }} class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
-            <label for="is_active" class="text-sm text-slate-700">Aktif</label>
-        </div>
-        <div class="pt-3">
-            <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">Perbarui Suku Cadang</button>
+        <div class="pt-4 border-t border-[#eef1f6] flex items-center gap-3">
+            <button type="submit" class="min-h-[42px] px-5 py-2.5 bg-[#11161d] hover:bg-[#1f2937] text-white text-xs font-extrabold uppercase tracking-[0.8px] rounded-none transition-colors">
+                Perbarui Suku Cadang
+            </button>
+            <a href="{{ route('admin.parts.index') }}" class="min-h-[42px] px-4 py-2.5 inline-flex items-center border border-[#cfd6e0] hover:border-[#11161d] text-xs font-bold text-[#3e4a5c] hover:text-[#101a2c] rounded-none transition-colors">
+                Batal
+            </a>
         </div>
     </form>
 </div>
