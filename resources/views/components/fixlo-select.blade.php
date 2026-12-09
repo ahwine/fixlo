@@ -49,21 +49,22 @@
         $optIcon = null;
         $optKeywords = '';
 
-        if (is_array($optItem) || $optItem instanceof \ArrayAccess) {
-            $optVal = isset($optItem['value']) ? (string) $optItem['value'] : '';
-            $optLabel = isset($optItem['label']) ? trim((string) $optItem['label']) : $optVal;
-            $optIcon = isset($optItem['icon']) ? $resolveCategoryIcon((string) $optItem['icon']) : null;
-            $optKeywords = isset($optItem['keywords']) ? trim((string) $optItem['keywords']) : '';
-        } elseif (is_object($optItem) && isset($optItem->id)) {
+        if ($optItem instanceof \Illuminate\Database\Eloquent\Model || (is_object($optItem) && isset($optItem->id))) {
             $optVal = (string) $optItem->id;
             $optLabel = trim((string) ($optItem->label ?? $optItem->name ?? $optItem->title ?? $optVal));
 
             if ($optItem instanceof \App\Models\DeviceCategory) {
                 $optIcon = $resolveCategoryIcon($optItem->slug ?? $optItem->name);
+                $optKeywords = (string) ($optItem->name ?? '');
             } elseif ($optItem instanceof \App\Models\Device && $optItem->relationLoaded('category') && $optItem->category) {
                 $optIcon = $resolveCategoryIcon($optItem->category->slug ?? $optItem->category->name);
                 $optKeywords = (string) $optItem->category->name;
             }
+        } elseif (is_array($optItem)) {
+            $optVal = isset($optItem['value']) ? (string) $optItem['value'] : '';
+            $optLabel = isset($optItem['label']) ? trim((string) $optItem['label']) : $optVal;
+            $optIcon = isset($optItem['icon']) ? $resolveCategoryIcon((string) $optItem['icon']) : null;
+            $optKeywords = isset($optItem['keywords']) ? trim((string) $optItem['keywords']) : '';
         } elseif ($isAssoc) {
             $optVal = (string) $optKey;
             $optLabel = trim((string) $optItem);
