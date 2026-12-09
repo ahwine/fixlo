@@ -158,4 +158,4 @@ Default seeded accounts for local testing: `admin@fixlo.test` (administrator) an
 
 ### License
 
-Fixlo is open-source software released under the [MIT License](https://opensource.org/licenses/MIT).
+This repository is published strictly for personal reference and study. Commercial or company use, resale, redistribution, and submission as an academic or coursework project are not permitted without written permission from the author. See [LICENSE](./LICENSE) for full terms.
