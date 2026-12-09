@@ -10,9 +10,6 @@
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=4">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=4">
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800,900&display=swap" rel="stylesheet" />
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
@@ -21,7 +18,7 @@
         request()->is('guides*') || request()->is('devices*') || request()->is('repair-guides*') || request()->is('brands*') => 'panduan',
         request()->is('troubleshoot*') => 'troubleshoot',
         request()->is('essentials*') => 'essentials',
-        request()->is('community*') => 'community',
+        request()->is('community') => 'community',
         request()->is('service-centers*') => 'service',
         default => '',
     };
@@ -225,7 +222,7 @@
                     <nav
                         aria-label="Navigasi utama"
                         @mouseleave="hoveredNav = null"
-                        class="hidden lg:flex items-stretch h-full text-[14px] font-bold"
+                        class="hidden lg:flex items-stretch h-full text-xs font-extrabold uppercase tracking-[0.8px]"
                     >
                         <div
                             x-ref="panduanTrigger"
@@ -239,7 +236,7 @@
                                 @click="closeMegaAll()"
                                 @focus="hoveredNav = 'panduan'"
                                 @blur="if (hoveredNav === 'panduan') hoveredNav = null"
-                                class="h-full px-5 inline-flex items-center justify-center rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                                class="h-full px-4 xl:px-[18px] inline-flex items-center justify-center whitespace-nowrap rounded-none text-white active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
                                 :class="selectedNav() === 'panduan' ? 'bg-[#232d3b]' : 'bg-transparent'"
                             >
                                 Panduan
@@ -259,7 +256,7 @@
                             @mouseleave="leaveSiblingNav('troubleshoot')"
                             @focus="enterSiblingNav('troubleshoot')"
                             @blur="leaveSiblingNav('troubleshoot')"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            class="h-full px-4 xl:px-[18px] inline-flex items-center justify-center whitespace-nowrap rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
                             :class="selectedNav() === 'troubleshoot' ? 'bg-[#232d3b] text-white' : (megaOpen ? 'bg-transparent text-white/65' : 'bg-transparent text-white')"
                         >
                             Cek Gejala
@@ -271,7 +268,7 @@
                             @mouseleave="leaveSiblingNav('essentials')"
                             @focus="enterSiblingNav('essentials')"
                             @blur="leaveSiblingNav('essentials')"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            class="h-full px-4 xl:px-[18px] inline-flex items-center justify-center whitespace-nowrap rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
                             :class="selectedNav() === 'essentials' ? 'bg-[#232d3b] text-white' : (megaOpen ? 'bg-transparent text-white/65' : 'bg-transparent text-white')"
                         >
                             Peralatan
@@ -283,7 +280,7 @@
                             @mouseleave="leaveSiblingNav('community')"
                             @focus="enterSiblingNav('community')"
                             @blur="leaveSiblingNav('community')"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            class="h-full px-4 xl:px-[18px] inline-flex items-center justify-center whitespace-nowrap rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
                             :class="selectedNav() === 'community' ? 'bg-[#232d3b] text-white' : (megaOpen ? 'bg-transparent text-white/65' : 'bg-transparent text-white')"
                         >
                             Komunitas
@@ -295,7 +292,7 @@
                             @mouseleave="leaveSiblingNav('service')"
                             @focus="enterSiblingNav('service')"
                             @blur="leaveSiblingNav('service')"
-                            class="h-full px-5 inline-flex items-center justify-center rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
+                            class="h-full px-4 xl:px-[18px] inline-flex items-center justify-center whitespace-nowrap rounded-none active:bg-[#2c3849] transition-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#ffad20]"
                             :class="selectedNav() === 'service' ? 'bg-[#232d3b] text-white' : (megaOpen ? 'bg-transparent text-white/65' : 'bg-transparent text-white')"
                         >
                             Service Center
@@ -329,15 +326,15 @@
                 <!-- Kanan: Ikon Akun SVG Sejajar Search Bar (Guest -> Buka Authentication Drawer) / Kontrol Akun Aktif -->
                 <div class="hidden lg:flex items-center gap-2 text-xs font-extrabold flex-shrink-0" @mouseenter="closeMegaAll()">
                     @auth
-                        <a href="{{ route('community.guides.create') }}" class="px-4 h-10 inline-flex items-center rounded-none border border-[#3a4d70] bg-[#141f35] hover:border-white text-white uppercase tracking-[0.8px] transition-colors">
+                        <a href="{{ route('community.guides.create') }}" class="px-4 h-10 inline-flex items-center whitespace-nowrap rounded-none border {{ request()->routeIs('community.guides.*') ? 'border-[#ffad20] bg-[#232d3b] text-[#ffad20]' : 'border-[#3a4d70] bg-[#141f35] hover:border-white text-white' }} uppercase tracking-[0.8px] transition-colors">
                             Tulis Panduan
                         </a>
-                        <a href="{{ route('dashboard') }}" class="px-3.5 h-10 inline-flex items-center rounded-none border border-transparent hover:border-[#3a4d70] text-slate-100 hover:text-[#ffad20] uppercase tracking-[0.8px] transition-colors">
+                        <a href="{{ route('dashboard') }}" class="px-3.5 h-10 inline-flex items-center whitespace-nowrap rounded-none border {{ request()->routeIs('dashboard') || request()->routeIs('profile.*') ? 'bg-[#232d3b] border-[#3a4d70] text-[#ffad20]' : 'border-transparent hover:border-[#3a4d70] text-slate-100 hover:text-[#ffad20]' }} uppercase tracking-[0.8px] transition-colors">
                             Akun Saya
                         </a>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
-                            <button type="submit" class="px-3 h-10 inline-flex items-center rounded-none text-[#c3cfdf] hover:text-white uppercase tracking-[0.8px] transition-colors">
+                            <button type="submit" class="px-3 h-10 inline-flex items-center whitespace-nowrap rounded-none text-[#c3cfdf] hover:text-white uppercase tracking-[0.8px] transition-colors">
                                 Keluar
                             </button>
                         </form>
@@ -499,11 +496,11 @@
                 </div>
             </form>
 
-            <a href="{{ route('guides.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('guides*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Panduan</a>
-            <a href="{{ route('troubleshoot.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('troubleshoot*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Cek Gejala</a>
-            <a href="{{ route('essentials.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('essentials*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Peralatan</a>
-            <a href="{{ route('community.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('community*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Komunitas</a>
-            <a href="{{ route('service-centers.index') }}" class="block px-3 py-2.5 min-h-[44px] rounded-none hover:bg-[#1a2945] {{ request()->is('service-centers*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Service Center</a>
+            <a href="{{ route('guides.index') }}" class="flex items-center px-3 py-2.5 min-h-[44px] rounded-none text-xs font-extrabold uppercase tracking-[0.8px] hover:bg-[#1a2945] {{ request()->is('guides*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Panduan</a>
+            <a href="{{ route('troubleshoot.index') }}" class="flex items-center px-3 py-2.5 min-h-[44px] rounded-none text-xs font-extrabold uppercase tracking-[0.8px] hover:bg-[#1a2945] {{ request()->is('troubleshoot*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Cek Gejala</a>
+            <a href="{{ route('essentials.index') }}" class="flex items-center px-3 py-2.5 min-h-[44px] rounded-none text-xs font-extrabold uppercase tracking-[0.8px] hover:bg-[#1a2945] {{ request()->is('essentials*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Peralatan</a>
+            <a href="{{ route('community.index') }}" class="flex items-center px-3 py-2.5 min-h-[44px] rounded-none text-xs font-extrabold uppercase tracking-[0.8px] hover:bg-[#1a2945] {{ request()->is('community*') && !request()->is('community/guides*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Komunitas</a>
+            <a href="{{ route('service-centers.index') }}" class="flex items-center px-3 py-2.5 min-h-[44px] rounded-none text-xs font-extrabold uppercase tracking-[0.8px] hover:bg-[#1a2945] {{ request()->is('service-centers*') ? 'text-[#ffad20] bg-[#1a2945]' : 'text-slate-100' }}">Service Center</a>
 
             <div class="pt-3 mt-2 border-t border-[#243654] flex flex-wrap gap-2">
                 @auth

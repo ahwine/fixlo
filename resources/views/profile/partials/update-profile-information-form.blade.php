@@ -33,7 +33,7 @@
                     <p class="text-sm mt-2 text-slate-800">
                         Alamat email kamu belum terverifikasi.
 
-                        <button form="send-verification" class="underline text-sm text-blue-700 hover:text-blue-900 rounded-md">
+                        <button form="send-verification" class="underline text-sm font-bold text-[#245cd7] hover:text-[#101a2c] rounded-none">
                             Klik di sini untuk mengirim ulang email verifikasi.
                         </button>
                     </p>
