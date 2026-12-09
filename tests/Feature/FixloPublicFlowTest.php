@@ -22,7 +22,13 @@ class FixloPublicFlowTest extends TestCase
         $this->get('/repair-guides')->assertOk()->assertSee('Cara Mengganti Baterai iPhone 13');
         $this->get('/repair-guides/ganti-baterai-iphone-13')->assertOk()->assertSee('Obeng Pentalobe P2');
         $this->get('/troubleshoot')->assertOk()->assertSee('Diagnosa Baterai');
-        $this->get('/service-centers')->assertOk()->assertSee('Samsung Service Center');
+        $this->get('/service-centers')
+            ->assertOk()
+            ->assertSee('Samsung Service Center')
+            ->assertSee('id="service-center-map-shell"', false)
+            ->assertSee('id="sc-map-markers-data"', false)
+            ->assertSee('data-has-coords="1"', false)
+            ->assertDontSee('leaflet');
         $this->get('/search?q=A2633')->assertOk()->assertSee('iPhone 13');
     }
 

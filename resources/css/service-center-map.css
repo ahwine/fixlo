@@ -1,0 +1,193 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+/* ==========================================================================
+   Fixlo x mapcn (Light Mode) Ricing Configuration
+   Sharp industrial 2px-3px geometry, high-contrast WCAG AA palette
+   ========================================================================== */
+
+.fixlo-mapcn-canvas .maplibregl-canvas {
+    outline: none;
+}
+
+.fixlo-mapcn-canvas .maplibregl-ctrl-attrib {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #cfd6e0;
+    border-radius: 2px;
+    color: #4b5668;
+    font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    font-size: 10.5px;
+    line-height: 1.3;
+    margin: 0 10px 10px 0;
+    padding: 2px 7px;
+    box-shadow: none;
+}
+
+.fixlo-mapcn-canvas .maplibregl-ctrl-attrib a {
+    color: #101a2c;
+    font-weight: 600;
+}
+
+/* Custom mapcn Marker (Pin + Brand Label) */
+.mapcn-marker-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    z-index: 10;
+    transform-origin: bottom center;
+}
+
+.mapcn-marker-wrap:hover,
+.mapcn-marker-wrap:focus-visible {
+    z-index: 25;
+}
+
+.mapcn-marker-wrap.is-active {
+    z-index: 35;
+}
+
+.mapcn-marker-label {
+    margin-bottom: 5px;
+    padding: 2px 7px;
+    background: #ffffff;
+    color: #101a2c;
+    border: 1px solid #cfd6e0;
+    border-radius: 2px;
+    font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(16, 26, 44, 0.12);
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 120ms ease, transform 120ms ease;
+    pointer-events: none;
+}
+
+.mapcn-marker-wrap:hover .mapcn-marker-label,
+.mapcn-marker-wrap:focus-visible .mapcn-marker-label,
+.mapcn-marker-wrap.is-active .mapcn-marker-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mapcn-marker-wrap.is-active .mapcn-marker-label {
+    background: #101a2c;
+    color: #ffffff;
+    border-color: #101a2c;
+}
+
+.mapcn-marker-pin {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #101a2c;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 3px;
+    box-shadow: 0 4px 10px rgba(16, 26, 44, 0.22);
+    transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.mapcn-marker-pin::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 7px solid #101a2c;
+}
+
+.mapcn-marker-wrap:hover .mapcn-marker-pin {
+    transform: translateY(-2px);
+}
+
+.mapcn-marker-wrap:focus-visible {
+    outline: none;
+}
+
+.mapcn-marker-wrap:focus-visible .mapcn-marker-pin {
+    box-shadow: 0 0 0 3px #ffad20, 0 4px 10px rgba(16, 26, 44, 0.25);
+}
+
+.mapcn-marker-wrap.is-active .mapcn-marker-pin {
+    background: #ffad20;
+    color: #101a2c;
+    border-color: #101a2c;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 4px rgba(255, 173, 32, 0.3), 0 8px 18px rgba(16, 26, 44, 0.24);
+}
+
+.mapcn-marker-wrap.is-active .mapcn-marker-pin::after {
+    border-top-color: #101a2c;
+}
+
+/* User current location marker */
+.mapcn-user-dot {
+    width: 16px;
+    height: 16px;
+    background: #245cd7;
+    border: 3px solid #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 0 0 4px rgba(36, 92, 215, 0.24), 0 2px 6px rgba(16, 26, 44, 0.25);
+}
+
+/* Custom mapcn Popup Card */
+.fixlo-mapcn-popup .maplibregl-popup-content {
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #cfd6e0;
+    border-radius: 3px;
+    box-shadow: 0 14px 30px -6px rgba(16, 26, 44, 0.18), 0 4px 10px -2px rgba(16, 26, 44, 0.08);
+    font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    color: #101a2c;
+    overflow: hidden;
+}
+
+.fixlo-mapcn-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+    border-top-color: #cfd6e0;
+}
+
+.fixlo-mapcn-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+    border-bottom-color: #cfd6e0;
+}
+
+.fixlo-mapcn-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+    border-right-color: #cfd6e0;
+}
+
+.fixlo-mapcn-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+    border-left-color: #cfd6e0;
+}
+
+.fixlo-mapcn-popup .maplibregl-popup-close-button {
+    width: 30px;
+    height: 30px;
+    top: 6px;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    color: #4b5668;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.fixlo-mapcn-popup .maplibregl-popup-close-button:hover {
+    background: #f4f6f9;
+    color: #101a2c;
+}
