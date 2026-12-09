@@ -26,7 +26,7 @@
 <br />
 
 <p align="center">
-  <img src="./DOCUMENTATION/assets/screenshots/hero-preview.png" width="1200" height="750" alt="Fixlo homepage hero and device repair directory" />
+  <img src="./DOCUMENTATION/assets/screenshots/hero-preview.png" width="1200" height="588" alt="Fixlo homepage hero and device repair directory" />
 </p>
 
 ---
