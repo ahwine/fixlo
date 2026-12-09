@@ -82,6 +82,11 @@
     border-color: #101a2c;
 }
 
+.mapcn-marker-wrap.has-popup .mapcn-marker-label {
+    opacity: 0;
+    transform: translateY(3px);
+}
+
 .mapcn-marker-pin {
     position: relative;
     width: 32px;
