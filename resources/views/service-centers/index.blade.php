@@ -3,7 +3,7 @@
 @section('title', 'Service Center - Fixlo')
 
 @push('head')
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    @vite(['resources/css/service-center-map.css', 'resources/js/service-center-map.js'])
 @endpush
 
 @section('content')
@@ -83,28 +83,33 @@
     </div>
 </div>
 
-<!-- Workspace Lebar 1440px: Daftar Kiri + Peta Kanan -->
+<!-- Workspace Lebar 1440px: Daftar Kiri Interaktif + Peta Vektor mapcn Light Mode Kanan -->
 <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-8">
 
     <div id="geo-status" class="hidden mb-4 rounded-[3px] p-3.5 text-sm font-semibold"></div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-[410px_1fr] gap-5 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-5 items-start">
 
-        <div class="border border-[#dfe4ec] rounded-[3px] overflow-y-auto max-h-[400px] lg:h-[560px] lg:max-h-none bg-white divide-y divide-[#dfe4ec]" id="sc-results-list">
+        <!-- Kolom Kiri: Daftar Service Center (Klik Kartu untuk Pindah Lokasi Peta) -->
+        <div class="border border-[#dfe4ec] rounded-[3px] overflow-y-auto max-h-[420px] lg:h-[580px] lg:max-h-none bg-white divide-y divide-[#dfe4ec]" id="sc-results-list">
             @forelse($centers as $index => $center)
                 @php
                     $distance = $center->getAttribute('distance_km');
                     $hoursText = $serviceCenterService->formatOpeningHours($center->opening_hours);
+                    $hasCoords = $center->latitude !== null && $center->longitude !== null;
                     $directions = $serviceCenterService->directionsUrl(
-                        $center->latitude !== null ? (float) $center->latitude : null,
-                        $center->longitude !== null ? (float) $center->longitude : null,
+                        $hasCoords ? (float) $center->latitude : null,
+                        $hasCoords ? (float) $center->longitude : null,
                         $center->name . ' ' . $center->address . ' ' . $center->city
                     );
                 @endphp
                 <article
                     data-center-id="{{ $center->id }}"
                     data-center-label="{{ $center->name }} · {{ $center->city }}"
-                    class="js-result-row p-5 transition-colors {{ $index === 0 ? 'bg-[#fff8eb]' : 'hover:bg-[#f8fafc]' }}"
+                    data-has-coords="{{ $hasCoords ? '1' : '0' }}"
+                    data-lat="{{ $center->latitude }}"
+                    data-lng="{{ $center->longitude }}"
+                    class="js-result-row p-5 border-l-[3px] transition-colors {{ $hasCoords ? 'cursor-pointer' : '' }} {{ $index === 0 ? 'bg-[#fff8eb] border-l-[#ffad20]' : 'border-l-transparent hover:bg-[#f8fafc]' }}"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <div class="flex flex-wrap items-center gap-1.5">
@@ -125,7 +130,7 @@
                         @endif
                     </div>
 
-                    <h2 class="text-base font-extrabold text-[#101a2c]">
+                    <h2 class="text-base font-extrabold text-[#101a2c] leading-snug">
                         {{ $center->name }}
                     </h2>
 
@@ -135,24 +140,25 @@
 
                     <p class="mt-1 text-xs text-[#4b5668]">{{ $hoursText }}</p>
 
-                    <div class="mt-3 flex flex-wrap items-center gap-4 text-[13px] font-extrabold">
-                        @if($center->latitude && $center->longitude)
+                    <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-extrabold">
+                        @if($hasCoords)
                             <button
                                 type="button"
-                                class="js-focus-marker text-[#245cd7] hover:underline py-1"
+                                class="js-focus-marker text-[#245cd7] hover:underline py-1.5"
                                 data-lat="{{ $center->latitude }}"
                                 data-lng="{{ $center->longitude }}"
                                 data-id="{{ $center->id }}"
                                 data-label="{{ $center->name }} · {{ $center->city }}"
+                                aria-pressed="{{ $index === 0 ? 'true' : 'false' }}"
                             >
                                 Fokus pada peta
                             </button>
                         @endif
-                        <a href="{{ $directions }}" target="_blank" rel="noopener noreferrer" class="text-[#245cd7] hover:underline py-1">
+                        <a href="{{ $directions }}" target="_blank" rel="noopener noreferrer" class="text-[#245cd7] hover:underline py-1.5">
                             Petunjuk arah
                         </a>
                         @if($center->phone)
-                            <a href="tel:{{ $center->phone }}" class="text-[#101a2c] hover:underline py-1">
+                            <a href="tel:{{ $center->phone }}" class="text-[#101a2c] hover:underline py-1.5">
                                 {{ $center->phone }}
                             </a>
                         @endif
@@ -162,18 +168,103 @@
                 <div class="p-8 text-center space-y-2">
                     <h2 class="text-sm font-extrabold text-[#101a2c]">Tidak ada lokasi yang cocok</h2>
                     <p class="text-xs text-[#4b5668]">Ubah kata kunci kota atau reset filter merek.</p>
-                    <a href="{{ route('service-centers.index') }}" class="inline-block text-xs font-extrabold text-[#245cd7] hover:underline">Reset filter</a>
+                    <a href="{{ route('service-centers.index') }}" class="inline-block text-xs font-extrabold text-[#245cd7] hover:underline py-1">Reset filter</a>
                 </div>
             @endforelse
         </div>
 
-        <div class="relative rounded-[3px] overflow-hidden border border-[#dfe4ec] bg-[#e8efed] h-[360px] lg:h-[560px]">
-            <div id="service-center-map" class="w-full h-full flex items-center justify-center text-sm text-[#4b5668]">
+        <!-- Kolom Kanan: Peta Vektor mapcn (Light Mode + Fixlo Custom Controls) -->
+        <div
+            id="service-center-map-shell"
+            class="relative rounded-[3px] overflow-hidden border border-[#dfe4ec] bg-[#f8fafc] h-[380px] lg:h-[580px]"
+        >
+            <div
+                id="service-center-map"
+                class="fixlo-mapcn-canvas w-full h-full"
+                role="region"
+                aria-label="Peta interaktif lokasi service center"
+            ></div>
+
+            <!-- Indikator Muat Peta (R-27 Loading State) -->
+            <div
+                id="mapcn-loading-overlay"
+                class="absolute inset-0 z-10 bg-[#f8fafc] flex items-center justify-center text-sm font-semibold text-[#4b5668] transition-opacity duration-150"
+            >
                 Memuat peta lokasi service center...
             </div>
+
+            <!-- Kontrol Peta Kustom mapcn (Light Mode, 44x44px Tap Targets) -->
+            <div class="absolute top-3.5 right-3.5 z-20 flex flex-col gap-2">
+                <div class="bg-white/95 border border-[#cfd6e0] rounded-[3px] shadow-sm overflow-hidden flex flex-col divide-y divide-[#e2e7ef]">
+                    <button
+                        type="button"
+                        id="mapcn-zoom-in"
+                        aria-label="Perbesar peta"
+                        title="Perbesar peta"
+                        class="w-11 h-11 inline-flex items-center justify-center text-[#101a2c] hover:bg-[#f4f6f9] active:bg-[#e8ecf2] transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M12 5v14M5 12h14" />
+                        </svg>
+                    </button>
+                    <button
+                        type="button"
+                        id="mapcn-zoom-out"
+                        aria-label="Perkecil peta"
+                        title="Perkecil peta"
+                        class="w-11 h-11 inline-flex items-center justify-center text-[#101a2c] hover:bg-[#f4f6f9] active:bg-[#e8ecf2] transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M5 12h14" />
+                        </svg>
+                    </button>
+                    <button
+                        type="button"
+                        id="mapcn-reset-bounds"
+                        aria-label="Tampilkan semua lokasi"
+                        title="Tampilkan semua lokasi"
+                        class="w-11 h-11 inline-flex items-center justify-center text-[#101a2c] hover:bg-[#f4f6f9] active:bg-[#e8ecf2] transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="bg-white/95 border border-[#cfd6e0] rounded-[3px] shadow-sm overflow-hidden flex flex-col divide-y divide-[#e2e7ef]">
+                    <button
+                        type="button"
+                        id="mapcn-locate-me"
+                        aria-label="Gunakan lokasi saya"
+                        title="Gunakan lokasi saya"
+                        class="w-11 h-11 inline-flex items-center justify-center text-[#101a2c] hover:bg-[#f4f6f9] active:bg-[#e8ecf2] transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3" stroke-width="2" />
+                            <circle cx="12" cy="12" r="7" stroke-width="1.9" />
+                            <path stroke-linecap="square" stroke-width="2" d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                        </svg>
+                    </button>
+                    <button
+                        type="button"
+                        id="mapcn-fullscreen"
+                        aria-label="Layar penuh peta"
+                        title="Layar penuh peta"
+                        class="w-11 h-11 inline-flex items-center justify-center text-[#101a2c] hover:bg-[#f4f6f9] active:bg-[#e8ecf2] transition-colors"
+                    >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
             @if($centers->isNotEmpty())
-                <div id="map-active-note" class="pointer-events-none absolute bottom-3.5 left-3.5 z-[500] bg-white/95 border border-[#cfd6e0] px-3.5 py-2 rounded-[3px] text-xs font-extrabold text-[#101a2c] shadow-sm">
-                    {{ $centers->first()->name }} · {{ $centers->first()->city }}
+                <div class="pointer-events-none absolute bottom-3.5 left-3.5 right-16 z-20 flex">
+                    <div class="inline-flex items-center gap-2 bg-white/95 border border-[#cfd6e0] px-3.5 py-2 rounded-[3px] text-xs font-extrabold text-[#101a2c] shadow-sm max-w-full">
+                        <span class="w-2 h-2 bg-[#ffad20] border border-[#101a2c] flex-shrink-0" aria-hidden="true"></span>
+                        <span id="map-active-note" class="truncate">{{ $centers->first()->name }} · {{ $centers->first()->city }}</span>
+                    </div>
                 </div>
             @endif
         </div>
@@ -187,126 +278,6 @@
     @endif
 
 </div>
+
+<script id="sc-map-markers-data" type="application/json">@json($mapMarkers)</script>
 @endsection
-
-@push('scripts')
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const markersData = @json($mapMarkers);
-    const mapEl = document.getElementById('service-center-map');
-    const mapNote = document.getElementById('map-active-note');
-    const geoBtn = document.getElementById('btn-use-location');
-    const geoStatus = document.getElementById('geo-status');
-    const filterForm = document.getElementById('sc-filter-form');
-    const inputLat = document.getElementById('input-lat');
-    const inputLng = document.getElementById('input-lng');
-
-    function showGeoStatus(message, isError) {
-        if (!geoStatus) return;
-        geoStatus.textContent = message;
-        geoStatus.className = isError
-            ? 'mb-4 rounded-[3px] p-3.5 text-sm font-semibold bg-[#fff8eb] border border-[#e5c174] text-[#6e4200]'
-            : 'mb-4 rounded-[3px] p-3.5 text-sm font-semibold bg-[#f4f6f9] border border-[#cfd6e0] text-[#101a2c]';
-    }
-
-    function highlightRow(id, label) {
-        document.querySelectorAll('.js-result-row').forEach(function (row) {
-            const active = Number(row.getAttribute('data-center-id')) === Number(id);
-            row.classList.toggle('bg-[#fff8eb]', active);
-            row.classList.toggle('hover:bg-[#f8fafc]', !active);
-        });
-        if (mapNote && label) {
-            mapNote.textContent = label;
-        }
-    }
-
-    if (geoBtn) {
-        geoBtn.addEventListener('click', function () {
-            if (!navigator.geolocation) {
-                showGeoStatus('Browser ini tidak mendukung akses lokasi otomatis. Ketik nama kota secara manual.', true);
-                return;
-            }
-            showGeoStatus('Meminta izin lokasi dari browser...', false);
-            navigator.geolocation.getCurrentPosition(
-                function (pos) {
-                    inputLat.value = pos.coords.latitude.toFixed(7);
-                    inputLng.value = pos.coords.longitude.toFixed(7);
-                    filterForm.submit();
-                },
-                function () {
-                    showGeoStatus('Akses lokasi ditolak atau tidak tersedia. Ketik nama kota secara manual.', true);
-                },
-                { timeout: 8000 }
-            );
-        });
-    }
-
-    if (typeof L === 'undefined' || !mapEl) {
-        if (mapEl) {
-            mapEl.innerHTML = '<div class="p-6 text-center text-sm text-[#4b5668]">Peta interaktif tidak dapat dimuat. Gunakan daftar alamat dan tautan Petunjuk arah di sebelah kiri.</div>';
-        }
-        return;
-    }
-
-    const validMarkers = markersData.filter(m => m.latitude !== null && m.longitude !== null);
-    const defaultLat = validMarkers.length > 0 ? validMarkers[0].latitude : -6.2087634;
-    const defaultLng = validMarkers.length > 0 ? validMarkers[0].longitude : 106.8455990;
-
-    mapEl.textContent = '';
-    const map = L.map('service-center-map').setView([defaultLat, defaultLng], validMarkers.length > 0 ? 11 : 5);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
-
-    const leafletMarkers = {};
-    const bounds = [];
-
-    validMarkers.forEach(function (item) {
-        const distanceHtml = item.distance_km !== null
-            ? `<div style="margin-top:4px;font-weight:700;color:#047857;">Jarak: ${item.distance_km} km</div>`
-            : '';
-
-        const popupHtml = `
-            <div style="min-width:200px;font-family:sans-serif;font-size:12px;line-height:1.45;">
-                <div style="font-weight:700;color:#245cd7;">${item.brand_name} · ${item.type_label}</div>
-                <div style="font-weight:700;font-size:13px;margin-top:2px;color:#101a2c;">${item.name}</div>
-                <div style="color:#4b5668;margin-top:4px;">${item.address}, ${item.city}</div>
-                ${distanceHtml}
-                <div style="margin-top:6px;">
-                    <a href="${item.directions_url}" target="_blank" rel="noopener noreferrer" style="color:#245cd7;font-weight:700;">Petunjuk arah</a>
-                </div>
-            </div>
-        `;
-
-        const marker = L.marker([item.latitude, item.longitude]).addTo(map).bindPopup(popupHtml);
-        marker.on('click', function () {
-            highlightRow(item.id, item.name + ' · ' + item.city);
-        });
-        leafletMarkers[item.id] = marker;
-        bounds.push([item.latitude, item.longitude]);
-    });
-
-    if (bounds.length > 1) {
-        map.fitBounds(bounds, { padding: [30, 30] });
-    }
-
-    document.querySelectorAll('.js-focus-marker').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            const id = Number(btn.getAttribute('data-id'));
-            const lat = Number(btn.getAttribute('data-lat'));
-            const lng = Number(btn.getAttribute('data-lng'));
-            const label = btn.getAttribute('data-label');
-            highlightRow(id, label);
-            map.setView([lat, lng], 15);
-            if (leafletMarkers[id]) {
-                leafletMarkers[id].openPopup();
-            }
-            mapEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-    });
-});
-</script>
-@endpush
