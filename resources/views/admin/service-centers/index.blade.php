@@ -37,7 +37,15 @@
                         </td>
                         <td class="px-6 py-4">
                             <p class="text-xs font-extrabold text-[#101a2c] mb-1">{{ $item->brand?->name ?? '-' }}</p>
-                            <span class="px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider rounded-none {{ $item->type === 'official' ? 'bg-[#11161d] text-[#ffad20]' : 'bg-[#eef1f6] text-[#3e4a5c]' }}">
+                            <span
+                                tabindex="0"
+                                data-tip-title="{{ \Illuminate\Support\Str::limit($item->name, 30) }}"
+                                data-tip-swatch="{{ $item->type === 'official' ? '#ffad20' : '#047857' }}"
+                                data-tip-text="Status: {{ $item->type === 'official' ? 'Pusat Servis Resmi' : 'Mitra Authorized' }}"
+                                data-tip-sub="Telepon: {{ $item->phone ?: 'Belum dicantumkan' }}"
+                                data-tip-pos="top"
+                                class="inline-block cursor-help px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider rounded-none {{ $item->type === 'official' ? 'bg-[#11161d] text-[#ffad20]' : 'bg-[#eef1f6] text-[#3e4a5c]' }}"
+                            >
                                 {{ $item->type === 'official' ? 'Resmi (Official)' : 'Authorized' }}
                             </span>
                         </td>
@@ -46,7 +54,17 @@
                         </td>
                         <td class="px-6 py-4 font-mono text-xs text-[#3e4a5c]">
                             @if($item->latitude && $item->longitude)
-                                {{ number_format((float) $item->latitude, 4) }}, {{ number_format((float) $item->longitude, 4) }}
+                                <span
+                                    tabindex="0"
+                                    data-tip-title="Titik Peta Publik"
+                                    data-tip-swatch="#047857"
+                                    data-tip-text="{{ number_format((float) $item->latitude, 5) }}, {{ number_format((float) $item->longitude, 5) }}"
+                                    data-tip-sub="Terpetakan aktif di halaman Service Center"
+                                    data-tip-pos="top"
+                                    class="inline-block cursor-help border-b border-dotted border-[#526075]"
+                                >
+                                    {{ number_format((float) $item->latitude, 4) }}, {{ number_format((float) $item->longitude, 4) }}
+                                </span>
                             @else
                                 <span class="text-[#526075]">Belum diisi</span>
                             @endif

@@ -31,10 +31,10 @@
                 @forelse($items as $item)
                     @php
                         $sevLabel = match ($item->severity_default) {
-                            'high' => ['Tinggi', 'bg-rose-700 text-white'],
-                            'medium' => ['Sedang', 'bg-[#ffad20] text-[#11161d]'],
-                            'low' => ['Rendah', 'bg-emerald-700 text-white'],
-                            default => [$item->severity_default ?? '-', 'bg-[#eef1f6] text-[#3e4a5c]'],
+                            'high' => ['Tinggi', 'bg-rose-700 text-white', '#be123c', 'Risiko kerusakan komponen vital / daya'],
+                            'medium' => ['Sedang', 'bg-[#ffad20] text-[#11161d]', '#ffad20', 'Perlu pemeriksaan bertahap sebelum bongkar'],
+                            'low' => ['Rendah', 'bg-emerald-700 text-white', '#047857', 'Gejala ringan / perawatan mandiri'],
+                            default => [$item->severity_default ?? '-', 'bg-[#eef1f6] text-[#3e4a5c]', '#64748b', 'Tingkat keparahan belum diklasifikasi'],
                         };
                     @endphp
                     <tr class="hover:bg-[#f8fafc]">
@@ -48,7 +48,15 @@
                             {{ $item->category?->name ?? 'Semua Kategori' }}
                         </td>
                         <td class="px-6 py-4">
-                            <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $sevLabel[1] }}">
+                            <span
+                                tabindex="0"
+                                data-tip-title="Risiko Gejala Default"
+                                data-tip-swatch="{{ $sevLabel[2] }}"
+                                data-tip-text="Keparahan: {{ $sevLabel[0] }}"
+                                data-tip-sub="{{ $sevLabel[3] }}"
+                                data-tip-pos="top"
+                                class="inline-block cursor-help px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $sevLabel[1] }}"
+                            >
                                 {{ $sevLabel[0] }}
                             </span>
                         </td>

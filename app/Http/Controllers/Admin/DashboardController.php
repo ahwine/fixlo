@@ -34,29 +34,41 @@ class DashboardController extends Controller
             'avg_guide_minutes' => (int) round((float) RepairGuide::avg('estimated_minutes')),
         ];
 
-        $categoriesBreakdown = DeviceCategory::withCount('devices')
+        $guidesByCategory = RepairGuide::query()
+            ->join('devices', 'repair_guides.device_id', '=', 'devices.id')
+            ->selectRaw('devices.device_category_id, count(*) as total')
+            ->groupBy('devices.device_category_id')
+            ->pluck('total', 'devices.device_category_id');
+
+        $categoriesBreakdown = DeviceCategory::withCount(['devices', 'problems'])
             ->orderBy('name')
-            ->get();
+            ->get()
+            ->map(function (DeviceCategory $cat) use ($guidesByCategory) {
+                $cat->guides_count = (int) ($guidesByCategory[$cat->id] ?? 0);
+
+                return $cat;
+            });
 
         $rawStatuses = RepairGuide::selectRaw('status, count(*) as total')
             ->groupBy('status')
             ->pluck('total', 'status');
 
         $guideStatusBreakdown = [
-            ['key' => 'published', 'label' => 'Terbit (Published)', 'count' => (int) ($rawStatuses['published'] ?? 0), 'bar' => 'bg-[#11161d]'],
-            ['key' => 'pending', 'label' => 'Menunggu Tinjauan', 'count' => (int) ($rawStatuses['pending'] ?? 0), 'bar' => 'bg-[#ffad20]'],
-            ['key' => 'rejected', 'label' => 'Perlu Revisi', 'count' => (int) ($rawStatuses['rejected'] ?? 0), 'bar' => 'bg-rose-700'],
-            ['key' => 'draft', 'label' => 'Draf & Arsip', 'count' => (int) (($rawStatuses['draft'] ?? 0) + ($rawStatuses['archived'] ?? 0)), 'bar' => 'bg-[#64748b]'],
+            ['key' => 'published', 'label' => 'Terbit (Published)', 'count' => (int) ($rawStatuses['published'] ?? 0), 'bar' => 'bg-[#11161d]', 'hex' => '#11161d'],
+            ['key' => 'pending', 'label' => 'Menunggu Tinjauan', 'count' => (int) ($rawStatuses['pending'] ?? 0), 'bar' => 'bg-[#ffad20]', 'hex' => '#ffad20'],
+            ['key' => 'rejected', 'label' => 'Perlu Revisi', 'count' => (int) ($rawStatuses['rejected'] ?? 0), 'bar' => 'bg-rose-700', 'hex' => '#be123c'],
+            ['key' => 'draft', 'label' => 'Draf & Arsip', 'count' => (int) (($rawStatuses['draft'] ?? 0) + ($rawStatuses['archived'] ?? 0)), 'bar' => 'bg-[#64748b]', 'hex' => '#64748b'],
         ];
 
-        $rawDifficulties = RepairGuide::selectRaw('difficulty, count(*) as total')
+        $rawDifficulties = RepairGuide::selectRaw('difficulty, count(*) as total, round(avg(estimated_minutes)) as avg_min')
             ->groupBy('difficulty')
-            ->pluck('total', 'difficulty');
+            ->get()
+            ->keyBy('difficulty');
 
         $guideDifficultyBreakdown = [
-            ['key' => 'easy', 'label' => 'Mudah', 'count' => (int) ($rawDifficulties['easy'] ?? 0), 'bar' => 'bg-emerald-700'],
-            ['key' => 'moderate', 'label' => 'Sedang', 'count' => (int) ($rawDifficulties['moderate'] ?? 0), 'bar' => 'bg-[#ffad20]'],
-            ['key' => 'advanced', 'label' => 'Sulit', 'count' => (int) ($rawDifficulties['advanced'] ?? 0), 'bar' => 'bg-[#11161d]'],
+            ['key' => 'easy', 'label' => 'Mudah', 'count' => (int) ($rawDifficulties['easy']->total ?? 0), 'avg_min' => (int) ($rawDifficulties['easy']->avg_min ?? 0), 'bar' => 'bg-emerald-700', 'hex' => '#047857'],
+            ['key' => 'moderate', 'label' => 'Sedang', 'count' => (int) ($rawDifficulties['moderate']->total ?? 0), 'avg_min' => (int) ($rawDifficulties['moderate']->avg_min ?? 0), 'bar' => 'bg-[#ffad20]', 'hex' => '#ffad20'],
+            ['key' => 'advanced', 'label' => 'Sulit', 'count' => (int) ($rawDifficulties['advanced']->total ?? 0), 'avg_min' => (int) ($rawDifficulties['advanced']->avg_min ?? 0), 'bar' => 'bg-[#11161d]', 'hex' => '#11161d'],
         ];
 
         $pendingGuides = RepairGuide::where('status', 'pending')

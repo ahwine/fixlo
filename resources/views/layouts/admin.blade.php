@@ -39,8 +39,109 @@
     @endphp
     <body
         class="bg-[#f2f4f8] text-[#101a2c] antialiased font-sans min-h-screen flex"
-        x-data="{ mobileMenuOpen: false }"
-        @keydown.escape.window="mobileMenuOpen = false"
+        x-data="{
+            mobileMenuOpen: false,
+            tipEl: null,
+            tip: {
+                open: false,
+                title: '',
+                swatch: '#ffad20',
+                text: '',
+                sub: '',
+                side: 'top',
+                x: 0,
+                y: 0,
+                caretX: 24,
+            },
+            handleTipOver(event) {
+                const raw = event.target;
+                const el = raw && typeof raw.closest === 'function' ? raw.closest('[data-tip-title]') : null;
+                if (!el) {
+                    if (this.tip.open) {
+                        this.hideTip();
+                    }
+                    return;
+                }
+                if (this.tipEl === el && this.tip.open) {
+                    return;
+                }
+                this.showTip(el);
+            },
+            handleTipOut(event) {
+                if (!this.tipEl) {
+                    return;
+                }
+                const next = event.relatedTarget;
+                if (next && typeof this.tipEl.contains === 'function' && this.tipEl.contains(next)) {
+                    return;
+                }
+                this.hideTip();
+            },
+            showTip(el) {
+                this.tipEl = el;
+                this.tip.title = el.getAttribute('data-tip-title') || '';
+                this.tip.swatch = el.getAttribute('data-tip-swatch') || '#ffad20';
+                this.tip.text = el.getAttribute('data-tip-text') || '';
+                this.tip.sub = el.getAttribute('data-tip-sub') || '';
+                this.tip.open = true;
+                this.$nextTick(() => this.positionTip(el));
+            },
+            positionTip(el) {
+                const box = this.$refs.adminFloatingTip;
+                if (!box || !el || !this.tip.open) {
+                    return;
+                }
+                const rect = el.getBoundingClientRect();
+                const tw = box.offsetWidth || 160;
+                const th = box.offsetHeight || 56;
+                const pref = el.getAttribute('data-tip-pos') || 'top';
+                const pad = 10;
+
+                if (pref === 'right') {
+                    let side = 'right';
+                    let x = rect.right + pad;
+                    if (x + tw > window.innerWidth - 10) {
+                        x = rect.left - tw - pad;
+                        side = 'left';
+                    }
+                    let y = rect.top + (rect.height / 2) - (th / 2);
+                    y = Math.max(8, Math.min(window.innerHeight - th - 8, y));
+                    this.tip.side = side;
+                    this.tip.x = Math.round(x);
+                    this.tip.y = Math.round(y);
+                    return;
+                }
+
+                let side = pref === 'bottom' ? 'bottom' : 'top';
+                let y = side === 'top' ? rect.top - th - pad : rect.bottom + pad;
+                if (side === 'top' && y < 8) {
+                    y = rect.bottom + pad;
+                    side = 'bottom';
+                } else if (side === 'bottom' && y + th > window.innerHeight - 8) {
+                    y = rect.top - th - pad;
+                    side = 'top';
+                }
+                const centerX = rect.left + (rect.width / 2);
+                let x = centerX - (tw / 2);
+                x = Math.max(8, Math.min(window.innerWidth - tw - 8, x));
+                const caretX = Math.max(14, Math.min(tw - 14, centerX - x));
+
+                this.tip.side = side;
+                this.tip.x = Math.round(x);
+                this.tip.y = Math.round(y);
+                this.tip.caretX = Math.round(caretX);
+            },
+            hideTip() {
+                this.tip.open = false;
+                this.tipEl = null;
+            }
+        }"
+        @mouseover="handleTipOver($event)"
+        @mouseout="handleTipOut($event)"
+        @focusin="handleTipOver($event)"
+        @focusout="handleTipOut($event)"
+        @scroll.window.passive="if (tip.open) hideTip()"
+        @keydown.escape.window="mobileMenuOpen = false; hideTip()"
     >
 
         <!-- Sidebar Putih Terpisah Bergaya Referensi dengan Sudut Tegas 0px Fixlo -->
@@ -112,7 +213,13 @@
                         <span>Panduan Servis</span>
                     </span>
                     @if($adminPendingCount > 0)
-                        <span class="px-1.5 py-0.5 text-[11px] font-extrabold bg-[#ffad20] text-[#11161d] rounded-none leading-none">
+                        <span
+                            data-tip-title="Moderasi Panduan"
+                            data-tip-swatch="#ffad20"
+                            data-tip-text="Menunggu tinjauan: {{ $adminPendingCount }}"
+                            data-tip-pos="right"
+                            class="px-1.5 py-0.5 text-[11px] font-extrabold bg-[#ffad20] text-[#11161d] rounded-none leading-none"
+                        >
                             {{ $adminPendingCount }}
                         </span>
                     @endif
@@ -294,6 +401,10 @@
                         <!-- Pintasan Moderasi Pending -->
                         <a
                             href="{{ route('admin.guides.index', ['status' => 'pending']) }}"
+                            data-tip-title="Antrean Moderasi Komunitas"
+                            data-tip-swatch="{{ $adminPendingCount > 0 ? '#ffad20' : '#047857' }}"
+                            data-tip-text="{{ $adminPendingCount > 0 ? 'Pending: '.$adminPendingCount.' panduan' : 'Antrean bersih: 0 pending' }}"
+                            data-tip-pos="bottom"
                             class="h-10 px-3 inline-flex items-center gap-2 border rounded-none text-xs font-extrabold transition-colors {{ $adminPendingCount > 0 ? 'bg-[#ffad20] border-[#e0930c] text-[#11161d] hover:bg-[#f5a110]' : 'bg-white border-[#cfd6e0] text-[#3e4a5c] hover:border-[#11161d] hover:text-[#11161d]' }}"
                         >
                             <span>Moderasi</span>
@@ -366,6 +477,60 @@
                     <a href="{{ route('service-centers.index') }}" class="hover:text-[#101a2c] hover:underline">Service Center</a>
                 </div>
             </footer>
+        </div>
+
+        <!-- Floating Data Popover Gelap (Gaya Referensi Chart Tooltip + Swatch Kotak Berbingkai Putih) -->
+        <div
+            x-ref="adminFloatingTip"
+            x-show="tip.open"
+            x-transition:enter="transition-opacity duration-100 ease-out"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity duration-75 ease-in"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            style="display: none;"
+            :style="`left: ${tip.x}px; top: ${tip.y}px;`"
+            role="tooltip"
+            class="fixed z-[70] pointer-events-none bg-[#22262e]/95 text-white px-3 py-2 shadow-xl border border-[#343d4b] rounded-none min-w-[136px] max-w-[260px]"
+        >
+            <span
+                x-show="tip.side === 'right'"
+                aria-hidden="true"
+                class="absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-[#22262e] border-l border-b border-[#343d4b] rotate-45"
+            ></span>
+            <span
+                x-show="tip.side === 'left'"
+                aria-hidden="true"
+                class="absolute -right-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-[#22262e] border-r border-t border-[#343d4b] rotate-45"
+            ></span>
+            <span
+                x-show="tip.side === 'top'"
+                aria-hidden="true"
+                :style="`left: ${tip.caretX}px;`"
+                class="absolute -bottom-[5px] -translate-x-1/2 w-2.5 h-2.5 bg-[#22262e] border-r border-b border-[#343d4b] rotate-45"
+            ></span>
+            <span
+                x-show="tip.side === 'bottom'"
+                aria-hidden="true"
+                :style="`left: ${tip.caretX}px;`"
+                class="absolute -top-[5px] -translate-x-1/2 w-2.5 h-2.5 bg-[#22262e] border-l border-t border-[#343d4b] rotate-45"
+            ></span>
+
+            <p class="text-xs font-extrabold text-white leading-tight" x-text="tip.title"></p>
+            <div class="mt-1.5 flex items-center gap-1.5 text-[11.5px] font-medium text-[#f1f5f9] leading-snug">
+                <span
+                    class="w-3 h-3 border border-white flex-shrink-0 rounded-none"
+                    :style="`background-color: ${tip.swatch};`"
+                    aria-hidden="true"
+                ></span>
+                <span x-text="tip.text"></span>
+            </div>
+            <p
+                x-show="tip.sub"
+                x-text="tip.sub"
+                class="mt-1 text-[10.5px] font-medium text-[#bac7da] leading-tight"
+            ></p>
         </div>
     </body>
 </html>

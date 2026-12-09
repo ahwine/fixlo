@@ -30,6 +30,9 @@
             </thead>
             <tbody class="divide-y divide-[#eef1f6]">
                 @forelse($items as $item)
+                    @php
+                        $avgScore = $item->overallRepairabilityScore();
+                    @endphp
                     <tr class="hover:bg-[#f8fafc]">
                         <td class="px-6 py-4">
                             <p class="font-extrabold text-[#101a2c]">{{ $item->name }}</p>
@@ -42,7 +45,15 @@
                             {{ $item->model_number ?: '-' }}
                         </td>
                         <td class="px-6 py-4">
-                            <span class="px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $item->is_active ? 'bg-emerald-700 text-white' : 'bg-[#eef1f6] text-[#3e4a5c]' }}">
+                            <span
+                                tabindex="0"
+                                data-tip-title="{{ $item->name }}"
+                                data-tip-swatch="{{ $item->is_active ? '#047857' : '#64748b' }}"
+                                data-tip-text="Panduan: {{ $item->repair_guides_count ?? 0 }} · Gejala: {{ $item->problems_count ?? 0 }}"
+                                data-tip-sub="{{ $avgScore !== null ? 'Rata-rata skor servis: '.number_format($avgScore, 1).' / 10' : 'Skor kemudahan servis belum diisi' }}"
+                                data-tip-pos="top"
+                                class="inline-block cursor-help px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider rounded-none {{ $item->is_active ? 'bg-emerald-700 text-white' : 'bg-[#eef1f6] text-[#3e4a5c]' }}"
+                            >
                                 {{ $item->is_active ? 'Aktif' : 'Nonaktif' }}
                             </span>
                         </td>

@@ -18,7 +18,10 @@ class DeviceController extends Controller
 {
     public function index(): View
     {
-        $items = Device::with(['brand', 'category'])->latest('id')->paginate(15);
+        $items = Device::with(['brand', 'category', 'repairabilityScores'])
+            ->withCount(['repairGuides', 'problems'])
+            ->latest('id')
+            ->paginate(15);
 
         return view('admin.devices.index', compact('items'));
     }
