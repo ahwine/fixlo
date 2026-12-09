@@ -18,7 +18,10 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->get('/profile');
 
-        $response->assertOk();
+        $response->assertOk()
+            ->assertSee('id="header-search-input"', false)
+            ->assertSee('Pengaturan Profil')
+            ->assertDontSee('fonts.bunny.net', false);
     }
 
     public function test_profile_information_can_be_updated(): void

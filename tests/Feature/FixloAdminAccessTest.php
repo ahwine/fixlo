@@ -119,6 +119,8 @@ class FixloAdminAccessTest extends TestCase
         $this->actingAs($user)
             ->get('/dashboard')
             ->assertOk()
+            ->assertSee('id="header-search-input"', false)
+            ->assertDontSee('fonts.bunny.net', false)
             ->assertSee($guide->title);
     }
 }
