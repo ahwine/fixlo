@@ -1,39 +1,49 @@
 @extends('layouts.admin')
-@section('title', 'Kelola Alur Diagnosa - Admin')
-@section('content')
-<div class="mb-6 flex items-center justify-between">
-    <h1 class="text-2xl font-bold text-slate-900">Kelola Diagnosa: {{ $item->name }}</h1>
-    <a href="{{ route('admin.troubleshoot.index') }}" class="text-sm font-medium text-slate-600 hover:text-blue-600">Kembali ke daftar</a>
-</div>
+@section('title', 'Kelola Alur Diagnosa - Admin Fixlo')
+@section('breadcrumb', 'Kelola Alur Diagnosa')
 
+@section('content')
 <div class="space-y-8 max-w-5xl">
-    <div class="bg-white rounded-xl border border-slate-200 p-6">
-        <h2 class="text-lg font-bold text-slate-900 mb-4">Pengaturan Alur</h2>
-        <form action="{{ route('admin.troubleshoot.update', $item->id) }}" method="POST" class="space-y-4">
+    <!-- Kartu 1: Pengaturan Alur -->
+    <div class="mt-5 bg-white border border-[#d8dee8] rounded-none shadow-sm">
+        <div class="mx-4 sm:mx-5 -mt-5 px-5 py-4 bg-[#11161d] text-white border-l-4 border-[#ffad20] shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight">Kelola Diagnosa: {{ $item->name }}</h1>
+                <p class="text-xs text-[#bac7da] mt-0.5">Konfigurasikan parameter alur, kemungkinan penyebab kerusakan, serta cabang pertanyaan.</p>
+            </div>
+            <a
+                href="{{ route('admin.troubleshoot.index') }}"
+                class="min-h-[36px] px-3.5 py-1.5 inline-flex items-center border border-[#3a4d70] hover:border-white text-xs font-bold text-white rounded-none transition-colors"
+            >
+                Kembali ke daftar
+            </a>
+        </div>
+
+        <form action="{{ route('admin.troubleshoot.update', $item->id) }}" method="POST" class="p-6 space-y-4">
             @csrf
             @method('PUT')
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label for="name" class="block text-sm font-semibold text-slate-700">Nama Alur Diagnosa</label>
-                    <input id="name" type="text" name="name" value="{{ old('name', $item->name) }}" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm">
+                    <label for="name" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Nama Alur Diagnosa</label>
+                    <input id="name" type="text" name="name" value="{{ old('name', $item->name) }}" required class="mt-1.5 block w-full px-3.5 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
                 </div>
                 <div>
-                    <label for="slug" class="block text-sm font-semibold text-slate-700">Slug URL</label>
-                    <input id="slug" type="text" name="slug" value="{{ old('slug', $item->slug) }}" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm">
+                    <label for="slug" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Slug URL</label>
+                    <input id="slug" type="text" name="slug" value="{{ old('slug', $item->slug) }}" class="mt-1.5 block w-full px-3.5 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white font-mono text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
-                    <label for="problem_id" class="block text-sm font-semibold text-slate-700">Masalah</label>
-                    <select id="problem_id" name="problem_id" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm">
+                    <label for="problem_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Masalah</label>
+                    <select id="problem_id" name="problem_id" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
                         @foreach($problems as $problem)
                             <option value="{{ $problem->id }}" {{ old('problem_id', $item->problem_id) == $problem->id ? 'selected' : '' }}>{{ $problem->name }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div>
-                    <label for="device_category_id" class="block text-sm font-semibold text-slate-700">Kategori</label>
-                    <select id="device_category_id" name="device_category_id" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm">
+                    <label for="device_category_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Kategori</label>
+                    <select id="device_category_id" name="device_category_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
                         <option value="">Semua Kategori</option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}" {{ old('device_category_id', $item->device_category_id) == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
@@ -41,8 +51,8 @@
                     </select>
                 </div>
                 <div>
-                    <label for="device_id" class="block text-sm font-semibold text-slate-700">Perangkat</label>
-                    <select id="device_id" name="device_id" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm">
+                    <label for="device_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Perangkat</label>
+                    <select id="device_id" name="device_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
                         <option value="">Semua Perangkat</option>
                         @foreach($devices as $device)
                             <option value="{{ $device->id }}" {{ old('device_id', $item->device_id) == $device->id ? 'selected' : '' }}>{{ $device->name }}</option>
@@ -50,128 +60,151 @@
                     </select>
                 </div>
                 <div>
-                    <label for="status" class="block text-sm font-semibold text-slate-700">Status</label>
-                    <select id="status" name="status" required class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm">
+                    <label for="status" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Status</label>
+                    <select id="status" name="status" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
                         <option value="published" {{ old('status', $item->status) === 'published' ? 'selected' : '' }}>Terbit (Published)</option>
                         <option value="draft" {{ old('status', $item->status) === 'draft' ? 'selected' : '' }}>Draf</option>
                     </select>
                 </div>
             </div>
             <div>
-                <label for="description" class="block text-sm font-semibold text-slate-700">Deskripsi</label>
-                <textarea id="description" name="description" rows="2" class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm">{{ old('description', $item->description) }}</textarea>
+                <label for="description" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Deskripsi</label>
+                <textarea id="description" name="description" rows="2" class="mt-1.5 block w-full px-3.5 py-2.5 rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">{{ old('description', $item->description) }}</textarea>
             </div>
-            <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700">Perbarui Alur</button>
+            <div class="pt-4 border-t border-[#eef1f6]">
+                <button type="submit" class="min-h-[42px] px-5 py-2.5 bg-[#11161d] hover:bg-[#1f2937] text-white text-xs font-extrabold uppercase tracking-[0.8px] rounded-none transition-colors">
+                    Perbarui Alur
+                </button>
+            </div>
         </form>
     </div>
 
-    <div class="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
-        <h2 class="text-lg font-bold text-slate-900">1. Daftar Hasil Diagnosa ({{ $item->results->count() }})</h2>
+    <!-- Kartu 2: Daftar Hasil Diagnosa -->
+    <div class="bg-white border border-[#d8dee8] rounded-none shadow-sm p-6 space-y-5">
+        <div class="pb-3 border-b border-[#eef1f6]">
+            <h2 class="text-base font-extrabold text-[#101a2c]">1. Daftar Hasil Diagnosa ({{ $item->results->count() }})</h2>
+            <p class="text-xs text-[#526075] mt-0.5">Kemungkinan penyebab kerusakan yang akan direkomendasikan berdasarkan skor jawaban.</p>
+        </div>
+
         @if($item->results->isNotEmpty())
             <div class="space-y-3">
                 @foreach($item->results as $res)
-                    <div class="p-4 border border-slate-200 rounded-xl flex items-start justify-between gap-4 text-sm">
-                        <div>
-                            <p class="font-bold text-slate-900">{{ $res->name }} <span class="text-xs font-mono text-slate-500">({{ $res->slug }})</span></p>
-                            <p class="text-slate-600 mt-1">{{ $res->summary }}</p>
-                            <p class="text-xs text-slate-500 mt-1">Komponen: {{ $res->affected_component ?? '-' }} / Panduan terkait: {{ $res->guides->pluck('title')->implode(', ') ?: '-' }}</p>
+                    <div class="p-4 bg-[#f8fafc] border border-[#dfe4ec] rounded-none flex items-start justify-between gap-4 text-sm">
+                        <div class="space-y-1">
+                            <p class="font-extrabold text-[#101a2c]">
+                                {{ $res->name }}
+                                <span class="ml-1.5 px-2 py-0.5 bg-[#11161d] text-[#ffad20] text-xs font-mono rounded-none">{{ $res->slug }}</span>
+                            </p>
+                            <p class="text-[#3e4a5c]">{{ $res->summary }}</p>
+                            <p class="text-xs text-[#526075]">
+                                Komponen: <strong class="text-[#101a2c]">{{ $res->affected_component ?? '-' }}</strong> · Panduan terkait: {{ $res->guides->pluck('title')->implode(', ') ?: '-' }}
+                            </p>
                         </div>
-                        <form action="{{ route('admin.troubleshoot.results.destroy', [$item->id, $res->id]) }}" method="POST">
+                        <form action="{{ route('admin.troubleshoot.results.destroy', [$item->id, $res->id]) }}" method="POST" class="flex-shrink-0">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-xs text-rose-600 hover:underline font-semibold">Hapus</button>
+                            <button type="submit" class="text-xs font-extrabold text-rose-700 hover:underline">Hapus</button>
                         </form>
                     </div>
                 @endforeach
             </div>
         @endif
 
-        <form action="{{ route('admin.troubleshoot.results.store', $item->id) }}" method="POST" class="space-y-3 pt-4 border-t border-slate-200">
+        <form action="{{ route('admin.troubleshoot.results.store', $item->id) }}" method="POST" class="space-y-3.5 pt-4 border-t border-[#eef1f6]">
             @csrf
-            <h3 class="text-sm font-bold text-slate-800">Tambah Hasil Diagnosa</h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-[1px] text-[#101a2c]">Tambah Hasil Diagnosa</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
-                    <label for="res_name" class="block text-xs font-semibold text-slate-700">Nama Kemungkinan Penyebab</label>
-                    <input id="res_name" type="text" name="name" required placeholder="Contoh: Kesehatan Baterai Menurun" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+                    <label for="res_name" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Nama Kemungkinan Penyebab</label>
+                    <input id="res_name" type="text" name="name" required placeholder="Contoh: Kesehatan Baterai Menurun" class="mt-1.5 block w-full px-3.5 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
                 </div>
                 <div>
-                    <label for="res_component" class="block text-xs font-semibold text-slate-700">Komponen Terkait</label>
-                    <input id="res_component" type="text" name="affected_component" placeholder="Baterai" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+                    <label for="res_component" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Komponen Terkait</label>
+                    <input id="res_component" type="text" name="affected_component" placeholder="Baterai" class="mt-1.5 block w-full px-3.5 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
                 </div>
                 <div>
-                    <label for="res_severity" class="block text-xs font-semibold text-slate-700">Tingkat Kerusakan</label>
-                    <select id="res_severity" name="severity" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+                    <label for="res_severity" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tingkat Kerusakan</label>
+                    <select id="res_severity" name="severity" class="mt-1.5 block w-full pl-3.5 pr-10 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
                         <option value="low">Rendah</option>
                         <option value="medium" selected>Sedang</option>
                         <option value="high">Tinggi</option>
                     </select>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 <div>
-                    <label for="res_minutes" class="block text-xs font-semibold text-slate-700">Estimasi Menit</label>
-                    <input id="res_minutes" type="number" name="estimated_minutes" value="45" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+                    <label for="res_minutes" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Estimasi Menit</label>
+                    <input id="res_minutes" type="number" name="estimated_minutes" value="45" class="mt-1.5 block w-full px-3.5 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
                 </div>
                 <div>
-                    <label for="res_cost_min" class="block text-xs font-semibold text-slate-700">Biaya Min (Rp)</label>
-                    <input id="res_cost_min" type="number" name="estimated_cost_min" value="150000" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+                    <label for="res_cost_min" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Biaya Min (Rp)</label>
+                    <input id="res_cost_min" type="number" name="estimated_cost_min" value="150000" class="mt-1.5 block w-full px-3.5 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
                 </div>
                 <div>
-                    <label for="res_cost_max" class="block text-xs font-semibold text-slate-700">Biaya Max (Rp)</label>
-                    <input id="res_cost_max" type="number" name="estimated_cost_max" value="450000" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+                    <label for="res_cost_max" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Biaya Max (Rp)</label>
+                    <input id="res_cost_max" type="number" name="estimated_cost_max" value="450000" class="mt-1.5 block w-full px-3.5 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
                 </div>
                 <div>
-                    <label for="res_score" class="block text-xs font-semibold text-slate-700">Skor Kemudahan (0-10)</label>
-                    <input id="res_score" type="number" step="0.5" min="0" max="10" name="repairability_score" value="7.0" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+                    <label for="res_score" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Skor Kemudahan (0-10)</label>
+                    <input id="res_score" type="number" step="0.5" min="0" max="10" name="repairability_score" value="7.0" class="mt-1.5 block w-full px-3.5 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
                 </div>
             </div>
             <div>
-                <label for="res_summary" class="block text-xs font-semibold text-slate-700">Penjelasan Diagnosa</label>
-                <textarea id="res_summary" name="summary" rows="2" required class="mt-1 block w-full rounded-lg border-slate-300 text-sm"></textarea>
+                <label for="res_summary" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Penjelasan Diagnosa</label>
+                <textarea id="res_summary" name="summary" rows="2" required class="mt-1.5 block w-full px-3.5 py-2 rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0"></textarea>
             </div>
             <div>
-                <label for="res_guides" class="block text-xs font-semibold text-slate-700">Tautkan Panduan Servis (Opsional, tahan Ctrl untuk pilih banyak)</label>
-                <select id="res_guides" name="guide_ids[]" multiple class="mt-1 block w-full rounded-lg border-slate-300 text-sm h-24">
+                <label for="res_guides" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tautkan Panduan Servis (Opsional, tahan Ctrl untuk pilih banyak)</label>
+                <select id="res_guides" name="guide_ids[]" multiple class="mt-1.5 block w-full px-3 py-2 rounded-none border border-[#cfd6e0] text-sm h-24 focus:border-[#11161d] focus:ring-0">
                     @foreach($guides as $guide)
                         <option value="{{ $guide->id }}">{{ $guide->title }}</option>
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800">Tambah Hasil Diagnosa</button>
+            <button type="submit" class="min-h-[40px] px-4 py-2 bg-[#11161d] hover:bg-[#1f2937] text-white text-xs font-extrabold uppercase tracking-[0.8px] rounded-none transition-colors">
+                Tambah Hasil Diagnosa
+            </button>
         </form>
     </div>
 
-    <div class="bg-white rounded-xl border border-slate-200 p-6 space-y-6">
-        <h2 class="text-lg font-bold text-slate-900">2. Pertanyaan & Pilihan Jawaban ({{ $item->questions->count() }})</h2>
+    <!-- Kartu 3: Pertanyaan & Pilihan Jawaban -->
+    <div class="bg-white border border-[#d8dee8] rounded-none shadow-sm p-6 space-y-6">
+        <div class="pb-3 border-b border-[#eef1f6]">
+            <h2 class="text-base font-extrabold text-[#101a2c]">2. Pertanyaan & Pilihan Jawaban ({{ $item->questions->count() }})</h2>
+            <p class="text-xs text-[#526075] mt-0.5">Susun langkah pertanyaan beserta bobot opsi jawaban menuju hasil diagnosa.</p>
+        </div>
+
         @foreach($item->questions as $question)
-            <div class="border border-slate-200 rounded-xl p-4 space-y-3 bg-slate-50/50">
+            <div class="border border-[#dfe4ec] rounded-none p-4 space-y-3.5 bg-[#f8fafc]">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <span class="text-xs font-bold text-blue-600">Urutan #{{ $question->order_index }} ({{ $question->question_type === 'yes_no' ? 'Ya / Tidak' : 'Pilihan Tunggal' }})</span>
-                        <p class="font-bold text-slate-900 text-sm mt-0.5">{{ $question->question_text }}</p>
+                        <span class="px-2 py-0.5 bg-[#11161d] text-[#ffad20] text-[11px] font-mono font-extrabold uppercase rounded-none">
+                            Urutan #{{ $question->order_index }} · {{ $question->question_type === 'yes_no' ? 'Ya / Tidak' : 'Pilihan Tunggal' }}
+                        </span>
+                        <p class="font-extrabold text-[#101a2c] text-sm mt-1.5">{{ $question->question_text }}</p>
                     </div>
-                    <form action="{{ route('admin.troubleshoot.questions.destroy', [$item->id, $question->id]) }}" method="POST">
+                    <form action="{{ route('admin.troubleshoot.questions.destroy', [$item->id, $question->id]) }}" method="POST" class="flex-shrink-0">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="text-xs text-rose-600 hover:underline font-semibold">Hapus Pertanyaan</button>
+                        <button type="submit" class="text-xs font-extrabold text-rose-700 hover:underline">Hapus Pertanyaan</button>
                     </form>
                 </div>
 
                 @if($question->options->isNotEmpty())
-                    <div class="space-y-1.5 pl-3 border-l-2 border-blue-200">
+                    <div class="space-y-1.5 pl-3 border-l-2 border-[#11161d]">
                         @foreach($question->options as $opt)
-                            <div class="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-lg border border-slate-200">
+                            <div class="flex items-center justify-between text-xs bg-white px-3 py-2 rounded-none border border-[#dfe4ec]">
                                 <div>
-                                    <span class="font-semibold text-slate-800">{{ $opt->label }}</span>
-                                    <span class="text-slate-500 ml-2">nilai: {{ $opt->value }}</span>
+                                    <span class="font-bold text-[#101a2c]">{{ $opt->label }}</span>
+                                    <span class="text-[#526075] font-mono ml-2">nilai: {{ $opt->value }}</span>
                                     @if($opt->weight)
-                                        <span class="text-blue-700 ml-2">bobot: {{ json_encode($opt->weight) }}</span>
+                                        <span class="text-[#245cd7] font-mono ml-2">bobot: {{ json_encode($opt->weight) }}</span>
                                     @endif
                                 </div>
                                 <form action="{{ route('admin.troubleshoot.options.destroy', [$item->id, $opt->id]) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-rose-600 hover:underline font-semibold">Hapus</button>
+                                    <button type="submit" class="text-rose-700 hover:underline font-extrabold">Hapus</button>
                                 </form>
                             </div>
                         @endforeach
@@ -181,13 +214,16 @@
                 <form action="{{ route('admin.troubleshoot.options.store', [$item->id, $question->id]) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2">
                     @csrf
                     <div class="sm:col-span-4">
-                        <input type="text" name="label" required placeholder="Label opsi (mis. Ya, sangat panas)" class="block w-full rounded-lg border-slate-300 text-xs">
+                        <label class="sr-only" for="opt_label_{{ $question->id }}">Label opsi</label>
+                        <input id="opt_label_{{ $question->id }}" type="text" name="label" required placeholder="Label opsi (mis. Ya, sangat panas)" class="block w-full px-3 py-2 min-h-[38px] rounded-none border border-[#cfd6e0] text-xs focus:border-[#11161d] focus:ring-0">
                     </div>
                     <div class="sm:col-span-2">
-                        <input type="text" name="value" required placeholder="Kode (yes)" class="block w-full rounded-lg border-slate-300 text-xs">
+                        <label class="sr-only" for="opt_val_{{ $question->id }}">Kode nilai</label>
+                        <input id="opt_val_{{ $question->id }}" type="text" name="value" required placeholder="Kode (yes)" class="block w-full px-3 py-2 min-h-[38px] rounded-none border border-[#cfd6e0] font-mono text-xs focus:border-[#11161d] focus:ring-0">
                     </div>
                     <div class="sm:col-span-3">
-                        <select name="target_result_slug" class="block w-full rounded-lg border-slate-300 text-xs">
+                        <label class="sr-only" for="opt_target_{{ $question->id }}">Target hasil diagnosa</label>
+                        <select id="opt_target_{{ $question->id }}" name="target_result_slug" class="block w-full pl-3 pr-9 py-2 min-h-[38px] rounded-none border border-[#cfd6e0] text-xs focus:border-[#11161d] focus:ring-0">
                             <option value="">Target hasil (opsional)</option>
                             @foreach($item->results as $res)
                                 <option value="{{ $res->slug }}">{{ $res->name }}</option>
@@ -195,34 +231,39 @@
                         </select>
                     </div>
                     <div class="sm:col-span-1">
-                        <input type="number" name="weight_score" min="0" max="20" value="3" title="Bobot skor" class="block w-full rounded-lg border-slate-300 text-xs">
+                        <label class="sr-only" for="opt_weight_{{ $question->id }}">Bobot skor</label>
+                        <input id="opt_weight_{{ $question->id }}" type="number" name="weight_score" min="0" max="20" value="3" title="Bobot skor" class="block w-full px-2.5 py-2 min-h-[38px] rounded-none border border-[#cfd6e0] text-xs focus:border-[#11161d] focus:ring-0">
                     </div>
                     <div class="sm:col-span-2">
-                        <button type="submit" class="w-full px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700">+ Opsi</button>
+                        <button type="submit" class="w-full min-h-[38px] px-3 py-2 bg-[#11161d] hover:bg-[#1f2937] text-white text-xs font-extrabold uppercase tracking-[0.6px] rounded-none transition-colors">
+                            Tambah Opsi
+                        </button>
                     </div>
                 </form>
             </div>
         @endforeach
 
-        <form action="{{ route('admin.troubleshoot.questions.store', $item->id) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-4 border-t border-slate-200">
+        <form action="{{ route('admin.troubleshoot.questions.store', $item->id) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-4 border-t border-[#eef1f6]">
             @csrf
             <div class="sm:col-span-2">
-                <label for="order_index" class="block text-xs font-semibold text-slate-700">Urutan</label>
-                <input id="order_index" type="number" name="order_index" min="1" value="{{ $item->questions->count() + 1 }}" required class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+                <label for="order_index" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Urutan</label>
+                <input id="order_index" type="number" name="order_index" min="1" value="{{ $item->questions->count() + 1 }}" required class="mt-1.5 block w-full px-3 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
             </div>
-            <div class="sm:col-span-6">
-                <label for="question_text" class="block text-xs font-semibold text-slate-700">Teks Pertanyaan</label>
-                <input id="question_text" type="text" name="question_text" required placeholder="Apakah perangkat masih bisa menyala saat diisi daya?" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+            <div class="sm:col-span-5">
+                <label for="question_text" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Teks Pertanyaan</label>
+                <input id="question_text" type="text" name="question_text" required placeholder="Apakah perangkat masih bisa menyala saat diisi daya?" class="mt-1.5 block w-full px-3.5 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
             </div>
-            <div class="sm:col-span-2">
-                <label for="question_type" class="block text-xs font-semibold text-slate-700">Tipe</label>
-                <select id="question_type" name="question_type" class="mt-1 block w-full rounded-lg border-slate-300 text-sm">
+            <div class="sm:col-span-3">
+                <label for="question_type" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tipe</label>
+                <select id="question_type" name="question_type" class="mt-1.5 block w-full pl-3.5 pr-10 py-2 min-h-[40px] rounded-none border border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
                     <option value="single_choice">Pilihan Tunggal</option>
                     <option value="yes_no">Ya / Tidak</option>
                 </select>
             </div>
             <div class="sm:col-span-2 flex items-end">
-                <button type="submit" class="w-full px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700">+ Pertanyaan</button>
+                <button type="submit" class="w-full min-h-[40px] px-4 py-2 bg-[#ffad20] hover:bg-[#f2a012] text-[#11161d] text-xs font-extrabold uppercase tracking-[0.7px] rounded-none transition-colors">
+                    Tambah Tanya
+                </button>
             </div>
         </form>
     </div>
