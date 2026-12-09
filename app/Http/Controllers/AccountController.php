@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\RepairGuide;
 use App\Models\RepairHistory;
+use App\Services\UserNotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -65,6 +66,18 @@ class AccountController extends Controller
             'notes' => $validated['notes'] ?? null,
             'completed_at' => $validated['status'] === 'completed' ? now() : null,
         ]);
+
+        if ($validated['status'] === 'completed') {
+            UserNotificationService::notifyUser(
+                Auth::user(),
+                'Prosedur Servis Selesai Dicatat',
+                'Penyelesaian panduan "'.$guide->title.'" telah tercatat pada riwayat servis akunmu.',
+                'success',
+                'guide',
+                route('dashboard', absolute: false),
+                'Lihat Riwayat'
+            );
+        }
 
         return back()->with('success', 'Status pengerjaan panduan dicatat di riwayat servis kamu.');
     }

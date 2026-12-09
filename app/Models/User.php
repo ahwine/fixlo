@@ -48,4 +48,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(RepairGuide::class, 'user_id')->latest();
     }
+
+    public function userNotifications(): HasMany
+    {
+        return $this->hasMany(UserNotification::class, 'user_id')->latest('id');
+    }
 }

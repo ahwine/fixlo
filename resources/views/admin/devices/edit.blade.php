@@ -35,21 +35,29 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label for="device_category_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Kategori Perangkat</label>
-                    <select id="device_category_id" name="device_category_id" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="">Pilih Kategori</option>
-                        @foreach($categories as $opt)
-                            <option value="{{ $opt->id }}" {{ old('device_category_id', $item->device_category_id) == $opt->id ? 'selected' : '' }}>{{ $opt->name }}</option>
-                        @endforeach
-                    </select>
+                    <x-fixlo-select
+                        id="device_category_id"
+                        name="device_category_id"
+                        class="mt-1.5"
+                        placeholder="Pilih Kategori"
+                        label="Kategori Perangkat"
+                        :required="true"
+                        :value="old('device_category_id', $item->device_category_id)"
+                        :options="$categories"
+                    />
                 </div>
                 <div>
                     <label for="brand_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Merek</label>
-                    <select id="brand_id" name="brand_id" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                        <option value="">Pilih Merek</option>
-                        @foreach($brands as $opt)
-                            <option value="{{ $opt->id }}" {{ old('brand_id', $item->brand_id) == $opt->id ? 'selected' : '' }}>{{ $opt->name }}</option>
-                        @endforeach
-                    </select>
+                    <x-fixlo-select
+                        id="brand_id"
+                        name="brand_id"
+                        class="mt-1.5"
+                        placeholder="Pilih Merek"
+                        label="Merek"
+                        :required="true"
+                        :value="old('brand_id', $item->brand_id)"
+                        :options="$brands"
+                    />
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -16,31 +16,29 @@
         </p>
     </header>
 
-    @if($errors->any())
-        <div class="p-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-none text-sm">
-            <p class="font-bold mb-1">Periksa kembali isian formulir:</p>
-            <ul class="list-disc list-inside space-y-0.5">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
     <div class="bg-white border border-slate-200 rounded-none p-6 sm:p-8">
         <form action="{{ route('community.guides.store') }}" method="POST" class="space-y-5">
             @csrf
 
+            @php
+                $deviceSelectOptions = $devices->map(fn ($dev) => [
+                    'value' => (string) $dev->id,
+                    'label' => '['.($dev->category?->name ?? 'Umum').'] '.($dev->brand?->name ?? '-').' - '.$dev->name.' ('.($dev->model_number ?? '-').')',
+                ])->all();
+            @endphp
+
             <div>
                 <label for="device_id" class="block text-sm font-bold text-slate-800">Pilih Model Perangkat (Wajib)</label>
-                <select id="device_id" name="device_id" required class="mt-1.5 block w-full rounded-none border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
-                    <option value="">Pilih kategori / merek / model perangkat</option>
-                    @foreach($devices as $dev)
-                        <option value="{{ $dev->id }}" {{ (string) old('device_id', $selectedDeviceId) === (string) $dev->id ? 'selected' : '' }}>
-                            [{{ $dev->category?->name }}] {{ $dev->brand?->name }} - {{ $dev->name }} ({{ $dev->model_number ?? '-' }})
-                        </option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="device_id"
+                    name="device_id"
+                    class="mt-1.5"
+                    placeholder="Pilih kategori / merek / model perangkat"
+                    label="Model Perangkat"
+                    :required="true"
+                    :value="old('device_id', $selectedDeviceId)"
+                    :options="$deviceSelectOptions"
+                />
                 <p class="text-xs text-slate-600 mt-1">Data model dan kategori dikelola oleh Admin untuk mencegah duplikasi.</p>
             </div>
 
@@ -51,30 +49,49 @@
 
             <div>
                 <label for="problem_id" class="block text-sm font-bold text-slate-800">Masalah / Gejala Terkait (Opsional)</label>
-                <select id="problem_id" name="problem_id" class="mt-1.5 block w-full rounded-none border-[#cfd6e0] text-sm focus:border-[#11161d] focus:ring-0">
-                    <option value="">Pilih gejala yang paling sesuai</option>
-                    @foreach($problems as $prob)
-                        <option value="{{ $prob->id }}" {{ (string) old('problem_id') === (string) $prob->id ? 'selected' : '' }}>{{ $prob->name }}</option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="problem_id"
+                    name="problem_id"
+                    class="mt-1.5"
+                    placeholder="Pilih gejala yang paling sesuai"
+                    label="Masalah / Gejala Terkait"
+                    :value="old('problem_id')"
+                    :options="$problems"
+                />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label for="difficulty" class="block text-sm font-bold text-slate-800">Tingkat Kesulitan</label>
-                    <select id="difficulty" name="difficulty" required class="mt-1.5 block w-full rounded-none border-[#cfd6e0] text-sm">
-                        <option value="easy" {{ old('difficulty') === 'easy' ? 'selected' : '' }}>Mudah</option>
-                        <option value="moderate" {{ old('difficulty', 'moderate') === 'moderate' ? 'selected' : '' }}>Sedang</option>
-                        <option value="advanced" {{ old('difficulty') === 'advanced' ? 'selected' : '' }}>Sulit</option>
-                    </select>
+                    <x-fixlo-select
+                        id="difficulty"
+                        name="difficulty"
+                        class="mt-1.5"
+                        label="Tingkat Kesulitan"
+                        :required="true"
+                        :value="old('difficulty', 'moderate')"
+                        :options="[
+                            'easy' => 'Mudah',
+                            'moderate' => 'Sedang',
+                            'advanced' => 'Sulit',
+                        ]"
+                    />
                 </div>
                 <div>
                     <label for="risk_level" class="block text-sm font-bold text-slate-800">Tingkat Risiko</label>
-                    <select id="risk_level" name="risk_level" required class="mt-1.5 block w-full rounded-none border-[#cfd6e0] text-sm">
-                        <option value="low" {{ old('risk_level', 'low') === 'low' ? 'selected' : '' }}>Rendah</option>
-                        <option value="medium" {{ old('risk_level') === 'medium' ? 'selected' : '' }}>Sedang</option>
-                        <option value="high" {{ old('risk_level') === 'high' ? 'selected' : '' }}>Tinggi</option>
-                    </select>
+                    <x-fixlo-select
+                        id="risk_level"
+                        name="risk_level"
+                        class="mt-1.5"
+                        label="Tingkat Risiko"
+                        :required="true"
+                        :value="old('risk_level', 'low')"
+                        :options="[
+                            'low' => 'Rendah',
+                            'medium' => 'Sedang',
+                            'high' => 'Tinggi',
+                        ]"
+                    />
                 </div>
                 <div>
                     <label for="estimated_minutes" class="block text-sm font-bold text-slate-800">Estimasi (Menit)</label>

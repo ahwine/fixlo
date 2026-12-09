@@ -26,38 +26,56 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
                 <label for="problem_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Masalah (Wajib)</label>
-                <select id="problem_id" name="problem_id" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                    <option value="">Pilih Masalah</option>
-                    @foreach($problems as $problem)
-                        <option value="{{ $problem->id }}" {{ old('problem_id') == $problem->id ? 'selected' : '' }}>{{ $problem->name }}</option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="problem_id"
+                    name="problem_id"
+                    class="mt-1.5"
+                    placeholder="Pilih Masalah"
+                    label="Masalah"
+                    :required="true"
+                    :value="old('problem_id')"
+                    :options="$problems"
+                />
             </div>
             <div>
                 <label for="device_category_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Kategori (Opsional)</label>
-                <select id="device_category_id" name="device_category_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                    <option value="">Semua Kategori</option>
-                    @foreach($categories as $category)
-                        <option value="{{ $category->id }}" {{ old('device_category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="device_category_id"
+                    name="device_category_id"
+                    class="mt-1.5"
+                    placeholder="Semua Kategori"
+                    label="Kategori"
+                    :value="old('device_category_id')"
+                    :options="$categories"
+                />
             </div>
             <div>
                 <label for="device_id" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Perangkat Khusus (Opsional)</label>
-                <select id="device_id" name="device_id" class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                    <option value="">Semua Perangkat</option>
-                    @foreach($devices as $device)
-                        <option value="{{ $device->id }}" {{ old('device_id') == $device->id ? 'selected' : '' }}>{{ $device->name }}</option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="device_id"
+                    name="device_id"
+                    class="mt-1.5"
+                    placeholder="Semua Perangkat"
+                    label="Perangkat Khusus"
+                    :value="old('device_id')"
+                    :options="$devices"
+                />
             </div>
         </div>
         <div>
             <label for="status" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Status</label>
-            <select id="status" name="status" required class="mt-1.5 block w-full pl-3.5 pr-10 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] focus:border-[#11161d] focus:ring-0">
-                <option value="published" {{ old('status', 'published') === 'published' ? 'selected' : '' }}>Terbit (Published)</option>
-                <option value="draft" {{ old('status') === 'draft' ? 'selected' : '' }}>Draf</option>
-            </select>
+            <x-fixlo-select
+                id="status"
+                name="status"
+                class="mt-1.5"
+                label="Status"
+                :required="true"
+                :value="old('status', 'published')"
+                :options="[
+                    'published' => 'Terbit (Published)',
+                    'draft' => 'Draf',
+                ]"
+            />
         </div>
         <div>
             <label for="description" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Deskripsi</label>

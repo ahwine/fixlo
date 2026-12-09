@@ -30,10 +30,10 @@
 <!-- Workspace 2 Kolom Menyebar (Tidak Menumpuk di Tengah) -->
 <div class="w-full max-w-[1280px] mx-auto px-4 sm:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-    <div class="lg:col-span-8 border border-[#dfe4ec] rounded-[3px] p-6 sm:p-8 bg-white">
+    <div class="lg:col-span-8 border border-[#dfe4ec] rounded-none p-6 sm:p-8 bg-white">
         @if($question)
             <div class="flex items-center justify-between gap-2">
-                <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2.5 py-0.5 rounded-[2px]">
+                <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2.5 py-0.5 rounded-none">
                     Pertanyaan {{ $currentStepNumber }} dari {{ $totalQuestions }}
                 </span>
                 <span class="text-xs font-mono font-bold text-[#4b5668]">{{ $progressPercent }}%</span>
@@ -48,7 +48,7 @@
             </h2>
 
             @error('option_id')
-                <div class="mb-4 p-3 rounded-[3px] bg-rose-50 border border-rose-300 text-rose-900 text-sm font-semibold">
+                <div class="mb-4 p-3 rounded-none bg-rose-50 border border-rose-300 text-rose-900 text-sm font-semibold">
                     {{ $message }}
                 </div>
             @enderror
@@ -67,14 +67,14 @@
                             type="submit"
                             name="option_id"
                             value="{{ $opt->id }}"
-                            class="block w-full text-left bg-white hover:bg-[#fff8eb] border border-[#cfd6e0] hover:border-[#101a2c] rounded-[3px] p-4 min-h-[52px] text-sm sm:text-[15px] font-bold text-[#101a2c] transition-colors"
+                            class="block w-full text-left bg-white hover:bg-[#fff8eb] border border-[#cfd6e0] hover:border-[#101a2c] rounded-none p-4 min-h-[52px] text-sm sm:text-[15px] font-bold text-[#101a2c] transition-colors"
                         >
                             {{ $opt->label }}
                         </button>
                     @endforeach
                 </form>
             @else
-                <div class="p-5 rounded-[3px] bg-[#fff8eb] border border-[#e5c174] text-[#6e4200] text-sm">
+                <div class="p-5 rounded-none bg-[#fff8eb] border border-[#e5c174] text-[#6e4200] text-sm">
                     Pertanyaan ini belum memiliki pilihan jawaban. Tambahkan pilihan jawaban melalui panel Admin.
                 </div>
             @endif
@@ -85,12 +85,12 @@
                         <form action="{{ route('troubleshoot.process', $flow->slug) }}" method="POST" class="inline">
                             @csrf
                             <input type="hidden" name="action" value="back">
-                            <button type="submit" class="px-3.5 py-2 min-h-[44px] rounded-[3px] border border-[#cfd6e0] font-extrabold text-[#101a2c] hover:bg-[#f4f6f9] transition-colors">
+                            <button type="submit" class="px-3.5 py-2 min-h-[44px] rounded-none border border-[#cfd6e0] font-extrabold text-[#101a2c] hover:bg-[#f4f6f9] transition-colors">
                                 Pertanyaan sebelumnya
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('troubleshoot.index') }}" class="px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-[3px] border border-[#cfd6e0] font-extrabold text-[#101a2c] hover:bg-[#f4f6f9] transition-colors">
+                        <a href="{{ route('troubleshoot.index') }}" class="px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-none border border-[#cfd6e0] font-extrabold text-[#101a2c] hover:bg-[#f4f6f9] transition-colors">
                             Daftar gejala
                         </a>
                     @endif
@@ -111,7 +111,7 @@
             <div class="py-8 space-y-3">
                 <h2 class="text-xl font-extrabold text-[#101a2c]">Alur pemeriksaan belum memiliki pertanyaan</h2>
                 <p class="text-sm text-[#4b5668]">Lengkapi pertanyaan alur ini melalui panel Admin.</p>
-                <a href="{{ route('troubleshoot.index') }}" class="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-[3px] bg-[#ffad20] text-[#101a2c] text-sm font-extrabold">
+                <a href="{{ route('troubleshoot.index') }}" class="inline-flex items-center px-5 py-2.5 min-h-[44px] rounded-none bg-[#ffad20] text-[#101a2c] text-sm font-extrabold">
                     Kembali ke Cek Gejala
                 </a>
             </div>
@@ -119,7 +119,7 @@
     </div>
 
     <aside class="lg:col-span-4 space-y-5">
-        <div class="bg-[#f4f6f9] border border-[#dfe4ec] rounded-[3px] p-5 space-y-3">
+        <div class="bg-[#f4f6f9] border border-[#dfe4ec] rounded-none p-5 space-y-3">
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#4b5668]">Riwayat Jawaban</h2>
             @if(!empty($answeredHistory))
                 <ol class="space-y-2.5 text-xs sm:text-[13px] border-t border-[#dfe4ec] pt-3">
@@ -137,7 +137,7 @@
             @endif
         </div>
 
-        <div class="bg-[#fff8eb] border border-[#e5c174] rounded-[3px] p-5 space-y-2">
+        <div class="bg-[#fff8eb] border border-[#e5c174] rounded-none p-5 space-y-2">
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#6e4200]">Batas Keselamatan</h2>
             <p class="text-xs sm:text-[13px] text-[#6e4200] leading-relaxed">
                 Hentikan penggunaan dan jangan membongkar sendiri jika baterai menggembung, muncul asap, bau terbakar, atau perangkat baru terkena cairan.

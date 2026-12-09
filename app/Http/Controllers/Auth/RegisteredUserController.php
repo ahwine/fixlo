@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\UserNotificationService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -49,10 +50,20 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
+        UserNotificationService::notifyUser(
+            $user,
+            'Selamat Datang di Fixlo',
+            'Akunmu telah aktif. Simpan panduan servis favorit, rekam jejak pemeriksaan gejala, atau bagikan panduan perbaikan komunitas.',
+            'success',
+            'welcome',
+            route('guides.index', absolute: false),
+            'Jelajahi Panduan'
+        );
+
         $fallback = $this->sanitizeRedirectPath($request->input('redirect_to'))
             ?? route('dashboard', absolute: false);
 
-        return redirect()->intended($fallback);
+        return redirect()->intended($fallback)->with('success', 'Pendaftaran berhasil. Selamat datang di Fixlo, '.$user->name.'!');
     }
 
     private function resolvePublicDrawerHost(Request $request): string

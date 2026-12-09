@@ -410,6 +410,9 @@
                             </span>
                         </a>
 
+                        <!-- Pusat Notifikasi Akun -->
+                        <x-notification-bell variant="light" :unread-count="$authUnreadNotificationsCount ?? 0" />
+
                         <!-- Profil Admin -->
                         <a
                             href="{{ route('profile.edit') }}"
@@ -438,27 +441,6 @@
 
             <!-- Konten Halaman Admin -->
             <main class="flex-1 px-4 sm:px-7 py-3">
-                @if(session('success'))
-                    <div class="mb-6 px-4 py-3 bg-emerald-50 border-l-4 border-emerald-700 border-y border-r border-emerald-300 text-emerald-950 rounded-none text-sm font-semibold">
-                        {{ session('success') }}
-                    </div>
-                @endif
-                @if(session('error'))
-                    <div class="mb-6 px-4 py-3 bg-rose-50 border-l-4 border-rose-700 border-y border-r border-rose-300 text-rose-950 rounded-none text-sm font-semibold">
-                        {{ session('error') }}
-                    </div>
-                @endif
-                @if($errors->any())
-                    <div class="mb-6 px-4 py-3.5 bg-rose-50 border-l-4 border-rose-700 border-y border-r border-rose-300 text-rose-950 rounded-none text-sm">
-                        <p class="font-extrabold mb-1">Periksa kembali isian formulir:</p>
-                        <ul class="list-disc list-inside space-y-0.5 text-xs sm:text-sm">
-                            @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
                 @yield('content')
             </main>
 
@@ -529,5 +511,8 @@
                 class="mt-1 text-[10.5px] font-medium text-[#bac7da] leading-tight"
             ></p>
         </div>
+
+        @include('partials.notification-manager')
+        @include('partials.toast-alerts')
     </body>
 </html>

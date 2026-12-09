@@ -29,7 +29,7 @@
             <button
                 type="button"
                 id="btn-use-location"
-                class="px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 rounded-[3px] bg-[#101a2c] hover:bg-slate-800 text-white text-xs sm:text-[13px] font-extrabold transition-colors self-start"
+                class="px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 rounded-none bg-[#101a2c] hover:bg-slate-800 text-white text-xs sm:text-[13px] font-extrabold transition-colors self-start"
             >
                 <svg class="w-4 h-4 text-[#ffad20]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -51,32 +51,40 @@
                     name="q"
                     value="{{ request('q') }}"
                     placeholder="Kota atau nama pusat servis"
-                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
+                    class="w-full px-3.5 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-none bg-white text-sm text-[#101a2c] placeholder-[#4b5668]"
                 >
             </div>
 
-            <div>
+            <div class="w-full sm:w-auto sm:min-w-[190px]">
                 <label for="sc-brand" class="sr-only">Pilih merek</label>
-                <select id="sc-brand" name="brand" class="pl-3.5 pr-10 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
-                    <option value="">Semua merek</option>
-                    @foreach($brands as $brand)
-                        <option value="{{ $brand->id }}" {{ (string) request('brand') === (string) $brand->id ? 'selected' : '' }}>
-                            {{ $brand->name }}
-                        </option>
-                    @endforeach
-                </select>
+                <x-fixlo-select
+                    id="sc-brand"
+                    name="brand"
+                    placeholder="Semua merek"
+                    label="Merek service center"
+                    size="lg"
+                    :value="request('brand')"
+                    :options="$brands"
+                />
             </div>
 
-            <div>
+            <div class="w-full sm:w-auto sm:min-w-[185px]">
                 <label for="sc-type" class="sr-only">Pilih jenis layanan</label>
-                <select id="sc-type" name="type" class="pl-3.5 pr-10 py-2.5 min-h-[44px] border border-[#cfd6e0] rounded-[3px] bg-white text-sm text-[#101a2c]">
-                    <option value="">Semua jenis</option>
-                    <option value="official" {{ request('type') === 'official' ? 'selected' : '' }}>Resmi (Official)</option>
-                    <option value="authorized" {{ request('type') === 'authorized' ? 'selected' : '' }}>Authorized</option>
-                </select>
+                <x-fixlo-select
+                    id="sc-type"
+                    name="type"
+                    placeholder="Semua jenis"
+                    label="Jenis layanan"
+                    size="lg"
+                    :value="request('type')"
+                    :options="[
+                        'official' => 'Resmi (Official)',
+                        'authorized' => 'Authorized',
+                    ]"
+                />
             </div>
 
-            <button type="submit" class="px-6 py-2.5 min-h-[44px] rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
+            <button type="submit" class="px-6 py-2.5 min-h-[44px] rounded-none bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
                 Cari
             </button>
         </form>
@@ -86,12 +94,12 @@
 <!-- Workspace Lebar 1440px: Daftar Kiri Interaktif + Peta Vektor mapcn Light Mode Kanan -->
 <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-8">
 
-    <div id="geo-status" class="hidden mb-4 rounded-[3px] p-3.5 text-sm font-semibold"></div>
+    <div id="geo-status" class="hidden mb-4 rounded-none p-3.5 text-sm font-semibold"></div>
 
     <div class="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-5 items-start">
 
         <!-- Kolom Kiri: Daftar Service Center (Klik Kartu untuk Pindah Lokasi Peta) -->
-        <div class="border border-[#dfe4ec] rounded-[3px] overflow-y-auto max-h-[420px] lg:h-[580px] lg:max-h-none bg-white divide-y divide-[#dfe4ec]" id="sc-results-list">
+        <div class="border border-[#dfe4ec] rounded-none overflow-y-auto max-h-[420px] lg:h-[580px] lg:max-h-none bg-white divide-y divide-[#dfe4ec]" id="sc-results-list">
             @forelse($centers as $index => $center)
                 @php
                     $distance = $center->getAttribute('distance_km');
@@ -114,17 +122,17 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <div class="flex flex-wrap items-center gap-1.5">
                             @if($center->type === 'official')
-                                <span class="inline-block bg-[#fff3db] border border-[#f2d291] text-[#7c4a00] text-[11px] font-extrabold px-2 py-0.5 rounded-[2px]">Resmi</span>
+                                <span class="inline-block bg-[#fff3db] border border-[#f2d291] text-[#7c4a00] text-[11px] font-extrabold px-2 py-0.5 rounded-none">Resmi</span>
                             @else
-                                <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-[2px]">Authorized</span>
+                                <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-none">Authorized</span>
                             @endif
                             @if($center->brand)
-                                <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-[2px]">{{ $center->brand->name }}</span>
+                                <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-none">{{ $center->brand->name }}</span>
                             @endif
                         </div>
 
                         @if($distance !== null)
-                            <span class="text-xs font-extrabold text-emerald-900 bg-emerald-50 px-2 py-0.5 rounded-[2px] border border-emerald-300">
+                            <span class="text-xs font-extrabold text-emerald-900 bg-emerald-50 px-2 py-0.5 rounded-none border border-emerald-300">
                                 {{ number_format((float) $distance, 1) }} km
                             </span>
                         @endif
@@ -176,7 +184,7 @@
         <!-- Kolom Kanan: Peta Vektor mapcn (Light Mode + Fixlo Custom Controls) -->
         <div
             id="service-center-map-shell"
-            class="relative rounded-[3px] overflow-hidden border border-[#dfe4ec] bg-[#f8fafc] h-[380px] lg:h-[580px]"
+            class="relative rounded-none overflow-hidden border border-[#dfe4ec] bg-[#f8fafc] h-[380px] lg:h-[580px]"
         >
             <div
                 id="service-center-map"
@@ -196,7 +204,7 @@
 
             <!-- Kontrol Peta Kustom mapcn (Light Mode, 44x44px Tap Targets) -->
             <div class="absolute top-3.5 right-3.5 z-20 flex flex-col gap-2">
-                <div class="bg-white/95 border border-[#cfd6e0] rounded-[3px] shadow-sm overflow-hidden flex flex-col divide-y divide-[#e2e7ef]">
+                <div class="bg-white/95 border border-[#cfd6e0] rounded-none shadow-sm overflow-hidden flex flex-col divide-y divide-[#e2e7ef]">
                     <button
                         type="button"
                         id="mapcn-zoom-in"
@@ -232,7 +240,7 @@
                     </button>
                 </div>
 
-                <div class="bg-white/95 border border-[#cfd6e0] rounded-[3px] shadow-sm overflow-hidden flex flex-col divide-y divide-[#e2e7ef]">
+                <div class="bg-white/95 border border-[#cfd6e0] rounded-none shadow-sm overflow-hidden flex flex-col divide-y divide-[#e2e7ef]">
                     <button
                         type="button"
                         id="mapcn-locate-me"
@@ -262,7 +270,7 @@
 
             @if($centers->isNotEmpty())
                 <div class="pointer-events-none absolute bottom-3.5 left-3.5 right-16 z-20 flex">
-                    <div class="inline-flex items-center gap-2 bg-white/95 border border-[#cfd6e0] px-3.5 py-2 rounded-[3px] text-xs font-extrabold text-[#101a2c] shadow-sm max-w-full">
+                    <div class="inline-flex items-center gap-2 bg-white/95 border border-[#cfd6e0] px-3.5 py-2 rounded-none text-xs font-extrabold text-[#101a2c] shadow-sm max-w-full">
                         <span class="w-2 h-2 bg-[#ffad20] border border-[#101a2c] flex-shrink-0" aria-hidden="true"></span>
                         <span id="map-active-note" class="truncate">{{ $centers->first()->name }} · {{ $centers->first()->city }}</span>
                     </div>
