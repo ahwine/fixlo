@@ -38,12 +38,13 @@ const MAPCN_FIXLO_LIGHT_CONFIG = {
         ],
     },
     defaultCenter: [106.845599, -6.2087634], // [lng, lat] Jakarta fallback
-    defaultZoom: 11,
+    defaultZoom: 15,
     emptyZoom: 5,
     focusZoom: 15.5,
+    focusPadding: { top: 64, bottom: 16, left: 0, right: 0 },
     flySpeed: 1.45,
     flyCurve: 1.25,
-    boundsPadding: { top: 64, bottom: 64, left: 56, right: 64 },
+    boundsPadding: { top: 64, bottom: 64, left: 64, right: 64 },
     ricingPalette: {
         background: '#f8fafc',
         water: '#dbe8f6',
@@ -165,11 +166,14 @@ function buildPopupHtml(item) {
 }
 
 function createMarkerElement(item) {
+    const host = document.createElement('div');
+    host.className = 'mapcn-marker-host';
+    host.dataset.markerId = String(item.id);
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mapcn-marker-wrap';
     btn.setAttribute('aria-label', `Fokus lokasi ${item.name} (${item.city})`);
-    btn.dataset.markerId = String(item.id);
 
     const label = document.createElement('span');
     label.className = 'mapcn-marker-label';
@@ -186,7 +190,8 @@ function createMarkerElement(item) {
 
     btn.appendChild(label);
     btn.appendChild(pin);
-    return btn;
+    host.appendChild(btn);
+    return { host, btn };
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -404,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
         entry.el.classList.add('has-popup');
 
         const popup = new Popup({
-            offset: [0, -40],
+            offset: [0, -42],
             closeButton: true,
             closeOnClick: false,
             maxWidth: '300px',
@@ -439,6 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const cameraTarget = {
                 center: [targetLng, targetLat],
                 zoom: MAPCN_FIXLO_LIGHT_CONFIG.focusZoom,
+                padding: MAPCN_FIXLO_LIGHT_CONFIG.focusPadding,
             };
 
             if (prefersReducedMotion()) {
@@ -473,51 +479,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     validMarkers.forEach((item) => {
-        const el = createMarkerElement(item);
+        const { host, btn } = createMarkerElement(item);
         const marker = new Marker({
-            element: el,
+            element: host,
             anchor: 'bottom',
         })
             .setLngLat([Number(item.longitude), Number(item.latitude)])
             .addTo(map);
 
-        el.addEventListener('click', (event) => {
+        btn.addEventListener('click', (event) => {
             event.stopPropagation();
             selectServiceCenter(item.id, { scrollRowIntoView: true });
         });
 
-        markerRegistry.set(Number(item.id), { marker, el, item });
+        markerRegistry.set(Number(item.id), { marker, el: host, btn, item });
     });
 
-    // Initial view: highlight first listed row; if user sorted by nearest or filtered to 1 center, focus closer
-    if (initialActiveId !== null) {
-        const initialEntry = markerRegistry.get(Number(initialActiveId));
+    // Initial view: center directly on the first listed service center so viewpoint starts centered
+    if (initialTarget) {
+        const initialEntry = markerRegistry.get(Number(initialTarget.id));
         setActiveState(
-            initialActiveId,
-            initialEntry ? `${initialEntry.item.name} · ${initialEntry.item.city}` : ''
+            initialTarget.id,
+            `${initialTarget.name} · ${initialTarget.city}`
         );
-    }
-
-    if (!Number.isNaN(userLatVal) && !Number.isNaN(userLngVal) && initialTarget) {
         map.jumpTo({
             center: [Number(initialTarget.longitude), Number(initialTarget.latitude)],
-            zoom: 13.5,
+            zoom: MAPCN_FIXLO_LIGHT_CONFIG.defaultZoom,
+            padding: MAPCN_FIXLO_LIGHT_CONFIG.focusPadding,
         });
-        const nearestEntry = markerRegistry.get(Number(initialTarget.id));
-        if (nearestEntry) {
-            openPopupForEntry(nearestEntry);
+        if (initialEntry) {
+            openPopupForEntry(initialEntry);
         }
-    } else if (validMarkers.length > 1) {
-        fitAllMarkers();
-    } else if (validMarkers.length === 1) {
-        const singleEntry = markerRegistry.get(Number(validMarkers[0].id));
-        if (singleEntry) {
-            openPopupForEntry(singleEntry);
-        }
-        map.jumpTo({
-            center: [Number(validMarkers[0].longitude), Number(validMarkers[0].latitude)],
-            zoom: 14.5,
-        });
     }
 
     // Bind ENTIRE service center list cards + focus buttons so clicking any row flies the map there
