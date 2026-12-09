@@ -32,7 +32,7 @@ class TroubleshootingController extends Controller
     {
         $problems = Problem::orderBy('name')->get();
         $categories = DeviceCategory::orderBy('name')->get();
-        $devices = Device::orderBy('name')->get();
+        $devices = Device::with('category')->orderBy('name')->get();
 
         return view('admin.troubleshoot.create', compact('problems', 'categories', 'devices'));
     }
@@ -60,7 +60,7 @@ class TroubleshootingController extends Controller
         $item = TroubleshootingFlow::with(['questions.options', 'results.guides'])->findOrFail($id);
         $problems = Problem::orderBy('name')->get();
         $categories = DeviceCategory::orderBy('name')->get();
-        $devices = Device::orderBy('name')->get();
+        $devices = Device::with('category')->orderBy('name')->get();
         $guides = RepairGuide::orderBy('title')->get();
 
         return view('admin.troubleshoot.edit', compact('item', 'problems', 'categories', 'devices', 'guides'));
