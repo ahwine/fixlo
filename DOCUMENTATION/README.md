@@ -39,7 +39,6 @@ Admin manages all content, troubleshooting flows, devices, guides, tools, parts,
 12. `TESTING.md` — testing and acceptance strategy
 13. `SEED-DATA.md` — initial seed-data plan
 14. `IMPLEMENTATION-TASKS.md` — implementation roadmap
-15. `AGENTS.md` — AI/vibe-coding rules
 
 ## Out of scope
 
