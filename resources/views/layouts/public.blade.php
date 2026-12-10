@@ -588,9 +588,11 @@
 
                                     <a
                                         href="{{ route('guides.category', $navCat->slug) }}"
-                                        class="block w-full mb-2.5 hover:opacity-95 transition-opacity"
+                                        class="block w-full mb-2.5 p-1 bg-transparent hover:bg-[#101a2c]/[0.08] transition-colors"
                                     >
-                                        <x-mega-category-banner :slug="$navCat->slug" />
+                                        <div class="fixlo-card-media">
+                                            <x-mega-category-banner :slug="$navCat->slug" />
+                                        </div>
                                     </a>
 
                                     <ul class="space-y-0 text-[13px] leading-[1.35]">

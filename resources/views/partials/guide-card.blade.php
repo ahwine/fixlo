@@ -11,26 +11,28 @@
 
 <a
     href="{{ route('repair-guides.show', $guide->slug) }}"
-    class="group flex flex-col justify-between border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] overflow-hidden bg-white transition-colors"
+    class="group fixlo-card-interactive flex flex-col justify-between overflow-hidden"
 >
     <div>
-        <div class="h-[150px] sm:h-[175px] border-b border-[#e8ecf2] bg-[#f1f4f8] flex items-center justify-center overflow-hidden">
-            @if($guideImg)
-                <img src="{{ $guideImg }}" alt="{{ $guide->title }}" width="360" height="175" loading="lazy" class="w-full h-full object-cover">
-            @else
-                <x-schematic-placeholder :slug="$catSlug" label="BELUM ADA FOTO" />
-            @endif
+        <div class="p-2.5 pb-0">
+            <div class="fixlo-card-media h-[150px] sm:h-[175px] border border-[#e8ecf2] flex items-center justify-center">
+                @if($guideImg)
+                    <img src="{{ $guideImg }}" alt="{{ $guide->title }}" width="360" height="175" loading="lazy" class="w-full h-full object-cover">
+                @else
+                    <x-schematic-placeholder :slug="$catSlug" label="BELUM ADA FOTO" />
+                @endif
+            </div>
         </div>
 
         <div class="p-4 sm:p-5">
             <div class="flex flex-wrap items-center gap-1.5">
                 @if($device)
-                    <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-[2px]">
+                    <span class="inline-block bg-white/90 border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-none">
                         {{ $device->name }}
                     </span>
                 @endif
                 @if($guide->is_community)
-                    <span class="inline-block bg-[#fff3db] border border-[#f2d291] text-[#7c4a00] text-[11px] font-extrabold px-2 py-0.5 rounded-[2px]">
+                    <span class="inline-block bg-[#fff3db] border border-[#f2d291] text-[#7c4a00] text-[11px] font-extrabold px-2 py-0.5 rounded-none">
                         Kontribusi Komunitas
                     </span>
                 @endif

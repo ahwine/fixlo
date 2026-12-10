@@ -28,13 +28,15 @@
         <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             @foreach($brands as $brand)
                 @php $brandLogo = \App\Support\MediaStorage::url($brand->logo); @endphp
-                <a href="{{ route('guides.brand', [$category->slug, $brand->slug]) }}" class="group border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] bg-white overflow-hidden flex flex-col justify-between transition-colors">
-                    <div class="h-[125px] sm:h-[140px] border-b border-[#e8ecf2] bg-[#f1f4f8] flex items-center justify-center overflow-hidden">
-                        @if($brandLogo)
-                            <img src="{{ $brandLogo }}" alt="{{ $brand->name }}" width="160" height="80" loading="lazy" class="max-h-20 w-auto object-contain p-4">
-                        @else
-                            <x-schematic-placeholder :slug="$category->slug" :label="strtoupper($brand->name)" />
-                        @endif
+                <a href="{{ route('guides.brand', [$category->slug, $brand->slug]) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
+                    <div class="p-2.5 pb-0">
+                        <div class="fixlo-card-media h-[125px] sm:h-[140px] border border-[#e8ecf2] flex items-center justify-center">
+                            @if($brandLogo)
+                                <img src="{{ $brandLogo }}" alt="{{ $brand->name }}" width="160" height="80" loading="lazy" class="max-h-20 w-auto object-contain p-4">
+                            @else
+                                <x-schematic-placeholder :slug="$category->slug" :label="strtoupper($brand->name)" />
+                            @endif
+                        </div>
                     </div>
                     <div class="p-4">
                         <h2 class="text-base sm:text-[17px] font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">
@@ -63,8 +65,8 @@
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 @foreach($popularDevices as $device)
-                    <a href="{{ route('guides.model', [$category->slug, $device->brand->slug, $device->slug]) }}" class="border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] p-4 bg-white transition-colors group">
-                        <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-[2px]">
+                    <a href="{{ route('guides.model', [$category->slug, $device->brand->slug, $device->slug]) }}" class="fixlo-card-interactive p-4 group">
+                        <span class="inline-block bg-white/90 border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-none">
                             {{ $device->brand->name }}
                         </span>
                         <h3 class="mt-2 text-sm sm:text-base font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">

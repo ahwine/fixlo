@@ -39,14 +39,16 @@
                     $score = $device->overallRepairabilityScore();
                     $imgUrl = \App\Support\MediaStorage::url($device->image);
                 @endphp
-                <a href="{{ route('guides.model', [$category->slug, $brand->slug, $device->slug]) }}" class="group border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] bg-white overflow-hidden flex flex-col justify-between transition-colors">
+                <a href="{{ route('guides.model', [$category->slug, $brand->slug, $device->slug]) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="h-[140px] sm:h-[155px] border-b border-[#e8ecf2] bg-[#f1f4f8] flex items-center justify-center overflow-hidden">
-                            @if($imgUrl)
-                                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="160" loading="lazy" class="w-full h-full object-cover">
-                            @else
-                                <x-schematic-placeholder :slug="$category->slug" label="BELUM ADA FOTO" />
-                            @endif
+                        <div class="p-2.5 pb-0">
+                            <div class="fixlo-card-media h-[140px] sm:h-[155px] border border-[#e8ecf2] flex items-center justify-center">
+                                @if($imgUrl)
+                                    <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="160" loading="lazy" class="w-full h-full object-cover">
+                                @else
+                                    <x-schematic-placeholder :slug="$category->slug" label="BELUM ADA FOTO" />
+                                @endif
+                            </div>
                         </div>
                         <div class="p-4">
                             <h2 class="text-base sm:text-[17px] font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">

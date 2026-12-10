@@ -103,9 +103,11 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             @foreach($categories as $category)
                 @php $guideCount = (int) ($publishedGuideCounts[$category->id] ?? 0); @endphp
-                <a href="{{ route('guides.category', $category->slug) }}" class="group border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] bg-white overflow-hidden flex flex-col justify-between transition-colors">
-                    <div class="h-[125px] sm:h-[135px] border-b border-[#e8ecf2]">
-                        <x-schematic-placeholder :slug="$category->slug" label="SKEMATIK" />
+                <a href="{{ route('guides.category', $category->slug) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
+                    <div class="p-2.5 pb-0">
+                        <div class="fixlo-card-media h-[120px] sm:h-[130px] border border-[#e8ecf2]">
+                            <x-schematic-placeholder :slug="$category->slug" label="SKEMATIK" />
+                        </div>
                     </div>
                     <div class="p-3.5">
                         <h3 class="text-[15px] font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">
@@ -212,17 +214,19 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             @foreach($essentials as $tool)
                 @php $toolImg = \App\Support\MediaStorage::url($tool->image); @endphp
-                <article class="border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] bg-white flex flex-col justify-between transition-colors">
+                <a href="{{ route('essentials.show', $tool->slug) }}" class="group fixlo-card-interactive flex flex-col justify-between overflow-hidden">
                     <div>
-                        <div class="h-[130px] bg-[#f1f4f8] border-b border-[#e8ecf2] flex items-center justify-center overflow-hidden p-3">
-                            @if($toolImg)
-                                <img src="{{ $toolImg }}" alt="{{ $tool->name }}" width="220" height="120" loading="lazy" class="w-full h-full object-contain">
-                            @else
-                                <x-tool-illustration :slug="$tool->slug" class="w-full h-28" />
-                            @endif
+                        <div class="p-2.5 pb-0">
+                            <div class="fixlo-card-media h-[126px] bg-white border border-[#e8ecf2] flex items-center justify-center p-3">
+                                @if($toolImg)
+                                    <img src="{{ $toolImg }}" alt="{{ $tool->name }}" width="220" height="120" loading="lazy" class="w-full h-full object-contain">
+                                @else
+                                    <x-tool-illustration :slug="$tool->slug" class="w-full h-28" />
+                                @endif
+                            </div>
                         </div>
                         <div class="p-4">
-                            <h3 class="text-[15px] font-extrabold text-[#101a2c]">
+                            <h3 class="text-[15px] font-extrabold text-[#101a2c] group-hover:text-[#245cd7] transition-colors">
                                 {{ $tool->name }}
                             </h3>
                             <p class="mt-1.5 text-[13px] text-[#4b5668] line-clamp-2 leading-relaxed">
@@ -231,11 +235,11 @@
                         </div>
                     </div>
                     <div class="px-4 pb-3.5 pt-2.5 border-t border-[#e8ecf2]">
-                        <a href="{{ route('essentials.show', $tool->slug) }}" class="text-xs font-extrabold text-[#245cd7] hover:underline">
+                        <span class="text-xs font-extrabold text-[#245cd7] group-hover:underline">
                             Lihat panduan terkait ({{ $tool->guides_count }})
-                        </a>
+                        </span>
                     </div>
-                </article>
+                </a>
             @endforeach
         </div>
     </div>

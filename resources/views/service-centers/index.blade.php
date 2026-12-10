@@ -117,7 +117,7 @@
                     data-has-coords="{{ $hasCoords ? '1' : '0' }}"
                     data-lat="{{ $center->latitude }}"
                     data-lng="{{ $center->longitude }}"
-                    class="js-result-row p-5 border-l-[3px] transition-colors {{ $hasCoords ? 'cursor-pointer' : '' }} {{ $index === 0 ? 'bg-[#fff8eb] border-l-[#ffad20]' : 'border-l-transparent hover:bg-[#f8fafc]' }}"
+                    class="js-result-row p-5 border-l-[3px] transition-colors {{ $hasCoords ? 'cursor-pointer' : '' }} {{ $index === 0 ? 'bg-[#101a2c]/[0.09] border-l-[#ffad20]' : 'border-l-transparent hover:bg-[#101a2c]/[0.07]' }}"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <div class="flex flex-wrap items-center gap-1.5">

@@ -45,6 +45,50 @@
     }
 }
 
+@layer components {
+    .fixlo-card-interactive {
+        background-color: #ffffff;
+        border: 1px solid #dfe4ec;
+        border-radius: 0;
+        transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .fixlo-card-interactive:hover {
+        background-color: rgba(16, 26, 44, 0.085);
+        border-color: rgba(16, 26, 44, 0.16);
+    }
+
+    .fixlo-card-interactive:active,
+    .fixlo-card-interactive[aria-selected="true"],
+    .fixlo-card-interactive[aria-pressed="true"],
+    .fixlo-card-interactive.is-selected {
+        background-color: rgba(16, 26, 44, 0.125);
+        border-color: rgba(16, 26, 44, 0.22);
+    }
+
+    label.fixlo-card-interactive:has(input:checked) {
+        background-color: rgba(16, 26, 44, 0.105);
+        border-color: rgba(16, 26, 44, 0.22);
+    }
+
+    label.fixlo-card-interactive:has(input:checked):hover {
+        background-color: rgba(16, 26, 44, 0.14);
+    }
+
+    .fixlo-card-media {
+        position: relative;
+        isolation: isolate;
+        background-color: #f1f4f8;
+        overflow: hidden;
+    }
+
+    .fixlo-card-media img,
+    .fixlo-card-media svg {
+        opacity: 1 !important;
+        filter: none !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
