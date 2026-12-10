@@ -36,9 +36,9 @@
                     $score = $device->overallRepairabilityScore();
                     $imgUrl = \App\Support\MediaStorage::url($device->image);
                 @endphp
-                <a href="{{ route('devices.show', $device->slug) }}" class="bg-white p-5 rounded-[3px] border border-slate-200 hover:border-blue-500 transition-colors flex flex-col justify-between group">
+                <a href="{{ route('devices.show', $device->slug) }}" class="fixlo-card-interactive p-5 flex flex-col justify-between group">
                     <div>
-                        <div class="aspect-video bg-slate-100 rounded-[3px] mb-4 overflow-hidden flex items-center justify-center border border-slate-200/70">
+                        <div class="fixlo-card-media aspect-video mb-4 flex items-center justify-center border border-[#e8ecf2]">
                             @if($imgUrl)
                                 <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="180" loading="lazy" class="w-full h-full object-cover">
                             @else

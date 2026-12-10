@@ -25,17 +25,19 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         @forelse($tools as $tool)
             @php $toolImg = \App\Support\MediaStorage::url($tool->image); @endphp
-            <article class="border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] bg-white flex flex-col justify-between transition-colors">
+            <a href="{{ route('essentials.show', $tool->slug) }}" class="group fixlo-card-interactive flex flex-col justify-between overflow-hidden">
                 <div>
-                    <div class="h-[135px] bg-[#f1f4f8] border-b border-[#e8ecf2] flex items-center justify-center overflow-hidden p-3">
-                        @if($toolImg)
-                            <img src="{{ $toolImg }}" alt="{{ $tool->name }}" width="220" height="120" loading="lazy" class="w-full h-full object-contain">
-                        @else
-                            <x-tool-illustration :slug="$tool->slug" class="w-full h-28" />
-                        @endif
+                    <div class="p-2.5 pb-0">
+                        <div class="fixlo-card-media h-[135px] bg-white border border-[#e8ecf2] flex items-center justify-center p-3">
+                            @if($toolImg)
+                                <img src="{{ $toolImg }}" alt="{{ $tool->name }}" width="220" height="120" loading="lazy" class="w-full h-full object-contain">
+                            @else
+                                <x-tool-illustration :slug="$tool->slug" class="w-full h-28" />
+                            @endif
+                        </div>
                     </div>
                     <div class="p-4">
-                        <h2 class="text-base font-extrabold text-[#101a2c]">
+                        <h2 class="text-base font-extrabold text-[#101a2c] group-hover:text-[#245cd7] transition-colors">
                             {{ $tool->name }}
                         </h2>
                         <p class="mt-1.5 text-[13px] text-[#4b5668] leading-relaxed">
@@ -45,11 +47,11 @@
                 </div>
 
                 <div class="px-4 py-3 border-t border-[#e8ecf2]">
-                    <a href="{{ route('essentials.show', $tool->slug) }}" class="text-xs sm:text-[13px] font-extrabold text-[#245cd7] hover:underline">
+                    <span class="text-xs sm:text-[13px] font-extrabold text-[#245cd7] group-hover:underline">
                         Lihat panduan terkait ({{ $tool->guides_count }})
-                    </a>
+                    </span>
                 </div>
-            </article>
+            </a>
         @empty
             <div class="col-span-full border border-[#dfe4ec] rounded-[3px] p-10 text-center text-sm text-[#4b5668]">
                 Belum ada daftar peralatan servis terdaftar.

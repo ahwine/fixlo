@@ -64,7 +64,7 @@
 <!-- Baris 1: 4 Kartu Metrik Utama (Dilengkapi Hover Data Popover) -->
 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
     <!-- Kartu 1: Model Perangkat -->
-    <div class="bg-white border border-[#d8dee8] hover:border-[#11161d] rounded-none shadow-sm flex flex-col justify-between transition-colors">
+    <div class="fixlo-card-interactive shadow-sm flex flex-col justify-between">
         <div class="p-4 flex items-start justify-between gap-3">
             <div>
                 <p class="text-xs font-bold uppercase tracking-[0.9px] text-[#526075]">Model Perangkat</p>
@@ -92,7 +92,7 @@
     </div>
 
     <!-- Kartu 2: Panduan Servis -->
-    <div class="bg-white border border-[#d8dee8] hover:border-[#11161d] rounded-none shadow-sm flex flex-col justify-between transition-colors">
+    <div class="fixlo-card-interactive shadow-sm flex flex-col justify-between">
         <div class="p-4 flex items-start justify-between gap-3">
             <div>
                 <p class="text-xs font-bold uppercase tracking-[0.9px] text-[#526075]">Panduan Servis</p>
@@ -119,7 +119,7 @@
     </div>
 
     <!-- Kartu 3: Antrean Moderasi Komunitas -->
-    <div class="bg-white border border-[#d8dee8] hover:border-[#11161d] rounded-none shadow-sm flex flex-col justify-between transition-colors">
+    <div class="fixlo-card-interactive shadow-sm flex flex-col justify-between">
         <div class="p-4 flex items-start justify-between gap-3">
             <div>
                 <p class="text-xs font-bold uppercase tracking-[0.9px] text-[#526075]">Antrean Moderasi</p>
@@ -146,7 +146,7 @@
     </div>
 
     <!-- Kartu 4: Jaringan Servis & Diagnosa -->
-    <div class="bg-white border border-[#d8dee8] hover:border-[#11161d] rounded-none shadow-sm flex flex-col justify-between transition-colors">
+    <div class="fixlo-card-interactive shadow-sm flex flex-col justify-between">
         <div class="p-4 flex items-start justify-between gap-3">
             <div>
                 <p class="text-xs font-bold uppercase tracking-[0.9px] text-[#526075]">Service Center Resmi</p>
@@ -353,7 +353,7 @@
                         data-tip-text="Prosedur: {{ $diff['count'] }} ({{ $diffPct }}%)"
                         data-tip-sub="{{ $diff['avg_min'] > 0 ? 'Rata-rata pengerjaan: '.$diff['avg_min'].' menit' : 'Belum ada data durasi' }}"
                         data-tip-pos="top"
-                        class="px-2.5 py-1.5 bg-[#f8fafc] hover:bg-[#eef1f6] border border-[#dfe4ec] hover:border-[#11161d] rounded-none cursor-help transition-colors"
+                        class="fixlo-card-interactive px-2.5 py-1.5 cursor-help"
                     >
                         <div class="flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-none" style="background-color: {{ $diff['hex'] }};" aria-hidden="true"></span>

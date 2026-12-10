@@ -158,9 +158,9 @@
                 @csrf
                 <div class="max-h-56 overflow-y-auto space-y-2 pr-1">
                     @foreach($tools as $tool)
-                        <label class="flex items-center gap-2.5 text-sm text-slate-800">
-                            <input type="checkbox" name="tool_ids[]" value="{{ $tool->id }}" {{ $guide->tools->contains($tool->id) ? 'checked' : '' }} class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d]">
-                            <span>{{ $tool->name }}</span>
+                        <label class="fixlo-card-interactive flex items-center gap-2.5 p-2.5 text-sm text-[#101a2c]">
+                            <input type="checkbox" name="tool_ids[]" value="{{ $tool->id }}" {{ $guide->tools->contains($tool->id) ? 'checked' : '' }} class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d] h-4 w-4">
+                            <span class="font-semibold">{{ $tool->name }}</span>
                         </label>
                     @endforeach
                 </div>
@@ -174,9 +174,9 @@
                 @csrf
                 <div class="max-h-56 overflow-y-auto space-y-2 pr-1">
                     @foreach($parts as $part)
-                        <label class="flex items-center gap-2.5 text-sm text-slate-800">
-                            <input type="checkbox" name="part_ids[]" value="{{ $part->id }}" {{ $guide->parts->contains($part->id) ? 'checked' : '' }} class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d]">
-                            <span>{{ $part->name }}</span>
+                        <label class="fixlo-card-interactive flex items-center gap-2.5 p-2.5 text-sm text-[#101a2c]">
+                            <input type="checkbox" name="part_ids[]" value="{{ $part->id }}" {{ $guide->parts->contains($part->id) ? 'checked' : '' }} class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d] h-4 w-4">
+                            <span class="font-semibold">{{ $part->name }}</span>
                         </label>
                     @endforeach
                 </div>

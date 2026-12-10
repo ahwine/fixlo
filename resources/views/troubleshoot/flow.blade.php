@@ -67,7 +67,7 @@
                             type="submit"
                             name="option_id"
                             value="{{ $opt->id }}"
-                            class="block w-full text-left bg-white hover:bg-[#fff8eb] border border-[#cfd6e0] hover:border-[#101a2c] rounded-none p-4 min-h-[52px] text-sm sm:text-[15px] font-bold text-[#101a2c] transition-colors"
+                            class="fixlo-card-interactive block w-full text-left p-4 min-h-[52px] text-sm sm:text-[15px] font-bold text-[#101a2c]"
                         >
                             {{ $opt->label }}
                         </button>

@@ -109,7 +109,7 @@
             @csrf
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 @foreach($problems as $prob)
-                    <label class="flex items-center gap-2.5 p-3 bg-[#f8fafc] border border-[#dfe4ec] hover:border-[#11161d] rounded-none text-sm transition-colors">
+                    <label class="fixlo-card-interactive flex items-center gap-2.5 p-3 text-sm">
                         <input type="checkbox" name="problem_ids[]" value="{{ $prob->id }}" {{ $item->problems->contains($prob->id) ? 'checked' : '' }} class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d] h-4 w-4">
                         <span class="font-semibold text-[#101a2c]">{{ $prob->name }}</span>
                     </label>

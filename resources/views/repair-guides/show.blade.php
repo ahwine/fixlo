@@ -160,7 +160,7 @@
                     </h2>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         @foreach($relatedGuides as $rg)
-                            <a href="{{ route('repair-guides.show', $rg->slug) }}" class="border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] p-4 bg-white transition-colors group">
+                            <a href="{{ route('repair-guides.show', $rg->slug) }}" class="fixlo-card-interactive p-4 group">
                                 <h3 class="text-sm font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">{{ $rg->title }}</h3>
                                 <p class="text-xs text-[#4b5668] mt-1">{{ $rg->estimated_minutes ?? 30 }} menit</p>
                             </a>

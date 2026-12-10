@@ -53,8 +53,8 @@
                                     ? route('guides.model', [$device->category->slug, $device->brand->slug, $device->slug])
                                     : route('devices.show', $device->slug);
                             @endphp
-                            <a href="{{ $deviceUrl }}" class="border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] p-4 bg-white block group transition-colors">
-                                <span class="inline-block bg-[#f1f4f8] border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-[2px]">
+                            <a href="{{ $deviceUrl }}" class="fixlo-card-interactive p-4 block group">
+                                <span class="inline-block bg-white/90 border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-none">
                                     {{ $device->brand?->name ?? 'Perangkat' }}
                                 </span>
                                 <h3 class="mt-2 font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">{{ $device->name }}</h3>

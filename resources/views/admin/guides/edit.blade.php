@@ -168,7 +168,7 @@
                 @csrf
                 <div class="max-h-56 overflow-y-auto space-y-2 pr-1">
                     @foreach($tools as $tool)
-                        <label class="flex items-center gap-2.5 p-2.5 bg-[#f8fafc] border border-[#dfe4ec] hover:border-[#11161d] rounded-none text-sm text-[#101a2c] transition-colors">
+                        <label class="fixlo-card-interactive flex items-center gap-2.5 p-2.5 text-sm text-[#101a2c]">
                             <input type="checkbox" name="tool_ids[]" value="{{ $tool->id }}" {{ $item->tools->contains($tool->id) ? 'checked' : '' }} class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d] h-4 w-4">
                             <span class="font-semibold">{{ $tool->name }}</span>
                         </label>
@@ -189,7 +189,7 @@
                 @csrf
                 <div class="max-h-56 overflow-y-auto space-y-2 pr-1">
                     @foreach($parts as $part)
-                        <label class="flex items-center gap-2.5 p-2.5 bg-[#f8fafc] border border-[#dfe4ec] hover:border-[#11161d] rounded-none text-sm text-[#101a2c] transition-colors">
+                        <label class="fixlo-card-interactive flex items-center gap-2.5 p-2.5 text-sm text-[#101a2c]">
                             <input type="checkbox" name="part_ids[]" value="{{ $part->id }}" {{ $item->parts->contains($part->id) ? 'checked' : '' }} class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d] h-4 w-4">
                             <span class="font-semibold">{{ $part->name }}</span>
                         </label>

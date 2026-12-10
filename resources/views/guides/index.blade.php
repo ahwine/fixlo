@@ -32,9 +32,11 @@
     <section class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         @forelse($categories as $category)
             @php $guideTotal = (int) ($publishedGuideCounts[$category->id] ?? 0); @endphp
-            <a href="{{ route('guides.category', $category->slug) }}" class="group border border-[#dfe4ec] hover:border-[#101a2c] rounded-[3px] bg-white overflow-hidden flex flex-col justify-between transition-colors">
-                <div class="h-[130px] sm:h-[155px] border-b border-[#e8ecf2]">
-                    <x-schematic-placeholder :slug="$category->slug" label="SKEMATIK" />
+            <a href="{{ route('guides.category', $category->slug) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
+                <div class="p-2.5 pb-0">
+                    <div class="fixlo-card-media h-[130px] sm:h-[155px] border border-[#e8ecf2]">
+                        <x-schematic-placeholder :slug="$category->slug" label="SKEMATIK" />
+                    </div>
                 </div>
                 <div class="p-4">
                     <h2 class="text-base sm:text-[17px] font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">

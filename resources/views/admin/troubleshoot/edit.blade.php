@@ -183,7 +183,7 @@
                 <p class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Tautkan Panduan Servis (Opsional)</p>
                 <div class="mt-1.5 max-h-36 overflow-y-auto border border-[#cfd6e0] bg-[#f8fafc] p-2.5 space-y-1.5 rounded-none">
                     @forelse($guides as $guide)
-                        <label class="flex items-center gap-2.5 px-2.5 py-1.5 bg-white border border-[#dfe4ec] hover:border-[#11161d] rounded-none text-xs sm:text-sm transition-colors">
+                        <label class="fixlo-card-interactive flex items-center gap-2.5 px-2.5 py-1.5 text-xs sm:text-sm">
                             <input type="checkbox" name="guide_ids[]" value="{{ $guide->id }}" class="rounded-none border-[#94a3b8] text-[#11161d] focus:ring-[#11161d] h-4 w-4">
                             <span class="font-semibold text-[#101a2c]">{{ $guide->title }}</span>
                         </label>

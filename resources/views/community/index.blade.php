@@ -40,10 +40,12 @@
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
         <!-- Kartu 1: Aktif -->
-        <article class="border border-[#dfe4ec] rounded-[3px] bg-white flex flex-col justify-between overflow-hidden">
+        <article class="fixlo-card-interactive flex flex-col justify-between overflow-hidden">
             <div>
-                <div class="h-[145px] border-b border-[#e8ecf2]">
-                    <x-schematic-placeholder slug="community-write" label="AKTIF" />
+                <div class="p-2.5 pb-0">
+                    <div class="fixlo-card-media h-[145px] border border-[#e8ecf2]">
+                        <x-schematic-placeholder slug="community-write" label="AKTIF" />
+                    </div>
                 </div>
                 <div class="p-5 space-y-2">
                     <h2 class="text-base font-extrabold text-[#101a2c]">
@@ -62,10 +64,12 @@
         </article>
 
         <!-- Kartu 2: Aktif -->
-        <article class="border border-[#dfe4ec] rounded-[3px] bg-white flex flex-col justify-between overflow-hidden">
+        <article class="fixlo-card-interactive flex flex-col justify-between overflow-hidden">
             <div>
-                <div class="h-[145px] border-b border-[#e8ecf2]">
-                    <x-schematic-placeholder slug="community-learn" label="AKTIF" />
+                <div class="p-2.5 pb-0">
+                    <div class="fixlo-card-media h-[145px] border border-[#e8ecf2]">
+                        <x-schematic-placeholder slug="community-learn" label="AKTIF" />
+                    </div>
                 </div>
                 <div class="p-5 space-y-2">
                     <h2 class="text-base font-extrabold text-[#101a2c]">
@@ -84,10 +88,12 @@
         </article>
 
         <!-- Kartu 3: Kosong Jujur / Segera Hadir -->
-        <article class="border border-[#dfe4ec] rounded-[3px] bg-[#fafbfc] flex flex-col justify-between overflow-hidden">
+        <article class="border border-[#dfe4ec] rounded-none bg-[#fafbfc] flex flex-col justify-between overflow-hidden">
             <div>
-                <div class="h-[145px] border-b border-[#e8ecf2]">
-                    <x-schematic-placeholder slug="community-qa" label="SEGERA HADIR" />
+                <div class="p-2.5 pb-0">
+                    <div class="fixlo-card-media h-[145px] border border-[#e8ecf2]">
+                        <x-schematic-placeholder slug="community-qa" label="SEGERA HADIR" />
+                    </div>
                 </div>
                 <div class="p-5 space-y-2">
                     <h2 class="text-base font-extrabold text-[#101a2c]">
@@ -106,10 +112,12 @@
         </article>
 
         <!-- Kartu 4: Kosong Jujur / Segera Hadir -->
-        <article class="border border-[#dfe4ec] rounded-[3px] bg-[#fafbfc] flex flex-col justify-between overflow-hidden">
+        <article class="border border-[#dfe4ec] rounded-none bg-[#fafbfc] flex flex-col justify-between overflow-hidden">
             <div>
-                <div class="h-[145px] border-b border-[#e8ecf2]">
-                    <x-schematic-placeholder slug="community-event" label="SEGERA HADIR" />
+                <div class="p-2.5 pb-0">
+                    <div class="fixlo-card-media h-[145px] border border-[#e8ecf2]">
+                        <x-schematic-placeholder slug="community-event" label="SEGERA HADIR" />
+                    </div>
                 </div>
                 <div class="p-5 space-y-2">
                     <h2 class="text-base font-extrabold text-[#101a2c]">
