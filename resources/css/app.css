@@ -54,25 +54,25 @@
     }
 
     .fixlo-card-interactive:hover {
-        background-color: rgba(16, 26, 44, 0.085);
-        border-color: rgba(16, 26, 44, 0.16);
+        background-color: rgba(16, 26, 44, 0.045);
+        border-color: rgba(16, 26, 44, 0.12);
     }
 
     .fixlo-card-interactive:active,
     .fixlo-card-interactive[aria-selected="true"],
     .fixlo-card-interactive[aria-pressed="true"],
     .fixlo-card-interactive.is-selected {
-        background-color: rgba(16, 26, 44, 0.125);
-        border-color: rgba(16, 26, 44, 0.22);
+        background-color: rgba(16, 26, 44, 0.075);
+        border-color: rgba(16, 26, 44, 0.16);
     }
 
     label.fixlo-card-interactive:has(input:checked) {
-        background-color: rgba(16, 26, 44, 0.105);
-        border-color: rgba(16, 26, 44, 0.22);
+        background-color: rgba(16, 26, 44, 0.06);
+        border-color: rgba(16, 26, 44, 0.16);
     }
 
     label.fixlo-card-interactive:has(input:checked):hover {
-        background-color: rgba(16, 26, 44, 0.14);
+        background-color: rgba(16, 26, 44, 0.085);
     }
 
     .fixlo-card-media {

@@ -54,7 +54,7 @@
     <div class="border border-[#dfe4ec] rounded-none divide-y divide-[#dfe4ec] bg-white">
         @forelse($flows as $flow)
             @php $catSlug = $flow->deviceCategory?->slug ?? $flow->device?->category?->slug ?? 'handphone'; @endphp
-            <div class="p-4 sm:p-5 flex items-center gap-4 hover:bg-[#101a2c]/[0.06] transition-colors">
+            <div class="p-4 sm:p-5 flex items-center gap-4 hover:bg-[#101a2c]/[0.04] transition-colors">
                 <div class="hidden sm:grid w-[50px] h-[50px] rounded-none border border-[#dfe4ec] bg-[#f4f6f9] place-items-center text-[#101a2c] flex-shrink-0">
                     <x-gadget-icon :slug="$catSlug" class="w-6 h-6" />
                 </div>

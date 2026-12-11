@@ -387,10 +387,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function setActiveState(id, labelText) {
         document.querySelectorAll('.js-result-row').forEach((row) => {
             const isSelected = Number(row.getAttribute('data-center-id')) === Number(id);
-            row.classList.toggle('bg-[#101a2c]/[0.09]', isSelected);
+            row.classList.toggle('bg-[#101a2c]/[0.06]', isSelected);
             row.classList.toggle('border-l-[#ffad20]', isSelected);
             row.classList.toggle('border-l-transparent', !isSelected);
-            row.classList.toggle('hover:bg-[#101a2c]/[0.07]', !isSelected);
+            row.classList.toggle('hover:bg-[#101a2c]/[0.04]', !isSelected);
 
             const focusBtn = row.querySelector('.js-focus-marker');
             if (focusBtn) {
