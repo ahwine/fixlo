@@ -59,9 +59,9 @@
                     >
                         <div>
                             <div class="p-2.5 pb-0">
-                                <div class="fixlo-card-media h-[152px] sm:h-[168px] bg-white border border-[#e8ecf2] flex items-center justify-center">
+                                <div class="fixlo-card-media h-[186px] sm:h-[208px] bg-white border border-[#e8ecf2] flex items-center justify-center">
                                     @if($sampleImg)
-                                        <img src="{{ $sampleImg }}" alt="{{ $group['name'] }}" width="320" height="240" loading="lazy" class="w-full h-full object-contain p-2.5 bg-white">
+                                        <img src="{{ $sampleImg }}" alt="{{ $group['name'] }}" width="360" height="270" loading="lazy" class="w-full h-full object-contain p-1.5 bg-white">
                                     @else
                                         <x-device-svg-illustration :category="$category->slug" :brand="$brand->slug" />
                                     @endif
@@ -98,9 +98,9 @@
                 <a href="{{ route('guides.model', [$category->slug, $brand->slug, $device->slug]) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="p-2.5 pb-0">
-                            <div class="fixlo-card-media h-[152px] sm:h-[168px] bg-white border border-[#e8ecf2] flex items-center justify-center">
+                            <div class="fixlo-card-media h-[186px] sm:h-[208px] bg-white border border-[#e8ecf2] flex items-center justify-center">
                                 @if($imgUrl)
-                                    <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="240" loading="lazy" class="w-full h-full object-contain p-2.5 bg-white">
+                                    <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="360" height="270" loading="lazy" class="w-full h-full object-contain p-1.5 bg-white">
                                 @else
                                     <x-device-svg-illustration :category="$category->slug" :brand="$brand->slug" />
                                 @endif

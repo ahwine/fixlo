@@ -40,7 +40,7 @@
                     <div>
                         <div class="fixlo-card-media aspect-[4/3] mb-4 bg-white flex items-center justify-center border border-[#e8ecf2]">
                             @if($imgUrl)
-                                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="240" loading="lazy" class="w-full h-full object-contain p-2 bg-white">
+                                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="360" height="270" loading="lazy" class="w-full h-full object-contain p-1.5 bg-white">
                             @else
                                 <x-device-svg-illustration :category="$category->slug" :brand="$device->brand?->slug" />
                             @endif

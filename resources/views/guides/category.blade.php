@@ -68,9 +68,9 @@
                     @php $popImg = \App\Support\MediaStorage::url($device->image); @endphp
                     <a href="{{ route('guides.model', [$category->slug, $device->brand->slug, $device->slug]) }}" class="fixlo-card-interactive overflow-hidden flex flex-col justify-between group">
                         <div class="p-2.5 pb-0">
-                            <div class="fixlo-card-media h-[128px] bg-white border border-[#e8ecf2] flex items-center justify-center">
+                            <div class="fixlo-card-media h-[184px] sm:h-[204px] bg-white border border-[#e8ecf2] flex items-center justify-center">
                                 @if($popImg)
-                                    <img src="{{ $popImg }}" alt="{{ $device->name }}" width="260" height="195" loading="lazy" class="w-full h-full object-contain p-2 bg-white">
+                                    <img src="{{ $popImg }}" alt="{{ $device->name }}" width="320" height="240" loading="lazy" class="w-full h-full object-contain p-1.5 bg-white">
                                 @else
                                     <x-device-svg-illustration :category="$category->slug" :brand="$device->brand->slug" />
                                 @endif

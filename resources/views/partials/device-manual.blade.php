@@ -70,11 +70,11 @@
 
     <!-- Panel Atas Model Asimetris 5:7 (Sudut Tegas Mikro 3px) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div class="lg:col-span-5 min-h-[210px] sm:min-h-[240px] border border-[#dfe4ec] rounded-none bg-white flex items-center justify-center overflow-hidden">
+        <div class="lg:col-span-5 min-h-[240px] sm:min-h-[280px] border border-[#dfe4ec] rounded-none bg-white flex items-center justify-center overflow-hidden">
             @if($imgUrl)
-                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="420" height="240" fetchpriority="high" class="w-full h-full object-contain p-4 bg-white">
+                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="480" height="360" fetchpriority="high" class="w-full h-full max-h-[285px] object-contain p-2.5 bg-white">
             @else
-                <x-device-svg-illustration :category="$catSlug" :brand="$brand?->slug" class="w-full h-48" />
+                <x-device-svg-illustration :category="$catSlug" :brand="$brand?->slug" class="w-full h-52" />
             @endif
         </div>
 
