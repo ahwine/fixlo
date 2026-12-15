@@ -30,11 +30,11 @@
                 @php $brandLogo = \App\Support\MediaStorage::url($brand->logo); @endphp
                 <a href="{{ route('guides.brand', [$category->slug, $brand->slug]) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
                     <div class="p-2.5 pb-0">
-                        <div class="fixlo-card-media h-[125px] sm:h-[140px] border border-[#e8ecf2] flex items-center justify-center">
+                        <div class="fixlo-card-media h-[135px] sm:h-[152px] bg-white border border-[#e8ecf2] flex items-center justify-center p-2">
                             @if($brandLogo)
                                 <img src="{{ $brandLogo }}" alt="{{ $brand->name }}" width="160" height="80" loading="lazy" class="max-h-20 w-auto object-contain p-4">
                             @else
-                                <x-schematic-placeholder :slug="$category->slug" :label="strtoupper($brand->name)" />
+                                <x-device-svg-illustration :category="$category->slug" :brand="$brand->slug" />
                             @endif
                         </div>
                     </div>
@@ -65,16 +65,28 @@
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 @foreach($popularDevices as $device)
-                    <a href="{{ route('guides.model', [$category->slug, $device->brand->slug, $device->slug]) }}" class="fixlo-card-interactive p-4 group">
-                        <span class="inline-block bg-white/90 border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-none">
-                            {{ $device->brand->name }}
-                        </span>
-                        <h3 class="mt-2 text-sm sm:text-base font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">
-                            {{ $device->name }}
-                        </h3>
-                        <p class="mt-1 text-xs text-[#4b5668] font-medium">
-                            {{ $device->repair_guides_count }} panduan tersedia
-                        </p>
+                    @php $popImg = \App\Support\MediaStorage::url($device->image); @endphp
+                    <a href="{{ route('guides.model', [$category->slug, $device->brand->slug, $device->slug]) }}" class="fixlo-card-interactive overflow-hidden flex flex-col justify-between group">
+                        <div class="p-2.5 pb-0">
+                            <div class="fixlo-card-media h-[128px] bg-white border border-[#e8ecf2] flex items-center justify-center">
+                                @if($popImg)
+                                    <img src="{{ $popImg }}" alt="{{ $device->name }}" width="260" height="195" loading="lazy" class="w-full h-full object-contain p-2 bg-white">
+                                @else
+                                    <x-device-svg-illustration :category="$category->slug" :brand="$device->brand->slug" />
+                                @endif
+                            </div>
+                        </div>
+                        <div class="p-3.5">
+                            <span class="inline-block bg-white/90 border border-[#dfe4ec] text-[#3e4a5c] text-[11px] font-extrabold px-2 py-0.5 rounded-none">
+                                {{ $device->brand->name }}
+                            </span>
+                            <h3 class="mt-2 text-sm sm:text-base font-extrabold text-[#101a2c] group-hover:text-[#245cd7]">
+                                {{ $device->name }}
+                            </h3>
+                            <p class="mt-1 text-xs text-[#4b5668] font-medium">
+                                {{ $device->repair_guides_count }} panduan tersedia
+                            </p>
+                        </div>
                     </a>
                 @endforeach
             </div>

@@ -1,10 +1,19 @@
 @php
     $device = $guide->device;
     $catSlug = $device?->category?->slug ?? 'handphone';
-    $firstStepImg = $guide->relationLoaded('firstStep')
-        ? $guide->firstStep?->image
-        : ($guide->relationLoaded('steps') ? $guide->steps->first()?->image : $guide->firstStep()->value('image'));
-    $guideImg = \App\Support\MediaStorage::url($device?->image) ?? \App\Support\MediaStorage::url($firstStepImg);
+    $stepPhotoPath = null;
+    if ($guide->relationLoaded('steps') && $guide->steps->isNotEmpty()) {
+        $stepIdx = isset($variant) ? (((int) $variant) % $guide->steps->count()) : 0;
+        $stepPhotoPath = $guide->steps->values()->get($stepIdx)?->image ?? $guide->steps->first()?->image;
+    } elseif ($guide->relationLoaded('firstStep')) {
+        $stepPhotoPath = $guide->firstStep?->image;
+    } else {
+        $stepPhotoPath = $guide->firstStep()->value('image');
+    }
+    $stepPhotoUrl = \App\Support\MediaStorage::url($stepPhotoPath);
+    $devicePhotoUrl = \App\Support\MediaStorage::url($device?->image);
+    $guideImg = $stepPhotoUrl ?? $devicePhotoUrl;
+    $isProductCutout = ! $stepPhotoUrl && (bool) $devicePhotoUrl;
     $diffLabel = match ($guide->difficulty) {
         'easy' => 'Mudah',
         'moderate' => 'Sedang',
@@ -18,11 +27,11 @@
 >
     <div>
         <div class="p-2.5 pb-0">
-            <div class="fixlo-card-media h-[150px] sm:h-[175px] border border-[#e8ecf2] flex items-center justify-center">
+            <div class="fixlo-card-media h-[150px] sm:h-[175px] {{ $isProductCutout ? 'bg-white' : '' }} border border-[#e8ecf2] flex items-center justify-center">
                 @if($guideImg)
-                    <img src="{{ $guideImg }}" alt="{{ $guide->title }}" width="360" height="175" loading="lazy" class="w-full h-full object-cover">
+                    <img src="{{ $guideImg }}" alt="{{ $guide->title }}" width="360" height="175" loading="lazy" class="w-full h-full {{ $isProductCutout ? 'object-contain p-2.5 bg-white' : 'object-cover' }}">
                 @else
-                    <x-schematic-placeholder :slug="$catSlug" label="BELUM ADA FOTO" />
+                    <x-device-svg-illustration :category="$catSlug" :brand="$device?->brand?->slug" />
                 @endif
             </div>
         </div>

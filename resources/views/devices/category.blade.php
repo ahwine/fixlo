@@ -18,11 +18,11 @@
 
     @if($brands->isNotEmpty())
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('devices.category', $category->slug) }}" class="px-3.5 py-2 rounded-lg text-xs font-bold border {{ !request('brand') ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:border-blue-500' }}">
+            <a href="{{ route('devices.category', $category->slug) }}" class="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-none text-xs font-bold border {{ !request('brand') ? 'bg-[#101a2c] text-white border-[#101a2c]' : 'bg-white text-slate-700 border-slate-300 hover:bg-[#101a2c]/[0.045]' }}">
                 Semua Merek
             </a>
             @foreach($brands as $brand)
-                <a href="{{ route('devices.category', ['category_slug' => $category->slug, 'brand' => $brand->id]) }}" class="px-3.5 py-2 rounded-lg text-xs font-bold border {{ (string) request('brand') === (string) $brand->id ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:border-blue-500' }}">
+                <a href="{{ route('devices.category', ['category_slug' => $category->slug, 'brand' => $brand->id]) }}" class="px-3.5 py-2 min-h-[40px] inline-flex items-center rounded-none text-xs font-bold border {{ (string) request('brand') === (string) $brand->id ? 'bg-[#101a2c] text-white border-[#101a2c]' : 'bg-white text-slate-700 border-slate-300 hover:bg-[#101a2c]/[0.045]' }}">
                     {{ $brand->name }}
                 </a>
             @endforeach
@@ -38,11 +38,11 @@
                 @endphp
                 <a href="{{ route('devices.show', $device->slug) }}" class="fixlo-card-interactive p-5 flex flex-col justify-between group">
                     <div>
-                        <div class="fixlo-card-media aspect-video mb-4 flex items-center justify-center border border-[#e8ecf2]">
+                        <div class="fixlo-card-media aspect-[4/3] mb-4 bg-white flex items-center justify-center border border-[#e8ecf2]">
                             @if($imgUrl)
-                                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="180" loading="lazy" class="w-full h-full object-cover">
+                                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="240" loading="lazy" class="w-full h-full object-contain p-2 bg-white">
                             @else
-                                <span class="text-xs font-bold text-slate-600">{{ $device->model_number ?? $category->name }}</span>
+                                <x-device-svg-illustration :category="$category->slug" :brand="$device->brand?->slug" />
                             @endif
                         </div>
                         <div class="text-xs font-bold text-blue-700 uppercase tracking-wider mb-1">{{ $device->brand?->name ?? 'Merek' }}</div>

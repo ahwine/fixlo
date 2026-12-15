@@ -21,7 +21,7 @@
             </p>
         </div>
 
-        <a href="{{ route('community.guides.create') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-xs sm:text-sm transition-colors self-start">
+        <a href="{{ route('community.guides.create') }}" class="px-4 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-none bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-xs sm:text-sm transition-colors self-start">
             Tulis panduan baru
         </a>
     </div>
@@ -29,13 +29,13 @@
 
 <div class="w-full max-w-[1360px] mx-auto px-4 sm:px-8 py-10 space-y-12">
 
-    <section class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
         @forelse($categories as $category)
             @php $guideTotal = (int) ($publishedGuideCounts[$category->id] ?? 0); @endphp
             <a href="{{ route('guides.category', $category->slug) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
                 <div class="p-2.5 pb-0">
-                    <div class="fixlo-card-media h-[130px] sm:h-[155px] border border-[#e8ecf2]">
-                        <x-schematic-placeholder :slug="$category->slug" label="SKEMATIK" />
+                    <div class="fixlo-card-media h-[135px] sm:h-[155px] bg-white border border-[#e8ecf2] p-2">
+                        <x-device-svg-illustration :category="$category->slug" />
                     </div>
                 </div>
                 <div class="p-4">

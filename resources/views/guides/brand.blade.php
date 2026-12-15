@@ -59,11 +59,11 @@
                     >
                         <div>
                             <div class="p-2.5 pb-0">
-                                <div class="fixlo-card-media h-[140px] sm:h-[155px] border border-[#e8ecf2] flex items-center justify-center">
+                                <div class="fixlo-card-media h-[152px] sm:h-[168px] bg-white border border-[#e8ecf2] flex items-center justify-center">
                                     @if($sampleImg)
-                                        <img src="{{ $sampleImg }}" alt="{{ $group['name'] }}" width="320" height="160" loading="lazy" class="w-full h-full object-cover">
+                                        <img src="{{ $sampleImg }}" alt="{{ $group['name'] }}" width="320" height="240" loading="lazy" class="w-full h-full object-contain p-2.5 bg-white">
                                     @else
-                                        <x-schematic-placeholder :slug="$category->slug" :label="strtoupper($group['name'])" />
+                                        <x-device-svg-illustration :category="$category->slug" :brand="$brand->slug" />
                                     @endif
                                 </div>
                             </div>
@@ -98,11 +98,11 @@
                 <a href="{{ route('guides.model', [$category->slug, $brand->slug, $device->slug]) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
                     <div>
                         <div class="p-2.5 pb-0">
-                            <div class="fixlo-card-media h-[140px] sm:h-[155px] border border-[#e8ecf2] flex items-center justify-center">
+                            <div class="fixlo-card-media h-[152px] sm:h-[168px] bg-white border border-[#e8ecf2] flex items-center justify-center">
                                 @if($imgUrl)
-                                    <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="160" loading="lazy" class="w-full h-full object-cover">
+                                    <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="240" loading="lazy" class="w-full h-full object-contain p-2.5 bg-white">
                                 @else
-                                    <x-schematic-placeholder :slug="$category->slug" label="BELUM ADA FOTO" />
+                                    <x-device-svg-illustration :category="$category->slug" :brand="$brand->slug" />
                                 @endif
                             </div>
                         </div>

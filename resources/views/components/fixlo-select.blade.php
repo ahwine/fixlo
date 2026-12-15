@@ -23,11 +23,8 @@
         if (str_contains($slug, 'tablet')) {
             return 'tablet';
         }
-        if (str_contains($slug, 'laptop')) {
+        if (str_contains($slug, 'laptop') || $slug === 'pc' || str_contains($slug, 'desktop')) {
             return 'laptop';
-        }
-        if ($slug === 'pc' || str_contains($slug, 'desktop')) {
-            return 'pc';
         }
         if ($slug === 'mac' || str_contains($slug, 'macbook')) {
             return 'mac';

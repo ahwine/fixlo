@@ -15,7 +15,7 @@
                 <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Perangkat {{ $brand->name }}</h1>
                 <p class="mt-2 text-slate-700 text-sm sm:text-base">Telusuri model {{ $brand->name }} untuk melihat masalah umum, panduan servis, dan skor perbaikannya.</p>
             </div>
-            <a href="{{ route('service-centers.index', ['brand' => $brand->id]) }}" class="inline-flex items-center px-4 py-2.5 rounded-lg bg-[#0c1527] text-white text-xs font-bold hover:bg-slate-800 transition-colors">
+            <a href="{{ route('service-centers.index', ['brand' => $brand->id]) }}" class="inline-flex items-center px-4 py-2.5 min-h-[44px] rounded-none bg-[#101a2c] text-white text-xs font-bold hover:bg-slate-800 transition-colors">
                 Cari Service Center {{ $brand->name }}
             </a>
         </div>
@@ -24,9 +24,19 @@
     @if($devices->isNotEmpty())
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             @foreach($devices as $device)
-                @php $score = $device->overallRepairabilityScore(); @endphp
-                <a href="{{ route('devices.show', $device->slug) }}" class="fixlo-card-interactive p-5 flex flex-col justify-between group">
+                @php
+                    $score = $device->overallRepairabilityScore();
+                    $imgUrl = \App\Support\MediaStorage::url($device->image);
+                @endphp
+                <a href="{{ route('devices.show', $device->slug) }}" class="fixlo-card-interactive p-4 flex flex-col justify-between group">
                     <div>
+                        <div class="fixlo-card-media aspect-[4/3] mb-3 bg-white flex items-center justify-center border border-[#e8ecf2]">
+                            @if($imgUrl)
+                                <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="320" height="240" loading="lazy" class="w-full h-full object-contain p-2 bg-white">
+                            @else
+                                <x-device-svg-illustration :category="$device->category?->slug ?? 'handphone'" :brand="$brand->slug" />
+                            @endif
+                        </div>
                         <span class="text-xs font-bold text-blue-700 uppercase">{{ $device->category?->name ?? 'Gadget' }}</span>
                         <h2 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 mt-1">{{ $device->name }}</h2>
                         <p class="text-xs text-slate-600 mt-1">Model {{ $device->model_number ?? '-' }} / {{ $device->release_year ?? '-' }}</p>

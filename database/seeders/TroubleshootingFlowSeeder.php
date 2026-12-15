@@ -14,7 +14,7 @@ class TroubleshootingFlowSeeder extends Seeder
     {
         $hp = DeviceCategory::where('slug', 'handphone')->firstOrFail();
         $tablet = DeviceCategory::where('slug', 'tablet')->firstOrFail();
-        $laptop = DeviceCategory::where('slug', 'laptop')->firstOrFail();
+        $laptopPc = DeviceCategory::where('slug', 'laptop-pc')->firstOrFail();
         $categories = DeviceCategory::pluck('id', 'slug');
 
         $problems = Problem::pluck('id', 'slug');
@@ -173,7 +173,7 @@ class TroubleshootingFlowSeeder extends Seeder
             ],
             [
                 'slug' => 'diagnosa-laptop-overheating',
-                'device_category_id' => $laptop->id,
+                'device_category_id' => $laptopPc->id,
                 'device_id' => null,
                 'problem_id' => $problems['laptop-overheating-kipas-berisik'],
                 'name' => 'Diagnosa Laptop Cepat Panas (Overheating) & Kipas Berisik',
@@ -235,7 +235,7 @@ class TroubleshootingFlowSeeder extends Seeder
             ],
             [
                 'slug' => 'diagnosa-pc-desktop-panas-no-display',
-                'device_category_id' => $categories['pc'] ?? null,
+                'device_category_id' => $laptopPc->id,
                 'device_id' => null,
                 'problem_id' => $problems['pc-panas-atau-no-display'] ?? null,
                 'name' => 'Diagnosa PC Desktop Panas Berlebih atau Tidak Tampil (No Display)',

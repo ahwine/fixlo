@@ -55,7 +55,7 @@ class ProblemSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $categories['laptop'],
+                'device_category_id' => $categories['laptop-pc'],
                 'name' => 'Laptop cepat panas (overheating) dan kipas berisik',
                 'slug' => 'laptop-overheating-kipas-berisik',
                 'short_description' => 'Suhu bodi sangat panas, performa melambat (throttling), kipas berbunyi keras, atau laptop mati sendiri.',
@@ -63,7 +63,7 @@ class ProblemSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $categories['laptop'],
+                'device_category_id' => $categories['laptop-pc'],
                 'name' => 'Laptop hanya menyala saat charger terpasang',
                 'slug' => 'laptop-baterai-tidak-mengisi',
                 'short_description' => 'Ikon baterai menunjukkan 0% atau tidak mengisi daya, dan laptop langsung mati saat kabel adaptor dicabut.',
@@ -79,7 +79,7 @@ class ProblemSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'device_category_id' => $categories['pc'],
+                'device_category_id' => $categories['laptop-pc'],
                 'name' => 'PC desktop panas berlebih atau gagal boot (no display)',
                 'slug' => 'pc-panas-atau-no-display',
                 'short_description' => 'Kipas PC berputar namun layar monitor gelap, atau suhu prosesor melewati 90 derajat Celcius.',
