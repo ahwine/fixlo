@@ -15,6 +15,8 @@ class Device extends Model
     protected $fillable = [
         'device_category_id',
         'brand_id',
+        'series',
+        'series_slug',
         'name',
         'slug',
         'model_number',

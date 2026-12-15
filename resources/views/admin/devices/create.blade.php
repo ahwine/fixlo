@@ -51,7 +51,11 @@
                 />
             </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+                <label for="series" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Seri Model (Opsional)</label>
+                <input id="series" type="text" name="series" value="{{ old('series') }}" placeholder="Contoh: Acer Nitro (kosongkan jika tanpa seri)" class="mt-1.5 block w-full px-3.5 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white text-sm text-[#101a2c] placeholder-[#526075] focus:border-[#11161d] focus:ring-0">
+            </div>
             <div>
                 <label for="model_number" class="block text-xs font-extrabold uppercase tracking-[0.8px] text-[#101a2c]">Nomor Model</label>
                 <input id="model_number" type="text" name="model_number" value="{{ old('model_number') }}" placeholder="Contoh: A2633" class="mt-1.5 block w-full px-3.5 py-2.5 min-h-[42px] rounded-none border border-[#cfd6e0] bg-white font-mono text-sm text-[#101a2c] placeholder-[#526075] focus:border-[#11161d] focus:ring-0">

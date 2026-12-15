@@ -74,6 +74,43 @@ class GuideExplorerController extends Controller
             ->where('is_active', true)
             ->firstOrFail();
 
+        $allBrandDevices = Device::where('device_category_id', $category->id)
+            ->where('brand_id', $brand->id)
+            ->where('is_active', true)
+            ->with(['repairabilityScores'])
+            ->withCount(['repairGuides' => fn ($q) => $q->where('status', 'published')])
+            ->orderByDesc('release_year')
+            ->orderBy('name')
+            ->get();
+
+        $hasSeries = $allBrandDevices->contains(fn (Device $d) => ! empty($d->series) && ! empty($d->series_slug));
+
+        $seriesGroups = collect();
+        if ($hasSeries) {
+            $seriesGroups = $allBrandDevices
+                ->groupBy(fn (Device $d) => $d->series_slug ?: 'model-lainnya')
+                ->map(function ($group, $seriesSlug) {
+                    $first = $group->first();
+                    $seriesName = $first->series ?: 'Model Lainnya';
+                    $years = $group->pluck('release_year')->filter()->sort()->values();
+                    $yearRange = $years->isEmpty()
+                        ? null
+                        : ($years->first() === $years->last() ? (string) $years->first() : $years->first() . ' - ' . $years->last());
+
+                    return [
+                        'name' => $seriesName,
+                        'slug' => $seriesSlug,
+                        'devices_count' => $group->count(),
+                        'guides_count' => (int) $group->sum('repair_guides_count'),
+                        'sample_image' => $group->first(fn (Device $d) => ! empty($d->image))?->image,
+                        'sample_models' => $group->take(3)->pluck('name')->all(),
+                        'year_range' => $yearRange,
+                    ];
+                })
+                ->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)
+                ->values();
+        }
+
         $devices = Device::where('device_category_id', $category->id)
             ->where('brand_id', $brand->id)
             ->where('is_active', true)
@@ -81,9 +118,43 @@ class GuideExplorerController extends Controller
             ->withCount(['repairGuides' => fn ($q) => $q->where('status', 'published')])
             ->orderByDesc('release_year')
             ->orderBy('name')
-            ->paginate(12);
+            ->paginate(24);
 
-        return view('guides.brand', compact('category', 'brand', 'devices'));
+        return view('guides.brand', compact('category', 'brand', 'devices', 'hasSeries', 'seriesGroups'));
+    }
+
+    public function series(string $category_slug, string $brand_slug, string $series_slug): View
+    {
+        $category = DeviceCategory::where('slug', $category_slug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $brand = Brand::where('slug', $brand_slug)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $query = Device::where('device_category_id', $category->id)
+            ->where('brand_id', $brand->id)
+            ->where('is_active', true)
+            ->with(['repairabilityScores'])
+            ->withCount(['repairGuides' => fn ($q) => $q->where('status', 'published')]);
+
+        if ($series_slug === 'model-lainnya') {
+            $query->whereNull('series_slug');
+        } else {
+            $query->where('series_slug', $series_slug);
+        }
+
+        $devices = $query
+            ->orderByDesc('release_year')
+            ->orderBy('name')
+            ->paginate(24);
+
+        abort_if($devices->isEmpty(), 404);
+
+        $seriesName = $devices->first()->series ?: 'Model Lainnya';
+
+        return view('guides.series', compact('category', 'brand', 'seriesName', 'series_slug', 'devices'));
     }
 
     public function model(string $category_slug, string $brand_slug, string $device_slug): View

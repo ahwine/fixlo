@@ -1,7 +1,10 @@
 @php
     $device = $guide->device;
     $catSlug = $device?->category?->slug ?? 'handphone';
-    $guideImg = \App\Support\MediaStorage::url($device?->image);
+    $firstStepImg = $guide->relationLoaded('firstStep')
+        ? $guide->firstStep?->image
+        : ($guide->relationLoaded('steps') ? $guide->steps->first()?->image : $guide->firstStep()->value('image'));
+    $guideImg = \App\Support\MediaStorage::url($device?->image) ?? \App\Support\MediaStorage::url($firstStepImg);
     $diffLabel = match ($guide->difficulty) {
         'easy' => 'Mudah',
         'moderate' => 'Sedang',

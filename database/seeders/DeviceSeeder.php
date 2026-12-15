@@ -6,6 +6,7 @@ use App\Models\Brand;
 use App\Models\Device;
 use App\Models\DeviceCategory;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DeviceSeeder extends Seeder
 {
@@ -14,219 +15,272 @@ class DeviceSeeder extends Seeder
         $categories = DeviceCategory::pluck('id', 'slug');
         $brands = Brand::pluck('id', 'slug');
 
-        $devices = [
-            [
-                'device_category_id' => $categories['handphone'],
-                'brand_id' => $brands['apple'],
-                'name' => 'iPhone 13',
-                'slug' => 'iphone-13',
-                'model_number' => 'A2633',
-                'release_year' => 2021,
-                'description' => 'Smartphone layar OLED 6,1 inci dengan rangka aluminium. Pembukaan dimulai dari sisi layar menggunakan pemanas ringan dan obeng Pentalobe.',
-                'specifications' => [
-                    'Layar' => '6,1 inci Super Retina XDR OLED',
-                    'Baterai' => '3.227 mAh Li-Ion',
-                    'Port' => 'Lightning',
-                    'Perekat Layar' => 'Lem tahan air (water-resistant seal)',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['handphone'],
-                'brand_id' => $brands['samsung'],
-                'name' => 'Samsung Galaxy A54 5G',
-                'slug' => 'samsung-galaxy-a54-5g',
-                'model_number' => 'SM-A546E',
-                'release_year' => 2023,
-                'description' => 'Smartphone kelas menengah dengan penutup belakang kaca. Baterai dan sub-board USB-C dapat diakses setelah melepas panel belakang.',
-                'specifications' => [
-                    'Layar' => '6,4 inci Super AMOLED 120Hz',
-                    'Baterai' => '5.000 mAh',
-                    'Port' => 'USB Type-C (board terpisah)',
-                    'Baut' => 'Phillips #000 seragam',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['handphone'],
-                'brand_id' => $brands['xiaomi'],
-                'name' => 'Xiaomi Redmi Note 12',
-                'slug' => 'xiaomi-redmi-note-12',
-                'model_number' => '23021RAAEG',
-                'release_year' => 2023,
-                'description' => 'Smartphone populer dengan modul port pengisian terpisah (daughterboard) sehingga perbaikan konektor USB-C lebih terjangkau.',
-                'specifications' => [
-                    'Layar' => '6,67 inci AMOLED',
-                    'Baterai' => '5.000 mAh',
-                    'Port' => 'USB Type-C modular',
-                    'Akses Dalam' => 'Dari penutup belakang',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['handphone'],
-                'brand_id' => $brands['realme'],
-                'name' => 'Realme 3',
-                'slug' => 'realme-3',
-                'model_number' => 'RMX1825',
-                'release_year' => 2019,
-                'description' => 'Smartphone dengan penutup belakang polikarbonat klip dan tab penarik baterai sehingga mudah dibuka untuk pemula.',
-                'specifications' => [
-                    'Layar' => '6,22 inci IPS LCD',
-                    'Baterai' => '4.230 mAh (dengan pull-tab)',
-                    'Port' => 'Micro-USB',
-                    'Bodi' => 'Polikarbonat model klip',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['tablet'],
-                'brand_id' => $brands['apple'],
-                'name' => 'iPad Air Generasi 5',
-                'slug' => 'ipad-air-5',
-                'model_number' => 'A2588',
-                'release_year' => 2022,
-                'description' => 'Tablet 10,9 inci dengan layar laminasi penuh dan perekat layar yang cukup kuat. Membutuhkan kehati-hatian ekstra pada kabel fleksibel Touch ID.',
-                'specifications' => [
-                    'Layar' => '10,9 inci Liquid Retina (laminated)',
-                    'Baterai' => '28,6 Wh Li-Polymer',
-                    'Port' => 'USB Type-C',
-                    'Catatan Servis' => 'Layar dan kaca menyatu',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['tablet'],
-                'brand_id' => $brands['samsung'],
-                'name' => 'Samsung Galaxy Tab S9 FE',
-                'slug' => 'samsung-galaxy-tab-s9-fe',
-                'model_number' => 'SM-X510',
-                'release_year' => 2023,
-                'description' => 'Tablet layar 10,9 inci dengan proteksi IP68. Pembukaan layar membutuhkan pemanasan merata di sekeliling bezel.',
-                'specifications' => [
-                    'Layar' => '10,9 inci TFT LCD 90Hz',
-                    'Baterai' => '8.000 mAh',
-                    'Port' => 'USB Type-C',
-                    'Ketahanan' => 'Seal perekat IP68',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['tablet'],
-                'brand_id' => $brands['xiaomi'],
-                'name' => 'Xiaomi Pad 6',
-                'slug' => 'xiaomi-pad-6',
-                'model_number' => '23043RP34G',
-                'release_year' => 2023,
-                'description' => 'Tablet bodi aluminium unibody. Penggantian baterai dan layar diakses melalui sisi depan dengan opening pick.',
-                'specifications' => [
-                    'Layar' => '11 inci IPS LCD 144Hz',
-                    'Baterai' => '8.840 mAh',
-                    'Port' => 'USB Type-C 3.2',
-                    'Material' => 'Aluminium unibody',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['laptop'],
-                'brand_id' => $brands['asus'],
-                'name' => 'ASUS VivoBook 14',
-                'slug' => 'asus-vivobook-14-a1404',
-                'model_number' => 'A1404ZA',
-                'release_year' => 2023,
-                'description' => 'Laptop ringkas 14 inci dengan penutup bawah berbahan plastik yang diamankan baut Phillips standar. Kipas, SSD NVMe, dan baterai mudah diakses.',
-                'specifications' => [
-                    'Layar' => '14 inci Full HD IPS',
-                    'Penyimpanan' => 'M.2 NVMe SSD (dapat diganti)',
-                    'Baterai' => '42 Wh 3-cell Li-Ion',
-                    'Pendinginan' => '1 kipas + 1 heatpipe',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['laptop'],
-                'brand_id' => $brands['lenovo'],
-                'name' => 'Lenovo ThinkPad X1 Carbon Gen 10',
-                'slug' => 'lenovo-thinkpad-x1-carbon-gen-10',
-                'model_number' => '21CB',
-                'release_year' => 2022,
-                'description' => 'Laptop bisnis berbobot ringan dengan penutup bawah yang mudah dibuka (baut captive). Mendukung servis kipas ganda, SSD, dan baterai dengan cepat.',
-                'specifications' => [
-                    'Layar' => '14 inci IPS 16:10',
-                    'RAM' => 'LPDDR5 (soldered)',
-                    'Penyimpanan' => 'M.2 2280 NVMe SSD',
-                    'Pendinginan' => 'Dual fan thermal assembly',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['mac'],
-                'brand_id' => $brands['apple'],
-                'name' => 'MacBook Air M1',
-                'slug' => 'macbook-air-m1-a2337',
-                'model_number' => 'A2337',
-                'release_year' => 2020,
-                'description' => 'MacBook tanpa kipas dengan penutup bawah baut Pentalobe. Baterai menggunakan strip perekat tarik sehingga cukup mudah diganti.',
-                'specifications' => [
-                    'Layar' => '13,3 inci Retina IPS',
-                    'Baterai' => '49,9 Wh dengan adhesive pull-tabs',
-                    'Pendinginan' => 'Pasif tanpa kipas',
-                    'Port' => '2x Thunderbolt / USB-C modular',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['pc'],
-                'brand_id' => $brands['msi'],
-                'name' => 'MSI MAG Infinite S3 Desktop PC',
-                'slug' => 'msi-mag-infinite-s3',
-                'model_number' => 'MAG-S3-13',
-                'release_year' => 2023,
-                'description' => 'PC desktop kompak dengan panel samping yang mudah dilepas untuk pembersihan debu, ganti pasta termal prosesor, dan upgrade RAM/SSD.',
-                'specifications' => [
-                    'Form Factor' => 'Mid-Compact Desktop ATX/mATX',
-                    'RAM' => '2x Slot DDR5 U-DIMM (upgradeable)',
-                    'Penyimpanan' => 'M.2 NVMe + 2,5 inci SATA',
-                    'Pendinginan' => 'Air cooler + kipas casing belakang',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['console'],
-                'brand_id' => $brands['sony'],
-                'name' => 'PlayStation 5 (Standard)',
-                'slug' => 'sony-playstation-5',
-                'model_number' => 'CFI-1218A',
-                'release_year' => 2022,
-                'description' => 'Konsol game dengan penutup samping snap-on tanpa baut untuk akses cepat ke lubang penyedot debu, kipas pendingin, dan slot ekspansi SSD M.2.',
-                'specifications' => [
-                    'Penyimpanan' => '825 GB SSD + Slot Ekspansi M.2 NVMe',
-                    'Pendingin' => 'Kipas besar 120 mm + Liquid Metal',
-                    'Akses Debu' => 'Penutup samping lepas-pasang tanpa alat',
-                    'Baut Kipas' => 'Torx Security T8',
-                ],
-                'is_active' => true,
-            ],
-            [
-                'device_category_id' => $categories['console'],
-                'brand_id' => $brands['nintendo'],
-                'name' => 'Nintendo Switch OLED',
-                'slug' => 'nintendo-switch-oled',
-                'model_number' => 'HEG-001',
-                'release_year' => 2021,
-                'description' => 'Konsol genggam layar OLED 7 inci. Analog Joy-Con, baterai, dan slot microSD bersifat modular sehingga mudah diganti.',
-                'specifications' => [
-                    'Layar' => '7 inci OLED',
-                    'Baterai' => '4.310 mAh Li-Ion',
-                    'Kontroler' => 'Joy-Con modular (sering perlu ganti analog)',
-                    'Baut' => 'Tri-point Y00 & Phillips #000',
-                ],
-                'is_active' => true,
-            ],
+        // Compact catalog rows:
+        // [category_slug, brand_slug, series_or_null, name, slug, model_number, release_year, description, specs]
+        $rows = [
+            // =========================================================
+            // 1. HANDPHONE (4 Vendor x 10 Model = 40 Model)
+            // =========================================================
+
+            // Apple Handphone (Tanpa Series -> langsung ke daftar model iPhone)
+            ['handphone', 'apple', null, 'iPhone 16 Pro', 'iphone-16-pro', 'A3293', 2024, 'Smartphone flagship rangka titanium dengan akses pembukaan dari panel kaca belakang dan perekat baterai electrically released.', ['Layar' => '6,3 inci Super Retina XDR OLED 120Hz', 'Baterai' => '3.582 mAh Li-Ion', 'Port' => 'USB Type-C (USB 3)', 'Akses Servis' => 'Panel kaca belakang modular']],
+            ['handphone', 'apple', null, 'iPhone 16', 'iphone-16', 'A3287', 2024, 'iPhone generasi terbaru dengan pelat belakang yang dapat dilepas dan lem baterai pelepas daya listrik rendah.', ['Layar' => '6,1 inci Super Retina XDR OLED', 'Baterai' => '3.561 mAh Li-Ion', 'Port' => 'USB Type-C', 'Akses Servis' => 'Panel kaca belakang terpisah']],
+            ['handphone', 'apple', null, 'iPhone 15 Pro Max', 'iphone-15-pro-max', 'A3106', 2023, 'Model layar 6,7 inci rangka titanium dengan kaca belakang modular yang memudahkan penggantian baterai.', ['Layar' => '6,7 inci Super Retina XDR OLED 120Hz', 'Baterai' => '4.441 mAh Li-Ion', 'Port' => 'USB Type-C', 'Baut Bawah' => 'Pentalobe P2']],
+            ['handphone', 'apple', null, 'iPhone 15', 'iphone-15', 'A3090', 2023, 'Menggunakan rangka tengah struktural baru sehingga kaca belakang dapat dibuka langsung tanpa melepas layar depan.', ['Layar' => '6,1 inci Super Retina XDR OLED', 'Baterai' => '3.349 mAh Li-Ion', 'Port' => 'USB Type-C', 'Akses Servis' => 'Kaca belakang dapat dibuka']],
+            ['handphone', 'apple', null, 'iPhone 14 Pro', 'iphone-14-pro', 'A2890', 2022, 'Smartphone OLED ProMotion 120Hz dengan pembukaan dari sisi layar depan dan kabel fleksibel layar-sensor terpisah.', ['Layar' => '6,1 inci Super Retina XDR OLED', 'Baterai' => '3.200 mAh Li-Ion', 'Port' => 'Lightning', 'Perekat' => 'Seal tahan air IP68']],
+            ['handphone', 'apple', null, 'iPhone 14', 'iphone-14', 'A2882', 2022, 'Arsitektur internal dual-entry yang memungkinkan pelepasan kaca belakang dan layar secara terpisah.', ['Layar' => '6,1 inci Super Retina XDR OLED', 'Baterai' => '3.279 mAh Li-Ion', 'Port' => 'Lightning', 'Akses Servis' => 'Dual-entry depan dan belakang']],
+            ['handphone', 'apple', null, 'iPhone 13', 'iphone-13', 'A2633', 2021, 'Smartphone layar OLED 6,1 inci dengan rangka aluminium. Pembukaan dimulai dari sisi layar menggunakan pemanas ringan dan obeng Pentalobe.', ['Layar' => '6,1 inci Super Retina XDR OLED', 'Baterai' => '3.227 mAh Li-Ion', 'Port' => 'Lightning', 'Perekat Layar' => 'Lem tahan air (water-resistant seal)']],
+            ['handphone', 'apple', null, 'iPhone 12', 'iphone-12', 'A2403', 2020, 'iPhone tepi datar dengan layar OLED Ceramic Shield dan perekat bezel yang memerlukan pemanasan merata.', ['Layar' => '6,1 inci Super Retina XDR OLED', 'Baterai' => '2.815 mAh Li-Ion', 'Port' => 'Lightning', 'Baut Bawah' => 'Pentalobe P2']],
+            ['handphone', 'apple', null, 'iPhone 11', 'iphone-11', 'A2221', 2019, 'Layar Liquid Retina LCD dengan penggantian baterai dan panel layar yang relatif bersahabat bagi pemula.', ['Layar' => '6,1 inci Liquid Retina IPS LCD', 'Baterai' => '3.110 mAh Li-Ion', 'Port' => 'Lightning', 'Baterai' => 'Strip perekat pull-tab']],
+            ['handphone', 'apple', null, 'iPhone SE (Generasi 3)', 'iphone-se-3', 'A2783', 2022, 'Desain ringkas dengan tombol Home Touch ID. Kabel tombol Home terikat pada logic board dan harus dipindahkan saat ganti layar.', ['Layar' => '4,7 inci Retina IPS LCD', 'Baterai' => '2.018 mAh Li-Ion', 'Port' => 'Lightning', 'Catatan Servis' => 'Pindahkan sensor Touch ID asli']],
+
+            // Samsung Handphone (3 Series: Galaxy S, Galaxy A, Galaxy Z)
+            ['handphone', 'samsung', 'Galaxy S Series', 'Samsung Galaxy S24 Ultra', 'samsung-galaxy-s24-ultra', 'SM-S928B', 2024, 'Flagship dengan S Pen terintegrasi, baterai dilengkapi kantong penarik (pull-pouch), dan sub-board USB-C modular.', ['Layar' => '6,8 inci Dynamic AMOLED 2X', 'Baterai' => '5.000 mAh (pull-pouch)', 'Port' => 'USB Type-C modular', 'Baut' => 'Phillips #000 seragam']],
+            ['handphone', 'samsung', 'Galaxy S Series', 'Samsung Galaxy S24', 'samsung-galaxy-s24', 'SM-S921B', 2024, 'Flagship ringkas 6,2 inci dengan akses servis dari panel belakang kaca dan baut Phillips seragam.', ['Layar' => '6,2 inci Dynamic AMOLED 2X', 'Baterai' => '4.000 mAh', 'Port' => 'USB Type-C modular', 'Akses Dalam' => 'Panel kaca belakang']],
+            ['handphone', 'samsung', 'Galaxy S Series', 'Samsung Galaxy S23 Ultra', 'samsung-galaxy-s23-ultra', 'SM-S918B', 2023, 'Mengusung kantong tarik baterai pertama di lini Galaxy S sehingga pelepasan baterai lebih aman tanpa banyak alkohol.', ['Layar' => '6,8 inci Dynamic AMOLED 2X', 'Baterai' => '5.000 mAh (pull-pouch)', 'Port' => 'USB Type-C modular', 'Baut' => 'Phillips #000']],
+            ['handphone', 'samsung', 'Galaxy S Series', 'Samsung Galaxy S23', 'samsung-galaxy-s23', 'SM-S911B', 2023, 'Ponsel kompak dengan konstruksi internal rapi, sub-board pengisian terpisah, dan modul kamera modular.', ['Layar' => '6,1 inci Dynamic AMOLED 2X', 'Baterai' => '3.900 mAh', 'Port' => 'USB Type-C modular', 'Ketahanan' => 'Seal IP68']],
+            ['handphone', 'samsung', 'Galaxy A Series', 'Samsung Galaxy A55 5G', 'samsung-galaxy-a55-5g', 'SM-A556E', 2024, 'Kelas menengah rangka aluminium dengan penutup belakang kaca dan modul port USB-C terpisah.', ['Layar' => '6,6 inci Super AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Baut' => 'Phillips #000']],
+            ['handphone', 'samsung', 'Galaxy A Series', 'Samsung Galaxy A54 5G', 'samsung-galaxy-a54-5g', 'SM-A546E', 2023, 'Smartphone kelas menengah dengan penutup belakang kaca. Baterai dan sub-board USB-C dapat diakses setelah melepas panel belakang.', ['Layar' => '6,4 inci Super AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C (board terpisah)', 'Baut' => 'Phillips #000 seragam']],
+            ['handphone', 'samsung', 'Galaxy A Series', 'Samsung Galaxy A35 5G', 'samsung-galaxy-a35-5g', 'SM-A356E', 2024, 'Layout internal identik dengan seri A5x, menggunakan baut Phillips standar dan board pengisian modular.', ['Layar' => '6,6 inci Super AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Akses Dalam' => 'Panel belakang']],
+            ['handphone', 'samsung', 'Galaxy A Series', 'Samsung Galaxy A15', 'samsung-galaxy-a15', 'SM-A155F', 2024, 'Model entry-level populer dengan panel belakang polikarbonat yang mudah dibuka dengan opening pick.', ['Layar' => '6,5 inci Super AMOLED 90Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Bodi' => 'Polikarbonat']],
+            ['handphone', 'samsung', 'Galaxy Z Series', 'Samsung Galaxy Z Flip5', 'samsung-galaxy-z-flip5', 'SM-F731B', 2023, 'Smartphone lipat dengan baterai sel ganda terpisah di bagian atas dan bawah serta kabel fleksibel engsel yang sensitif.', ['Layar' => '6,7 inci Foldable AMOLED + 3,4 inci Cover', 'Baterai' => '3.700 mAh (dual cell)', 'Port' => 'USB Type-C', 'Catatan Servis' => 'Risiko tinggi pada layar lipat']],
+            ['handphone', 'samsung', 'Galaxy Z Series', 'Samsung Galaxy Z Fold5', 'samsung-galaxy-z-fold5', 'SM-F946B', 2023, 'Perangkat lipat layar ganda dengan dua baterai internal dan sistem engsel zero-gap.', ['Layar' => '7,6 inci Foldable AMOLED', 'Baterai' => '4.400 mAh (dual cell)', 'Port' => 'USB Type-C', 'Catatan Servis' => 'Disarankan teknisi resmi untuk panel dalam']],
+
+            // Xiaomi Handphone (3 Series: Xiaomi Series, Redmi Note Series, POCO Series)
+            ['handphone', 'xiaomi', 'Xiaomi Series', 'Xiaomi 14', 'xiaomi-14', '23127PN0CG', 2024, 'Flagship ringkas berkolaborasi optik Leica dengan penutup kaca belakang dan modul kamera besar.', ['Layar' => '6,36 inci LTPO OLED 120Hz', 'Baterai' => '4.610 mAh', 'Port' => 'USB Type-C 3.2', 'Akses Dalam' => 'Panel kaca belakang']],
+            ['handphone', 'xiaomi', 'Xiaomi Series', 'Xiaomi 13T', 'xiaomi-13t', '2306EPN60G', 2023, 'Smartphone performa tinggi dengan seal tahan air IP68 dan sub-board USB-C modular.', ['Layar' => '6,67 inci AMOLED 144Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Baut' => 'Phillips #000']],
+            ['handphone', 'xiaomi', 'Xiaomi Series', 'Xiaomi 12', 'xiaomi-12', '2201123G', 2022, 'Smartphone 6,28 inci dengan sistem pendingin vapor chamber luas dan konektor baterai mudah diakses.', ['Layar' => '6,28 inci AMOLED 120Hz', 'Baterai' => '4.500 mAh', 'Port' => 'USB Type-C', 'Akses Dalam' => 'Penutup belakang kaca']],
+            ['handphone', 'xiaomi', 'Redmi Note Series', 'Xiaomi Redmi Note 13 Pro 5G', 'xiaomi-redmi-note-13-pro-5g', '2312DRA50G', 2024, 'Menggunakan layar AMOLED 1,5K dan baterai 5.100 mAh ber-pull-tab dengan board pengisian terpisah.', ['Layar' => '6,67 inci AMOLED 120Hz', 'Baterai' => '5.100 mAh', 'Port' => 'USB Type-C modular', 'Baut' => 'Phillips #000']],
+            ['handphone', 'xiaomi', 'Redmi Note Series', 'Xiaomi Redmi Note 13', 'xiaomi-redmi-note-13', '23129RAA4G', 2024, 'Model populer dengan konstruksi belakang plastik ringan dan daughterboard USB-C yang mudah diganti.', ['Layar' => '6,67 inci AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Akses Dalam' => 'Penutup belakang']],
+            ['handphone', 'xiaomi', 'Redmi Note Series', 'Xiaomi Redmi Note 12', 'xiaomi-redmi-note-12', '23021RAAEG', 2023, 'Smartphone populer dengan modul port pengisian terpisah (daughterboard) sehingga perbaikan konektor USB-C lebih terjangkau.', ['Layar' => '6,67 inci AMOLED', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Akses Dalam' => 'Dari penutup belakang']],
+            ['handphone', 'xiaomi', 'Redmi Note Series', 'Xiaomi Redmi Note 11', 'xiaomi-redmi-note-11', '2201117TG', 2022, 'Casing belakang plastik dan rangka tengah klip yang sangat ramah servis untuk penggantian baterai maupun layar.', ['Layar' => '6,43 inci AMOLED 90Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Baterai' => 'Dengan pull-tab plastik']],
+            ['handphone', 'xiaomi', 'POCO Series', 'POCO X6 Pro 5G', 'poco-x6-pro-5g', '2311DRK48G', 2024, 'Ponsel gaming kelas menengah dengan lembaran grafit termal lebar dan sub-board bawah modular.', ['Layar' => '6,67 inci Flow AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Pendingin' => 'Vapor chamber 5000 mm2']],
+            ['handphone', 'xiaomi', 'POCO Series', 'POCO F6', 'poco-f6', '24069PC21G', 2024, 'Flagship killer dengan akses panel belakang plastik dan pelepasan baterai memakai tab penarik.', ['Layar' => '6,67 inci AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Akses Dalam' => 'Panel belakang']],
+            ['handphone', 'xiaomi', 'POCO Series', 'POCO M6 Pro', 'poco-m6-pro', '2312FPCA6G', 2024, 'Ponsel harian dengan tombol daya sidik jari terintegrasi dan sub-board pengisian yang mudah diganti.', ['Layar' => '6,67 inci Flow AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Baut' => 'Phillips #000']],
+
+            // Realme Handphone (3 Series: Realme GT, Realme Number, Realme C)
+            ['handphone', 'realme', 'Realme GT Series', 'Realme GT 6', 'realme-gt-6', 'RMX3851', 2024, 'Perangkat performa tinggi dengan baterai sel ganda 5.500 mAh pengisian cepat 120W dan sistem pendingin vapor chamber ganda.', ['Layar' => '6,78 inci LTPO AMOLED 120Hz', 'Baterai' => '5.500 mAh (dual cell)', 'Port' => 'USB Type-C', 'Akses Dalam' => 'Panel belakang kaca']],
+            ['handphone', 'realme', 'Realme GT Series', 'Realme GT Neo 3', 'realme-gt-neo-3', 'RMX3561', 2022, 'Smartphone pengisian cepat dengan baterai dual-cell dan board USB-C modular di bagian bawah.', ['Layar' => '6,7 inci AMOLED 120Hz', 'Baterai' => '5.000 mAh (dual cell)', 'Port' => 'USB Type-C modular', 'Baut' => 'Phillips #000']],
+            ['handphone', 'realme', 'Realme Number Series', 'Realme 12 Pro+ 5G', 'realme-12-pro-plus-5g', 'RMX3840', 2024, 'Desain panel belakang kulit vegan dengan modul kamera periskop bulat dan baterai ber-pull-tab.', ['Layar' => '6,7 inci Curved AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Baterai' => 'Tab penarik plastik']],
+            ['handphone', 'realme', 'Realme Number Series', 'Realme 11 Pro 5G', 'realme-11-pro-5g', 'RMX3771', 2023, 'Layar lengkung AMOLED dengan penutup belakang yang dibuka memakai pemanas ringan dan opening pick.', ['Layar' => '6,7 inci Curved AMOLED 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Akses Dalam' => 'Penutup belakang']],
+            ['handphone', 'realme', 'Realme Number Series', 'Realme 10', 'realme-10', 'RMX3630', 2022, 'Smartphone 4G ringan dengan penutup belakang polikarbonat dan board bawah mudah dilepas.', ['Layar' => '6,4 inci Super AMOLED 90Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Bodi' => 'Polikarbonat']],
+            ['handphone', 'realme', 'Realme Number Series', 'Realme 9 Pro', 'realme-9-pro', 'RMX3472', 2022, 'Layar IPS 120Hz dengan konektor baterai dan fleksibel layar tersusun rapi di bawah pelindung plastik.', ['Layar' => '6,6 inci IPS LCD 120Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Baut' => 'Phillips #000']],
+            ['handphone', 'realme', 'Realme Number Series', 'Realme 3', 'realme-3', 'RMX1825', 2019, 'Smartphone dengan penutup belakang polikarbonat klip dan tab penarik baterai sehingga mudah dibuka untuk pemula.', ['Layar' => '6,22 inci IPS LCD', 'Baterai' => '4.230 mAh (dengan pull-tab)', 'Port' => 'Micro-USB', 'Bodi' => 'Polikarbonat model klip']],
+            ['handphone', 'realme', 'Realme C Series', 'Realme C67', 'realme-c67', 'RMX3890', 2023, 'Model entry-level bodi tipis dengan penutup belakang datar dan baterai dilengkapi tab penarik.', ['Layar' => '6,72 inci IPS LCD 90Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Baterai' => 'Pull-tab plastik']],
+            ['handphone', 'realme', 'Realme C Series', 'Realme C55', 'realme-c55', 'RMX3710', 2023, 'Smartphone ekonomis dengan komponen port charger, mikrofon, dan speaker terpisah dari mainboard.', ['Layar' => '6,72 inci IPS LCD 90Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Akses Dalam' => 'Penutup belakang']],
+            ['handphone', 'realme', 'Realme C Series', 'Realme C53', 'realme-c53', 'RMX3760', 2023, 'Desain rangka klip ramah servis yang memudahkan penggantian layar LCD maupun baterai.', ['Layar' => '6,74 inci IPS LCD 90Hz', 'Baterai' => '5.000 mAh', 'Port' => 'USB Type-C modular', 'Bodi' => 'Polikarbonat']],
+
+            // =========================================================
+            // 2. TABLET (4 Vendor = 34 Model)
+            // =========================================================
+
+            // Apple Tablet (4 Series: iPad Pro, iPad Air, iPad, iPad mini)
+            ['tablet', 'apple', 'iPad Pro', 'iPad Pro 13 inci (M4)', 'ipad-pro-13-m4', 'A2925', 2024, 'Tablet sangat tipis dengan panel Tandem OLED laminasi penuh dan strip perekat tarik baru pada baterai.', ['Layar' => '13 inci Ultra Retina XDR OLED', 'Baterai' => '38,99 Wh Li-Polymer', 'Port' => 'Thunderbolt / USB-C', 'Akses Servis' => 'Buka dari sisi layar']],
+            ['tablet', 'apple', 'iPad Pro', 'iPad Pro 11 inci (M4)', 'ipad-pro-11-m4', 'A2836', 2024, 'iPad Pro 11 inci dengan baterai bersel tarik dan modul port USB-C modular.', ['Layar' => '11 inci Ultra Retina XDR OLED', 'Baterai' => '31,29 Wh Li-Polymer', 'Port' => 'Thunderbolt / USB-C', 'Catatan Servis' => 'Perekat layar kuat']],
+            ['tablet', 'apple', 'iPad Pro', 'iPad Pro 12,9 inci (Gen 6)', 'ipad-pro-12-9-gen-6', 'A2436', 2022, 'Tablet layar mini-LED dengan sensor Face ID sensitif pada tepi atas bingkai layar.', ['Layar' => '12,9 inci Liquid Retina XDR', 'Baterai' => '40,88 Wh Li-Polymer', 'Port' => 'Thunderbolt / USB-C', 'Catatan Servis' => 'Jaga fleksibel Face ID']],
+            ['tablet', 'apple', 'iPad Air', 'iPad Air 11 inci (M2)', 'ipad-air-11-m2', 'A2902', 2024, 'Kamera depan berpindah ke sisi lanskap dengan layar laminasi penuh yang memerlukan pemanasan tepi merata.', ['Layar' => '10,9 inci Liquid Retina', 'Baterai' => '28,93 Wh Li-Polymer', 'Port' => 'USB Type-C', 'Akses Servis' => 'Dari sisi layar']],
+            ['tablet', 'apple', 'iPad Air', 'iPad Air Generasi 5', 'ipad-air-5', 'A2588', 2022, 'Tablet 10,9 inci dengan layar laminasi penuh dan perekat layar yang cukup kuat. Membutuhkan kehati-hatian ekstra pada kabel fleksibel Touch ID.', ['Layar' => '10,9 inci Liquid Retina (laminated)', 'Baterai' => '28,6 Wh Li-Polymer', 'Port' => 'USB Type-C', 'Catatan Servis' => 'Layar dan kaca menyatu']],
+            ['tablet', 'apple', 'iPad Air', 'iPad Air Generasi 4', 'ipad-air-4', 'A2316', 2020, 'Desain tepi datar generasi awal iPad Air dengan tombol daya Touch ID di sudut atas.', ['Layar' => '10,9 inci Liquid Retina', 'Baterai' => '28,6 Wh Li-Polymer', 'Port' => 'USB Type-C', 'Catatan Servis' => 'Layar laminated']],
+            ['tablet', 'apple', 'iPad', 'iPad Generasi 10', 'ipad-10', 'A2696', 2022, 'Kaca digitizer dan panel LCD terpisah (non-laminated) sehingga biaya ganti kaca pecah lebih hemat.', ['Layar' => '10,9 inci Liquid Retina (non-laminated)', 'Baterai' => '28,6 Wh Li-Polymer', 'Port' => 'USB Type-C', 'Akses Servis' => 'Kaca dan LCD terpisah']],
+            ['tablet', 'apple', 'iPad', 'iPad Generasi 9', 'ipad-9', 'A2602', 2021, 'iPad klasik dengan tombol Home dan kaca digitizer terpisah dari panel LCD.', ['Layar' => '10,2 inci Retina IPS (non-laminated)', 'Baterai' => '32,4 Wh Li-Polymer', 'Port' => 'Lightning', 'Catatan Servis' => 'Pindahkan tombol Home asli']],
+            ['tablet', 'apple', 'iPad mini', 'iPad mini (A17 Pro / Gen 7)', 'ipad-mini-7', 'A2993', 2024, 'Tablet ringkas 8,3 inci dengan baterai strip perekat dan konektor layar di sisi bawah.', ['Layar' => '8,3 inci Liquid Retina', 'Baterai' => '19,3 Wh Li-Polymer', 'Port' => 'USB Type-C', 'Akses Servis' => 'Buka dari sisi layar']],
+            ['tablet', 'apple', 'iPad mini', 'iPad mini Generasi 6', 'ipad-mini-6', 'A2567', 2021, 'Bodi kompak 8,3 inci dengan perekat sekeliling bezel dan baterai ber-pull-tab.', ['Layar' => '8,3 inci Liquid Retina', 'Baterai' => '19,3 Wh Li-Polymer', 'Port' => 'USB Type-C', 'Baterai' => 'Dilengkapi strip perekat']],
+
+            // Samsung Tablet (2 Series: Galaxy Tab S, Galaxy Tab A)
+            ['tablet', 'samsung', 'Galaxy Tab S Series', 'Samsung Galaxy Tab S9 Ultra', 'samsung-galaxy-tab-s9-ultra', 'SM-X910', 2023, 'Tablet layar 14,6 inci ber-rating IP68 dengan perekat layar penuh dan baterai besar 11.200 mAh.', ['Layar' => '14,6 inci Dynamic AMOLED 2X', 'Baterai' => '11.200 mAh', 'Port' => 'USB Type-C', 'Ketahanan' => 'Seal IP68']],
+            ['tablet', 'samsung', 'Galaxy Tab S Series', 'Samsung Galaxy Tab S9+', 'samsung-galaxy-tab-s9-plus', 'SM-X810', 2023, 'Layar AMOLED 12,4 inci yang dilepas dari depan setelah pemanasan bezel merata.', ['Layar' => '12,4 inci Dynamic AMOLED 2X', 'Baterai' => '10.090 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Dari sisi layar']],
+            ['tablet', 'samsung', 'Galaxy Tab S Series', 'Samsung Galaxy Tab S9', 'samsung-galaxy-tab-s9', 'SM-X710', 2023, 'Tablet 11 inci AMOLED dengan komponen port pengisian dan baterai modular setelah layar terbuka.', ['Layar' => '11 inci Dynamic AMOLED 2X', 'Baterai' => '8.400 mAh', 'Port' => 'USB Type-C', 'Ketahanan' => 'IP68']],
+            ['tablet', 'samsung', 'Galaxy Tab S Series', 'Samsung Galaxy Tab S9 FE', 'samsung-galaxy-tab-s9-fe', 'SM-X510', 2023, 'Tablet layar 10,9 inci dengan proteksi IP68. Pembukaan layar membutuhkan pemanasan merata di sekeliling bezel.', ['Layar' => '10,9 inci TFT LCD 90Hz', 'Baterai' => '8.000 mAh', 'Port' => 'USB Type-C', 'Ketahanan' => 'Seal perekat IP68']],
+            ['tablet', 'samsung', 'Galaxy Tab S Series', 'Samsung Galaxy Tab S8 Ultra', 'samsung-galaxy-tab-s8-ultra', 'SM-X900', 2022, 'Tablet besar dengan panel AMOLED sangat tipis yang rentan retak jika dicongkel terlalu dalam.', ['Layar' => '14,6 inci Super AMOLED', 'Baterai' => '11.200 mAh', 'Port' => 'USB Type-C', 'Catatan Servis' => 'Gunakan suction cup ganda']],
+            ['tablet', 'samsung', 'Galaxy Tab S Series', 'Samsung Galaxy Tab S8', 'samsung-galaxy-tab-s8', 'SM-X700', 2022, 'Panel LCD 11 inci dengan modul baterai dan speaker terpasang rapi memakai baut Phillips.', ['Layar' => '11 inci TFT LCD 120Hz', 'Baterai' => '8.000 mAh', 'Port' => 'USB Type-C', 'Baut' => 'Phillips #000']],
+            ['tablet', 'samsung', 'Galaxy Tab S Series', 'Samsung Galaxy Tab S7 FE', 'samsung-galaxy-tab-s7-fe', 'SM-T733', 2021, 'Tablet produktivitas 12,4 inci dengan baterai ganda 10.090 mAh dan board USB-C terpisah.', ['Layar' => '12,4 inci TFT LCD', 'Baterai' => '10.090 mAh', 'Port' => 'USB Type-C modular', 'Akses Servis' => 'Dari sisi layar']],
+            ['tablet', 'samsung', 'Galaxy Tab A Series', 'Samsung Galaxy Tab A9+', 'samsung-galaxy-tab-a9-plus', 'SM-X210', 2023, 'Tablet 11 inci bodi logam yang penutup belakangnya dapat dibuka memakai opening pick tanpa harus mengangkat layar.', ['Layar' => '11 inci TFT LCD 90Hz', 'Baterai' => '7.040 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Dari penutup belakang klip']],
+            ['tablet', 'samsung', 'Galaxy Tab A Series', 'Samsung Galaxy Tab A9', 'samsung-galaxy-tab-a9', 'SM-X110', 2023, 'Tablet kompak 8,7 inci dengan casing belakang klip yang ramah untuk perbaikan pemula.', ['Layar' => '8,7 inci TFT LCD', 'Baterai' => '5.100 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Penutup belakang klip']],
+            ['tablet', 'samsung', 'Galaxy Tab A Series', 'Samsung Galaxy Tab A8', 'samsung-galaxy-tab-a8', 'SM-X200', 2022, 'Tablet belajar populer dengan konstruksi pembukaan dari panel belakang dan baterai mudah dijangkau.', ['Layar' => '10,5 inci TFT LCD', 'Baterai' => '7.040 mAh', 'Port' => 'USB Type-C modular', 'Akses Servis' => 'Penutup belakang klip']],
+
+            // Xiaomi Tablet (2 Series: Xiaomi Pad, Redmi Pad — 7 model nyata)
+            ['tablet', 'xiaomi', 'Xiaomi Pad Series', 'Xiaomi Pad 6S Pro 12.4', 'xiaomi-pad-6s-pro', '24018RPACG', 2024, 'Tablet flagship 12,4 inci berdaya 120W dengan dua sel baterai internal dan pendingin grafit luas.', ['Layar' => '12,4 inci IPS LCD 144Hz', 'Baterai' => '10.000 mAh', 'Port' => 'USB Type-C 3.2', 'Akses Servis' => 'Dari sisi layar']],
+            ['tablet', 'xiaomi', 'Xiaomi Pad Series', 'Xiaomi Pad 6 Pro', 'xiaomi-pad-6-pro', '23046RP50C', 2023, 'Bodi aluminium unibody dengan modul layar terpasang perekat sekeliling rangka.', ['Layar' => '11 inci IPS LCD 144Hz', 'Baterai' => '8.600 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Sisi layar']],
+            ['tablet', 'xiaomi', 'Xiaomi Pad Series', 'Xiaomi Pad 6', 'xiaomi-pad-6', '23043RP34G', 2023, 'Tablet aluminium unibody dengan layar 11 inci 144Hz. Akses baterai dan mainboard dilakukan melalui pembukaan layar depan.', ['Layar' => '11 inci IPS LCD 144Hz', 'Baterai' => '8.840 mAh', 'Port' => 'USB Type-C 3.2', 'Bodi' => 'Aluminium unibody']],
+            ['tablet', 'xiaomi', 'Xiaomi Pad Series', 'Xiaomi Pad 5', 'xiaomi-pad-5', '21051182G', 2021, 'Penutup belakang plastik yang direkatkan sehingga baterai dan port dapat diakses dari belakang tanpa mengangkat LCD.', ['Layar' => '11 inci IPS LCD 120Hz', 'Baterai' => '8.720 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Penutup belakang']],
+            ['tablet', 'xiaomi', 'Redmi Pad Series', 'Redmi Pad Pro', 'redmi-pad-pro', '2405CRPFDG', 2024, 'Tablet 12,1 inci dengan baterai 10.000 mAh dan susunan komponen dalam yang rapi.', ['Layar' => '12,1 inci IPS LCD 120Hz', 'Baterai' => '10.000 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Dari sisi layar']],
+            ['tablet', 'xiaomi', 'Redmi Pad Series', 'Redmi Pad SE', 'redmi-pad-se', '23073RPBFG', 2023, 'Tablet 11 inci terjangkau dengan bodi logam unibody dan modul port USB-C modular.', ['Layar' => '11 inci IPS LCD 90Hz', 'Baterai' => '8.000 mAh', 'Port' => 'USB Type-C modular', 'Akses Servis' => 'Dari sisi layar']],
+            ['tablet', 'xiaomi', 'Redmi Pad Series', 'Redmi Pad', 'redmi-pad', '22081283G', 2022, 'Tablet 10,61 inci unibody logam dengan akses servis melalui pelepasan panel layar depan.', ['Layar' => '10,61 inci IPS LCD 90Hz', 'Baterai' => '8.000 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Dari sisi layar']],
+
+            // Lenovo Tablet (3 Series: Tab P, Tab M, Legion Tab — 7 model nyata)
+            ['tablet', 'lenovo', 'Lenovo Tab P Series', 'Lenovo Tab P12', 'lenovo-tab-p12', 'TB370FU', 2023, 'Tablet layar besar 12,7 inci 3K dengan baterai 10.200 mAh dan pembukaan dari sisi layar.', ['Layar' => '12,7 inci LTPS LCD', 'Baterai' => '10.200 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Dari sisi layar']],
+            ['tablet', 'lenovo', 'Lenovo Tab P Series', 'Lenovo Tab P11 Pro (Gen 2)', 'lenovo-tab-p11-pro-gen-2', 'TB132FU', 2022, 'Panel OLED 11,2 inci tipis dengan empat speaker JBL dan konektor baterai mudah diakses.', ['Layar' => '11,2 inci OLED 120Hz', 'Baterai' => '8.200 mAh', 'Port' => 'USB Type-C 3.2', 'Catatan Servis' => 'Hati-hati pada panel OLED']],
+            ['tablet', 'lenovo', 'Lenovo Tab P Series', 'Lenovo Tab P11 (Gen 2)', 'lenovo-tab-p11-gen-2', 'TB350FU', 2022, 'Tablet 11,5 inci dengan bodi dua warna dan baterai 7.700 mAh.', ['Layar' => '11,5 inci IPS LCD 120Hz', 'Baterai' => '7.700 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Dari sisi layar']],
+            ['tablet', 'lenovo', 'Lenovo Tab M Series', 'Lenovo Tab M11', 'lenovo-tab-m11', 'TB330FU', 2024, 'Tablet pelajar 11 inci dengan bodi logam ringan dan tata letak internal sederhana.', ['Layar' => '11 inci IPS LCD 90Hz', 'Baterai' => '7.040 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Buka bingkai layar']],
+            ['tablet', 'lenovo', 'Lenovo Tab M Series', 'Lenovo Tab M10 Plus (Gen 3)', 'lenovo-tab-m10-plus-gen-3', 'TB125FU', 2022, 'Tablet 10,6 inci dengan casing belakang klip logam-plastik yang relatif mudah dibuka.', ['Layar' => '10,61 inci IPS LCD', 'Baterai' => '7.700 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Penutup belakang']],
+            ['tablet', 'lenovo', 'Lenovo Tab M Series', 'Lenovo Tab M9', 'lenovo-tab-m9', 'TB310FU', 2023, 'Tablet 9 inci ringan dengan baterai 5.100 mAh dan board bawah mudah diganti.', ['Layar' => '9 inci IPS LCD', 'Baterai' => '5.100 mAh', 'Port' => 'USB Type-C', 'Akses Servis' => 'Penutup belakang klip']],
+            ['tablet', 'lenovo', 'Lenovo Legion Tab', 'Lenovo Legion Tab (Y700)', 'lenovo-legion-tab', 'TB320FC', 2024, 'Tablet gaming 8,8 inci dengan dua port USB-C dan sistem pendingin vapor chamber internal.', ['Layar' => '8,8 inci IPS LCD 144Hz', 'Baterai' => '6.550 mAh', 'Port' => 'Dual USB Type-C', 'Pendingin' => 'Vapor chamber internal']],
+
+            // =========================================================
+            // 3. LAPTOP (4 Vendor x 10 Model = 40 Model)
+            // =========================================================
+
+            // ASUS Laptop (4 Series: ROG, TUF Gaming, Zenbook, VivoBook)
+            ['laptop', 'asus', 'ASUS ROG', 'ASUS ROG Zephyrus G14 (2024)', 'asus-rog-zephyrus-g14-2024', 'GA403', 2024, 'Laptop gaming CNC aluminium dengan tiga kipas pendingin, slot SSD M.2 modular, dan baterai baut.', ['Layar' => '14 inci OLED 120Hz', 'Penyimpanan' => '1x M.2 NVMe', 'Pendingin' => 'Tri-fan + Liquid Metal', 'Akses' => 'Penutup bawah Torx T5']],
+            ['laptop', 'asus', 'ASUS ROG', 'ASUS ROG Strix G16', 'asus-rog-strix-g16', 'G614JV', 2023, 'Laptop gaming performa tinggi dengan dua slot RAM SO-DIMM, dua slot SSD M.2, dan kipas besar yang mudah dibersihkan.', ['Layar' => '16 inci IPS 165Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'asus', 'ASUS ROG', 'ASUS ROG Flow X13', 'asus-rog-flow-x13', 'GV302', 2023, 'Laptop konvertibel 13 inci bertenaga GPU diskrit dengan sistem dual-fan rapat dan SSD M.2 2230.', ['Layar' => '13,4 inci 2-in-1 165Hz', 'Penyimpanan' => 'M.2 2230 NVMe', 'Pendingin' => 'Dual Arc Flow Fan', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'asus', 'ASUS TUF Gaming', 'ASUS TUF Gaming A15', 'asus-tuf-gaming-a15', 'FA507NV', 2023, 'Laptop gaming sangat ramah servis: dua slot RAM, dua slot SSD, kipas kembar, dan jalur heatpipe lebar.', ['Layar' => '15,6 inci IPS 144Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Baterai' => '90 Wh baut standar']],
+            ['laptop', 'asus', 'ASUS TUF Gaming', 'ASUS TUF Gaming F15', 'asus-tuf-gaming-f15', 'FX507ZC4', 2023, 'Varian Intel seri TUF dengan baut captive pada sudut penutup bawah yang memudahkan perawatan debu dan pasta termal.', ['Layar' => '15,6 inci IPS 144Hz', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'asus', 'ASUS Zenbook', 'ASUS Zenbook 14 OLED', 'asus-zenbook-14-oled', 'UX3405MA', 2024, 'Ultrabook tipis aluminium dengan SSD M.2 dan baterai mudah dilepas memakai obeng Torx T5.', ['Layar' => '14 inci 3K OLED 120Hz', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '75 Wh baut', 'Akses' => 'Penutup bawah Torx T5']],
+            ['laptop', 'asus', 'ASUS Zenbook', 'ASUS Zenbook S 13 OLED', 'asus-zenbook-s-13-oled', 'UX5304VA', 2023, 'Ultrabook 1 kg dengan dua kipas tipis dan penyimpanan SSD M.2 2280 yang dapat ditingkatkan.', ['Layar' => '13,3 inci 2.8K OLED', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '63 Wh', 'Akses' => 'Penutup bawah Torx T5']],
+            ['laptop', 'asus', 'ASUS VivoBook', 'ASUS VivoBook 14', 'asus-vivobook-14-a1404', 'A1404ZA', 2023, 'Laptop harian 14 inci dengan penutup bawah sekrup Phillips standar yang mudah dibuka untuk pembersihan kipas, upgrade SSD/RAM, dan ganti pasta termal.', ['Layar' => '14 inci FHD IPS', 'Penyimpanan' => 'M.2 NVMe SSD (modular)', 'Pendingin' => 'Single fan + 1 heatpipe tembaga', 'Baut Bawah' => 'Phillips #0 / #000']],
+            ['laptop', 'asus', 'ASUS VivoBook', 'ASUS VivoBook 15 OLED', 'asus-vivobook-15-oled', 'A1505ZA', 2023, 'Laptop layar OLED 15,6 inci dengan slot SSD M.2, satu slot RAM tambahan, dan kipas mudah dijangkau.', ['Layar' => '15,6 inci FHD OLED', 'RAM' => 'Onboard + 1x SO-DIMM', 'Penyimpanan' => '1x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'asus', 'ASUS VivoBook', 'ASUS VivoBook Go 14', 'asus-vivobook-go-14', 'E1404FA', 2023, 'Laptop pelajar ringkas dengan desain bodi plastik kokoh, baut seragam, dan baterai modular.', ['Layar' => '14 inci FHD', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '42 Wh baut', 'Akses' => 'Penutup bawah Phillips']],
+
+            // Acer Laptop (4 Series: Acer Nitro, Acer Predator, Acer Aspire, Acer Swift)
+            ['laptop', 'acer', 'Acer Nitro', 'Acer Nitro 5 (AN515-58)', 'acer-nitro-5-an515-58', 'AN515-58', 2023, 'Laptop gaming populer dengan pendingin kipas ganda, dua slot RAM, dua slot M.2 NVMe, serta satu bay SATA 2,5 inci.', ['Layar' => '15,6 inci IPS 144Hz', 'RAM' => '2x DDR4/DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe + 1x SATA', 'Pendingin' => 'Dual-fan + 4 ventilasi']],
+            ['laptop', 'acer', 'Acer Nitro', 'Acer Nitro V 15', 'acer-nitro-v-15', 'ANV15-51', 2024, 'Seri Nitro generasi baru berbodi lebih ramping dengan dua slot RAM DDR5 dan dua slot SSD M.2.', ['Layar' => '15,6 inci IPS 144Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Akses' => '11 baut Phillips standar']],
+            ['laptop', 'acer', 'Acer Nitro', 'Acer Nitro 16', 'acer-nitro-16', 'AN16-41', 2023, 'Laptop gaming 16 inci dengan pasta termal liquid metal pada CPU dan tata letak internal sangat mudah diakses.', ['Layar' => '16 inci WUXGA 165Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Pendingin' => 'Dual-fan + Liquid Metal']],
+            ['laptop', 'acer', 'Acer Predator', 'Acer Predator Helios Neo 16', 'acer-predator-helios-neo-16', 'PHN16-71', 2023, 'Laptop gaming kelas atas memakai kipas logam AeroBlade 3D dan dua slot memori serta penyimpanan NVMe.', ['Layar' => '16 inci WQXGA 165Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Pendingin' => 'AeroBlade 3D + Liquid Metal']],
+            ['laptop', 'acer', 'Acer Predator', 'Acer Predator Triton 14', 'acer-predator-triton-14', 'PT14-51', 2023, 'Laptop gaming tipis 14 inci berbodi logam dengan penutup bawah sekrup Torx dan pendingin rapat.', ['Layar' => '14 inci Mini-LED 250Hz', 'Penyimpanan' => '1x M.2 NVMe', 'Pendingin' => 'Dual AeroBlade Fan', 'Akses' => 'Penutup bawah Torx T6']],
+            ['laptop', 'acer', 'Acer Aspire', 'Acer Aspire 5 (A514-56P)', 'acer-aspire-5-a514-56p', 'A514-56P', 2023, 'Laptop kerja dan kuliah dengan kipas ganda ringan, SSD M.2 modular, dan akses servis sederhana.', ['Layar' => '14 inci WUXGA IPS', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '50 Wh baut', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'acer', 'Acer Aspire', 'Acer Aspire 3 (A315-59)', 'acer-aspire-3-a315-59', 'A315-59', 2023, 'Laptop 15,6 inci ekonomis dengan dua slot RAM SO-DIMM dan dua slot penyimpanan untuk upgrade mudah.', ['Layar' => '15,6 inci FHD', 'RAM' => '2x DDR4 SO-DIMM', 'Penyimpanan' => 'M.2 NVMe + SATA', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'acer', 'Acer Aspire', 'Acer Aspire Vero 14', 'acer-aspire-vero-14', 'AV14-52P', 2023, 'Laptop ramah lingkungan yang dirancang khusus agar mudah diperbaiki dengan sekrup Phillips standar tanpa lem permanen.', ['Layar' => '14 inci FHD IPS', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '50 Wh baut', 'Keunggulan' => 'Desain modular mudah bongkar']],
+            ['laptop', 'acer', 'Acer Swift', 'Acer Swift Go 14 OLED', 'acer-swift-go-14-oled', 'SFG14-71', 2023, 'Ultrabook ringan dengan dua slot SSD M.2 dan pendingin TwinAir yang mudah dibersihkan.', ['Layar' => '14 inci 2.8K OLED 90Hz', 'Penyimpanan' => '2x M.2 NVMe', 'Pendingin' => 'TwinAir dual-fan', 'Akses' => 'Penutup bawah Torx T6']],
+            ['laptop', 'acer', 'Acer Swift', 'Acer Swift 3 (SF314-512)', 'acer-swift-3-sf314-512', 'SF314-512', 2022, 'Ultrabook bodi aluminium dengan kipas ganda, kartu Wi-Fi modular, dan dua slot SSD M.2.', ['Layar' => '14 inci QHD IPS', 'Penyimpanan' => '2x M.2 NVMe', 'Baterai' => '56 Wh baut', 'Akses' => 'Penutup bawah Torx T6']],
+
+            // Lenovo Laptop (4 Series: ThinkPad, Legion, IdeaPad, Yoga)
+            ['laptop', 'lenovo', 'ThinkPad', 'Lenovo ThinkPad X1 Carbon Gen 10', 'lenovo-thinkpad-x1-carbon-gen-10', '21CB', 2022, 'Ultrabook bisnis berbahan serat karbon dengan penutup bawah captive screws yang dirancang untuk kemudahan perawatan kipas, SSD, dan baterai.', ['Layar' => '14 inci WUXGA IPS', 'Penyimpanan' => 'M.2 2280 NVMe SSD', 'RAM' => 'LPDDR5 (soldered)', 'Baut Bawah' => 'Captive Phillips screws']],
+            ['laptop', 'lenovo', 'ThinkPad', 'Lenovo ThinkPad T14 Gen 4', 'lenovo-thinkpad-t14-gen-4', '21HD', 2023, 'Standar laptop bisnis yang memiliki dokumentasi Hardware Maintenance Manual lengkap dengan baterai dan keyboard modular.', ['Layar' => '14 inci WUXGA IPS', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '52,5 Wh baut', 'Akses' => 'Captive Phillips screws']],
+            ['laptop', 'lenovo', 'ThinkPad', 'Lenovo ThinkPad L14 Gen 4', 'lenovo-thinkpad-l14-gen-4', '21H1', 2023, 'Laptop korporasi sangat modular dengan dua slot RAM SO-DIMM penuh dan slot SSD mudah dijangkau.', ['Layar' => '14 inci FHD IPS', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => '1x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'lenovo', 'Legion', 'Lenovo Legion Slim 5 16', 'lenovo-legion-slim-5-16', '16APH8', 2023, 'Laptop gaming berpendingin Coldfront dengan pelindung logam di atas slot RAM dan dua slot SSD M.2.', ['Layar' => '16 inci WQXGA 165Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Pendingin' => 'Coldfront dual-fan']],
+            ['laptop', 'lenovo', 'Legion', 'Lenovo Legion Pro 5i 16', 'lenovo-legion-pro-5i-16', '16IRX8', 2023, 'Performa desktop-replacement dengan heatsink besar dan akses pembersihan kipas dari bawah.', ['Layar' => '16 inci WQXGA 240Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'lenovo', 'Legion', 'Lenovo LOQ 15IRH8', 'lenovo-loq-15irh8', '82XV', 2023, 'Lini gaming penerus IdeaPad Gaming dengan dua slot RAM, dua slot SSD, dan pendingin ganda.', ['Layar' => '15,6 inci FHD 144Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'lenovo', 'IdeaPad', 'Lenovo IdeaPad Slim 5 14', 'lenovo-ideapad-slim-5-14', '14IRL8', 2023, 'Laptop ringkas bodi aluminium dengan baterai baut dan SSD M.2 mudah diganti.', ['Layar' => '14 inci WUXGA OLED', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '56,6 Wh', 'Akses' => 'Penutup bawah Torx T5']],
+            ['laptop', 'lenovo', 'IdeaPad', 'Lenovo IdeaPad Slim 3 14', 'lenovo-ideapad-slim-3-14', '14IAN8', 2023, 'Laptop pelajar dengan penutup bawah 10 sekrup Phillips dan jalur perawatan kipas sederhana.', ['Layar' => '14 inci FHD', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '47 Wh', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'lenovo', 'Yoga', 'Lenovo Yoga Slim 7i Pro', 'lenovo-yoga-slim-7i-pro', '14IAH7', 2022, 'Ultrabook kreator dengan dual-fan rapat dan akses baterai melalui penutup bawah Torx.', ['Layar' => '14 inci 2.8K IPS 90Hz', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '61 Wh', 'Akses' => 'Penutup bawah Torx T5']],
+            ['laptop', 'lenovo', 'Yoga', 'Lenovo Yoga 7 2-in-1', 'lenovo-yoga-7-2-in-1', '14IRL8', 2023, 'Laptop layar sentuh lipat 360 derajat dengan engsel kokoh dan SSD M.2 2242 modular.', ['Layar' => '14 inci OLED Touch 360', 'Penyimpanan' => '1x M.2 2242 NVMe', 'Baterai' => '71 Wh', 'Akses' => 'Penutup bawah Torx T5']],
+
+            // HP Laptop (4 Series: HP Pavilion, HP Victus, HP Omen, HP Envy & EliteBook)
+            ['laptop', 'hp', 'HP Pavilion', 'HP Pavilion Aero 13', 'hp-pavilion-aero-13', '13-be2000', 2023, 'Laptop magnesium di bawah 1 kg dengan baut tersembunyi di bawah strip karet bawah.', ['Layar' => '13,3 inci WUXGA IPS', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '43 Wh', 'Catatan Servis' => 'Baut di bawah karet kaki']],
+            ['laptop', 'hp', 'HP Pavilion', 'HP Pavilion Plus 14', 'hp-pavilion-plus-14', '14-ey0000', 2023, 'Laptop layar OLED 14 inci dengan sistem kipas ganda dan modul SSD M.2 standar.', ['Layar' => '14 inci 2.8K OLED', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '68 Wh', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'hp', 'HP Pavilion', 'HP Pavilion 15', 'hp-pavilion-15', '15-eg3000', 2023, 'Laptop 15,6 inci dengan dua slot RAM SO-DIMM dan baterai baut yang mudah diganti.', ['Layar' => '15,6 inci FHD IPS', 'RAM' => '2x DDR4 SO-DIMM', 'Penyimpanan' => '1x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'hp', 'HP Victus', 'HP Victus 15', 'hp-victus-15', '15-fa1000', 2023, 'Laptop gaming entry-level dengan dua slot RAM, dua kipas berdampingan, dan akses penutup bawah tanpa baut tersembunyi.', ['Layar' => '15,6 inci FHD 144Hz', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => '1x M.2 NVMe', 'Akses' => '8 baut Phillips']],
+            ['laptop', 'hp', 'HP Victus', 'HP Victus 16', 'hp-victus-16', '16-r0000', 2023, 'Layar 16,1 inci dengan ruang termal lapang dan baterai 70 Wh baut standar.', ['Layar' => '16,1 inci FHD 144Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '1x M.2 NVMe', 'Pendingin' => 'Dual-fan Omen Tempest']],
+            ['laptop', 'hp', 'HP Omen', 'HP Omen 16', 'hp-omen-16', '16-wf0000', 2023, 'Laptop gaming flagship dengan dua slot RAM, dua slot SSD M.2, dan ventilasi empat arah.', ['Layar' => '16,1 inci QHD 240Hz', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'hp', 'HP Omen', 'HP Omen Transcend 14', 'hp-omen-transcend-14', '14-fb0000', 2024, 'Laptop gaming ultra-portabel dengan pendingin vapor chamber dan layar OLED.', ['Layar' => '14 inci 2.8K OLED 120Hz', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '71 Wh', 'Akses' => 'Penutup bawah Phillips']],
+            ['laptop', 'hp', 'HP Envy & EliteBook', 'HP Envy x360 14', 'hp-envy-x360-14', '14-fc0000', 2024, 'Laptop 2-in-1 dengan layar OLED sentuh, SSD M.2 modular, dan kartu Wi-Fi dapat diganti.', ['Layar' => '14 inci 2.8K OLED Touch', 'Penyimpanan' => '1x M.2 NVMe', 'Baterai' => '59 Wh', 'Akses' => 'Penutup bawah Torx T5']],
+            ['laptop', 'hp', 'HP Envy & EliteBook', 'HP EliteBook 840 G10', 'hp-elitebook-840-g10', '840-G10', 2023, 'Laptop bisnis ber-skor kemudahan servis tinggi: 5 baut captive, dua slot RAM, SSD M.2, dan baterai modular.', ['Layar' => '14 inci WUXGA IPS', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => '1x M.2 NVMe', 'Akses' => '5 baut captive Phillips']],
+            ['laptop', 'hp', 'HP Envy & EliteBook', 'HP ProBook 440 G10', 'hp-probook-440-g10', '440-G10', 2023, 'Laptop bisnis terjangkau dengan dua slot RAM dan akses perawatan kipas sangat mudah.', ['Layar' => '14 inci FHD IPS', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => '1x M.2 NVMe', 'Akses' => 'Penutup bawah Phillips']],
+
+            // =========================================================
+            // 4. PC DESKTOP (4 Vendor x 8 Model = 32 Model)
+            // =========================================================
+
+            // MSI PC (3 Series: MAG Series, MPG Trident Series, PRO & Cubi Series)
+            ['pc', 'msi', 'MAG Series', 'MSI MAG Infinite S3 Desktop PC', 'msi-mag-infinite-s3', 'MAG-S3-13', 2023, 'Desktop PC gaming standar ATX/mATX dengan panel samping mudah dibuka untuk perawatan debu, pasta termal CPU, dan upgrade RAM/SSD.', ['Form Factor' => 'Mid-Tower Desktop', 'Pendingin' => 'Air Cooler standar', 'Slot Upgrade' => 'RAM DIMM, M.2 NVMe, PCIe GPU', 'PSU' => '500W 80+ Bronze']],
+            ['pc', 'msi', 'MAG Series', 'MSI MAG Codex 6', 'msi-mag-codex-6', 'CODEX-6-13', 2023, 'Desktop gaming berventilasi mesh depan dengan komponen mATX standar yang 100% modular.', ['Form Factor' => 'Mid-Tower', 'Pendingin' => 'Air Cooler 120mm', 'Slot Upgrade' => '2x DIMM, 2x M.2, PCIe x16', 'Akses' => 'Sekrup tangan belakang']],
+            ['pc', 'msi', 'MAG Series', 'MSI MAG Meta S', 'msi-mag-meta-s', 'META-S-5TH', 2022, 'PC desktop berbasis prosesor AMD Ryzen dengan soket AM4 dan pendingin standar mudah dibersihkan.', ['Form Factor' => 'Mid-Tower', 'Soket CPU' => 'AM4', 'Slot Upgrade' => 'RAM DIMM & SSD M.2', 'Akses' => 'Panel samping geser']],
+            ['pc', 'msi', 'MPG Trident Series', 'MSI MPG Trident AS', 'msi-mpg-trident-as', 'TRIDENT-AS-13', 2023, 'Desktop ringkas seukuran konsol dengan ruang GPU dan CPU terpisah pada dua sisi panel.', ['Form Factor' => 'Compact SFF 10L', 'Pendingin' => 'Silent Storm Cooling 3', 'RAM' => '2x SO-DIMM', 'Akses' => 'Dua panel samping']],
+            ['pc', 'msi', 'MPG Trident Series', 'MSI MPG Infinite X2', 'msi-mpg-infinite-x2', 'INFINITE-X2-14', 2024, 'Desktop flagship dengan pendingin cair AIO 240mm dan panel kaca tempered berengsel tanpa alat.', ['Form Factor' => 'Full/Mid-Tower', 'Pendingin' => 'AIO Liquid Cooler 240mm', 'Slot Upgrade' => '4x DDR5 DIMM', 'Akses' => 'Panel pintu tanpa alat']],
+            ['pc', 'msi', 'PRO & Cubi Series', 'MSI PRO DP21', 'msi-pro-dp21', 'DP21-13M', 2023, 'Mini PC kantor 2,3 liter dengan prosesor desktop soket LGA1700 dan penutup geser untuk upgrade RAM/SSD.', ['Form Factor' => 'Mini PC 2,3L', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => 'M.2 NVMe + 2,5 inci SATA', 'Akses' => '2 sekrup belakang']],
+            ['pc', 'msi', 'PRO & Cubi Series', 'MSI PRO DP180', 'msi-pro-dp180', 'DP180-13', 2023, 'Desktop kerja ringkas untuk kreator dengan pembaca kartu SD depan dan jalur kabel rapi.', ['Form Factor' => 'Micro-Tower 18L', 'Slot Upgrade' => '2x DIMM, M.2, PCIe', 'Pendingin' => 'Air Cooler', 'Akses' => 'Panel samping Phillips']],
+            ['pc', 'msi', 'PRO & Cubi Series', 'MSI Cubi 5 12M', 'msi-cubi-5-12m', 'CUBI-5-12M', 2023, 'Mini PC ultra-kompak 0,66 liter dengan pemasangan VESA dan akses bawah 4 sekrup.', ['Form Factor' => 'Ultra-Mini 0,66L', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => 'M.2 NVMe + SATA', 'Akses' => '4 sekrup penutup bawah']],
+
+            // ASUS PC (3 Series: ROG Strix Desktop, ProArt & Consumer, ExpertCenter)
+            ['pc', 'asus', 'ROG Strix Desktop', 'ASUS ROG Strix G16CH', 'asus-rog-strix-g16ch', 'G16CH', 2023, 'PC gaming tower dengan gagang jinjing atas, aliran udara vertikal, dan komponen ATX standar.', ['Form Factor' => 'Mid-Tower', 'Pendingin' => 'Tower Air / AIO Cooler', 'Slot Upgrade' => '4x DIMM, 2x M.2', 'Akses' => 'Panel samping standar']],
+            ['pc', 'asus', 'ROG Strix Desktop', 'ASUS ROG Strix G13CH', 'asus-rog-strix-g13ch', 'G13CH', 2023, 'Desktop gaming ringkas dengan motherboard mATX dan filter debu mudah dilepas.', ['Form Factor' => 'Compact Tower', 'Pendingin' => 'Air Cooler', 'Slot Upgrade' => 'RAM DIMM, M.2 NVMe', 'Akses' => 'Sekrup belakang']],
+            ['pc', 'asus', 'ROG Strix Desktop', 'ASUS ROG G22CH', 'asus-rog-g22ch', 'G22CH', 2023, 'PC gaming 10 liter berdesain tool-less yang seluruh panel atas dan sampingnya dapat digeser tanpa obeng.', ['Form Factor' => 'SFF 10L', 'Pendingin' => 'Air / AIO 240mm', 'RAM' => '2x DDR5 SO-DIMM', 'Akses' => 'Tool-less panel']],
+            ['pc', 'asus', 'ProArt & Consumer', 'ASUS ProArt Station PD5', 'asus-proart-station-pd5', 'PD500TE', 2023, 'Workstation kreator dengan tray hard disk bebas alat dan pendingin termal sunyi.', ['Form Factor' => 'Tower Workstation', 'Slot Upgrade' => '4x DIMM, 2x M.2, 2x HDD', 'Pendingin' => 'Air Cooler', 'Akses' => 'Tool-less HDD bay']],
+            ['pc', 'asus', 'ProArt & Consumer', 'ASUS S500SD Desktop', 'asus-s500sd-desktop', 'S500SD', 2022, 'Desktop keluarga dan kantor ringkas dengan komponen standar yang mudah dibersihkan.', ['Form Factor' => 'Mini Tower 15L', 'RAM' => '2x DDR4 DIMM', 'Penyimpanan' => 'M.2 NVMe + HDD', 'Akses' => 'Panel samping geser']],
+            ['pc', 'asus', 'ExpertCenter', 'ASUS ExpertCenter D5 Mini Tower', 'asus-expertcenter-d5-mt', 'D500TD', 2023, 'Desktop bisnis dengan sasis tanpa alat untuk akses cepat RAM, SSD, dan pembersihan debu.', ['Form Factor' => 'Mini Tower', 'Slot Upgrade' => '2x DIMM, 2x M.2', 'PSU' => '80+ Bronze', 'Akses' => 'Tool-less chassis']],
+            ['pc', 'asus', 'ExpertCenter', 'ASUS ExpertCenter D7 SFF', 'asus-expertcenter-d7-sff', 'D700SD', 2023, 'Desktop Small Form Factor untuk perkantoran dengan engsel drive cage lipat.', ['Form Factor' => 'Small Form Factor 9L', 'Slot Upgrade' => '4x DIMM, 2x M.2', 'Akses' => 'Engsel drive cage']],
+            ['pc', 'asus', 'ExpertCenter', 'ASUS ExpertCenter PN64', 'asus-expertcenter-pn64', 'PN64', 2023, 'Mini PC bisnis dengan tutup geser bawah untuk akses langsung ke dua slot RAM dan SSD M.2.', ['Form Factor' => 'Mini PC 0,9L', 'RAM' => '2x DDR5 SO-DIMM', 'Penyimpanan' => 'M.2 NVMe + SATA', 'Akses' => 'Tutup geser bawah']],
+
+            // Lenovo PC (3 Series: Legion Tower, ThinkCentre, IdeaCentre)
+            ['pc', 'lenovo', 'Legion Tower', 'Lenovo Legion Tower 5i Gen 8', 'lenovo-legion-tower-5i-gen-8', '90UU', 2023, 'PC gaming 26L dengan ventilasi depan penuh, 4 slot RAM, dan dudukan cooler standar.', ['Form Factor' => 'Mid-Tower 26L', 'Pendingin' => 'Tower Air Cooler 150W', 'Slot Upgrade' => '4x DDR5 DIMM, 2x M.2', 'Akses' => 'Panel samping sekrup tangan']],
+            ['pc', 'lenovo', 'Legion Tower', 'Lenovo Legion Tower 7i Gen 8', 'lenovo-legion-tower-7i-gen-8', '90V7', 2023, 'Desktop gaming flagship 34L dengan pendingin AIO 360mm dan ruang kabel luas.', ['Form Factor' => 'Full Tower 34L', 'Pendingin' => 'AIO Liquid Cooler 360mm', 'Slot Upgrade' => '4x DDR5 DIMM, 3x M.2', 'Akses' => 'Tool-less panel kaca']],
+            ['pc', 'lenovo', 'ThinkCentre', 'Lenovo ThinkCentre M70q Tiny Gen 4', 'lenovo-thinkcentre-m70q-tiny-gen-4', '12E3', 2023, 'Mini PC korporasi 1 liter yang dibuka hanya dengan 1 sekrup belakang untuk servis kipas, RAM, dan SSD.', ['Form Factor' => 'Tiny 1L', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => 'M.2 NVMe + SATA', 'Akses' => '1 sekrup tunggal belakang']],
+            ['pc', 'lenovo', 'ThinkCentre', 'Lenovo ThinkCentre M70t Tower', 'lenovo-thinkcentre-m70t-tower', '11T3', 2023, 'Desktop perkantoran 13,6L dengan klip biru bebas alat di seluruh komponen internal.', ['Form Factor' => 'Tower 13,6L', 'Slot Upgrade' => '4x DIMM, M.2, PCIe', 'Akses' => 'Klip biru tool-less']],
+            ['pc', 'lenovo', 'ThinkCentre', 'Lenovo ThinkCentre Neo 50s', 'lenovo-thinkcentre-neo-50s', '11T0', 2023, 'Desktop SFF hemat tempat dengan saluran udara khusus prosesor yang mudah dilepas.', ['Form Factor' => 'SFF 7,4L', 'RAM' => '2x DIMM', 'Penyimpanan' => 'M.2 NVMe + SATA', 'Akses' => 'Panel samping bebas alat']],
+            ['pc', 'lenovo', 'IdeaCentre', 'Lenovo IdeaCentre Gaming 5i', 'lenovo-ideacentre-gaming-5i', '90T1', 2022, 'PC gaming ringkas 17L dengan akses mudah ke kipas CPU, kartu grafis, dan SSD.', ['Form Factor' => 'Compact Tower 17L', 'RAM' => '2x DDR4 DIMM', 'Penyimpanan' => 'M.2 NVMe + HDD', 'Akses' => 'Panel samping geser']],
+            ['pc', 'lenovo', 'IdeaCentre', 'Lenovo IdeaCentre Tower 08IRH9', 'lenovo-ideacentre-tower-08irh9', '90XW', 2024, 'Desktop rumahan ringkas 8,2L yang mudah dirawat dari sisi panel samping.', ['Form Factor' => 'Compact 8,2L', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => 'M.2 NVMe', 'Akses' => '2 sekrup belakang']],
+            ['pc', 'lenovo', 'IdeaCentre', 'Lenovo IdeaCentre Mini', 'lenovo-ideacentre-mini', '01IRH8', 2023, 'Mini PC 1 liter dengan adaptor daya internal dan tutup atas jepit untuk akses RAM/SSD.', ['Form Factor' => 'Mini PC 1L', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => '2x M.2 NVMe', 'PSU' => '150W internal']],
+
+            // Dell PC (3 Series: OptiPlex, XPS & Inspiron, Alienware Aurora)
+            ['pc', 'dell', 'OptiPlex', 'Dell OptiPlex 7010 Micro', 'dell-optiplex-7010-micro', 'OPT-7010-MFF', 2023, 'Desktop bisnis mikro 1,2 liter yang penutup dan kipas blower-nya dapat dibuka tanpa obeng.', ['Form Factor' => 'Micro Form Factor', 'RAM' => '2x SO-DIMM', 'Penyimpanan' => 'M.2 NVMe + SATA', 'Akses' => 'Tool-less thumbscrew']],
+            ['pc', 'dell', 'OptiPlex', 'Dell OptiPlex 7010 SFF', 'dell-optiplex-7010-sff', 'OPT-7010-SFF', 2023, 'PC kantor SFF dengan kait pelepas cepat untuk drive bay dan shrouding CPU.', ['Form Factor' => 'Small Form Factor', 'RAM' => '2x DIMM', 'Penyimpanan' => 'M.2 NVMe + 3,5 inci HDD', 'Akses' => 'Kait bebas alat']],
+            ['pc', 'dell', 'OptiPlex', 'Dell OptiPlex 7020 Tower', 'dell-optiplex-7020-tower', 'OPT-7020-MT', 2024, 'Tower bisnis modular dengan dokumentasi Service Manual resmi lengkap dari Dell.', ['Form Factor' => 'Tower', 'RAM' => '4x DDR5 DIMM', 'Penyimpanan' => 'M.2 NVMe + SATA', 'Akses' => 'Kait panel samping']],
+            ['pc', 'dell', 'XPS & Inspiron', 'Dell XPS 8960 Desktop', 'dell-xps-8960', 'XPS-8960', 2023, 'Desktop kreator bertenaga dengan panel samping kait cepat dan dudukan PSU ayun.', ['Form Factor' => 'Mid-Tower', 'Pendingin' => 'Air / AIO 120mm', 'Slot Upgrade' => '2x DDR5 DIMM, 2x M.2', 'Akses' => 'Kait pelepas cepat']],
+            ['pc', 'dell', 'XPS & Inspiron', 'Dell Inspiron 3020 Desktop', 'dell-inspiron-3020', 'INS-3020', 2023, 'Desktop harian serbaguna dengan akses panel samping sederhana untuk servis kipas dan RAM.', ['Form Factor' => 'Compact Tower', 'RAM' => '2x DDR4 DIMM', 'Penyimpanan' => 'M.2 NVMe + SATA', 'Akses' => '2 sekrup belakang']],
+            ['pc', 'dell', 'XPS & Inspiron', 'Dell Inspiron 3030 Small Desktop', 'dell-inspiron-3030-small', 'INS-3030S', 2024, 'Desktop ramping 7,8 liter dengan perawatan komponen mudah dijangkau.', ['Form Factor' => 'Small Desktop', 'RAM' => '2x DDR5 DIMM', 'Penyimpanan' => 'M.2 NVMe', 'Akses' => 'Panel samping geser']],
+            ['pc', 'dell', 'Alienware Aurora', 'Dell Alienware Aurora R16', 'dell-alienware-aurora-r16', 'AWR16', 2023, 'Desktop gaming berdesain Legend 3 dengan pendingin cair 240mm dan aliran udara samping terbuka.', ['Form Factor' => 'Mid-Tower 25L', 'Pendingin' => 'AIO Liquid Cooler 240mm', 'Slot Upgrade' => '2x DDR5 DIMM, 2x M.2', 'Akses' => 'Kait samping cepat']],
+            ['pc', 'dell', 'Alienware Aurora', 'Dell Alienware Aurora R15', 'dell-alienware-aurora-r15', 'AWR15', 2023, 'PC gaming berpendingin cair dengan kipas intake ganda dan panel samping mudah dilepas.', ['Form Factor' => 'Mid-Tower', 'Pendingin' => 'AIO 240mm', 'Slot Upgrade' => '2x DDR5 DIMM, 2x M.2', 'Akses' => 'Tuas kait belakang']],
+
+            // =========================================================
+            // 5. MAC (1 Vendor Apple x 4 Series = 14 Model)
+            // =========================================================
+            ['mac', 'apple', 'MacBook Air', 'MacBook Air 13 inci (M3)', 'macbook-air-13-m3', 'A3113', 2024, 'Laptop tanpa kipas berbodi aluminium dengan 4 baut Pentalobe P5 bawah dan baterai ber-strip perekat tarik.', ['Layar' => '13,6 inci Liquid Retina', 'Baterai' => '52,6 Wh (pull-tab)', 'Port' => 'MagSafe 3 + 2x USB-C', 'Baut Bawah' => '4x Pentalobe P5']],
+            ['mac', 'apple', 'MacBook Air', 'MacBook Air 15 inci (M3)', 'macbook-air-15-m3', 'A3114', 2024, 'Varian layar 15,3 inci tanpa kipas dengan tata letak baterai sel besar yang dilepas lewat strip perekat.', ['Layar' => '15,3 inci Liquid Retina', 'Baterai' => '66,5 Wh (pull-tab)', 'Port' => 'MagSafe 3 + 2x USB-C', 'Baut Bawah' => '4x Pentalobe P5']],
+            ['mac', 'apple', 'MacBook Air', 'MacBook Air 13 inci (M2)', 'macbook-air-13-m2', 'A2681', 2022, 'Desain datar generasi baru dengan port MagSafe 3 modular dan papan USB-C dapat diganti terpisah.', ['Layar' => '13,6 inci Liquid Retina', 'Baterai' => '52,6 Wh (pull-tab)', 'Port' => 'MagSafe 3 + 2x USB-C', 'Baut Bawah' => '4x Pentalobe P5']],
+            ['mac', 'apple', 'MacBook Air', 'MacBook Air M1', 'macbook-air-m1-a2337', 'A2337', 2020, 'Laptop tipis tanpa kipas dengan casing aluminium. Menggunakan baut Pentalobe P5 di penutup bawah dan baterai ber-strip perekat.', ['Layar' => '13,3 inci Retina IPS', 'Baterai' => '49,9 Wh Li-Polymer', 'Pendingin' => 'Pasif (tanpa kipas)', 'Baut Bawah' => 'Pentalobe P5']],
+            ['mac', 'apple', 'MacBook Pro', 'MacBook Pro 14 inci (M3 Pro)', 'macbook-pro-14-m3-pro', 'A2992', 2023, 'MacBook Pro berpendingin kipas ganda dengan strip tarik baterai dan seluruh port samping bersifat modular.', ['Layar' => '14,2 inci Liquid Retina XDR', 'Baterai' => '72,4 Wh (pull-tab)', 'Pendingin' => 'Dual-fan', 'Baut Bawah' => '8x Pentalobe P5']],
+            ['mac', 'apple', 'MacBook Pro', 'MacBook Pro 16 inci (M3 Max)', 'macbook-pro-16-m3-max', 'A2991', 2023, 'Workstation portabel 16 inci dengan dua kipas besar, baterai 100 Wh ber-pull-tab, dan papan port modular.', ['Layar' => '16,2 inci Liquid Retina XDR', 'Baterai' => '100 Wh (pull-tab)', 'Pendingin' => 'Dual-fan besar', 'Baut Bawah' => '8x Pentalobe P5']],
+            ['mac', 'apple', 'MacBook Pro', 'MacBook Pro 14 inci (M2 Pro)', 'macbook-pro-14-m2-pro', 'A2779', 2023, 'Konstruksi sasis identik dengan generasi M1/M3 Pro dengan akses mudah ke kipas dan konektor baterai.', ['Layar' => '14,2 inci Liquid Retina XDR', 'Baterai' => '70 Wh (pull-tab)', 'Port' => 'MagSafe 3, HDMI, SD, 3x TB4', 'Baut Bawah' => '8x Pentalobe P5']],
+            ['mac', 'apple', 'MacBook Pro', 'MacBook Pro 13 inci (M2)', 'macbook-pro-13-m2', 'A2338', 2022, 'Desain Touch Bar dengan satu kipas aktif yang mudah dibersihkan setelah membuka penutup bawah Pentalobe.', ['Layar' => '13,3 inci Retina IPS', 'Baterai' => '58,2 Wh', 'Pendingin' => 'Single-fan', 'Baut Bawah' => '6x Pentalobe P5']],
+            ['mac', 'apple', 'MacBook Pro', 'MacBook Pro 16 inci (M1 Pro)', 'macbook-pro-16-m1-pro', 'A2485', 2021, 'Generasi pertama MacBook Pro desain baru dengan baterai ber-pull-tab yang tidak lagi dilem permanen.', ['Layar' => '16,2 inci Liquid Retina XDR', 'Baterai' => '100 Wh (pull-tab)', 'Pendingin' => 'Dual-fan', 'Baut Bawah' => '8x Pentalobe P5']],
+            ['mac', 'apple', 'iMac', 'iMac 24 inci (M3)', 'imac-24-m3', 'A2873', 2023, 'Komputer All-in-One sangat tipis dengan panel layar direkatkan menggunakan strip adhesive khusus di sekeliling bezel.', ['Layar' => '24 inci 4.5K Retina', 'Pendingin' => 'Dual-fan tipis', 'PSU' => 'Adaptor eksternal magnetik', 'Akses Servis' => 'Buka perekat layar']],
+            ['mac', 'apple', 'iMac', 'iMac 24 inci (M1)', 'imac-24-m1', 'A2438', 2021, 'iMac desain tipis berwarna dengan baterai CMOS coin-cell yang dapat diganti setelah membuka layar.', ['Layar' => '24 inci 4.5K Retina', 'Pendingin' => 'Dual-fan', 'PSU' => 'Adaptor eksternal', 'Akses Servis' => 'Strip perekat layar']],
+            ['mac', 'apple', 'iMac', 'iMac 27 inci Retina 5K (2020)', 'imac-27-5k-2020', 'A2115', 2020, 'iMac klasik dengan pintu akses RAM di bagian belakang yang dapat di-upgrade tanpa membongkar layar.', ['Layar' => '27 inci 5K Retina', 'RAM' => '4x SO-DIMM (pintu belakang)', 'Pendingin' => 'Blower fan internal', 'Akses RAM' => 'Tombol pelepas belakang']],
+            ['mac', 'apple', 'Mac mini & Studio', 'Mac mini (M2)', 'mac-mini-m2', 'A2686', 2023, 'Desktop ringkas aluminium yang penutup plastik bawah dan pelat antenanya mudah dibuka untuk membersihkan kipas.', ['Form Factor' => 'Desktop Mini', 'Pendingin' => 'Single blower fan', 'PSU' => '150W internal', 'Akses Servis' => 'Tutup plastik bawah + Torx T6']],
+            ['mac', 'apple', 'Mac mini & Studio', 'Mac Studio (M2 Max)', 'mac-studio-m2-max', 'A2901', 2023, 'Workstation ringkas dengan cincin karet bawah menyembunyikan 4 sekrup Torx dan dua kipas blower besar.', ['Form Factor' => 'Compact Workstation', 'Pendingin' => 'Dual blower fan', 'Penyimpanan' => 'Modul SSD dapat dilepas (proprietary)', 'Akses Servis' => '4 sekrup bawah cincin karet']],
+
+            // =========================================================
+            // 6. CONSOLE (4 Vendor, Maksimal Model Realistis = 18 Model)
+            // =========================================================
+
+            // Sony Console (2 Series: PlayStation 5, PlayStation 4 — 6 model)
+            ['console', 'sony', 'PlayStation 5', 'PlayStation 5 (Standard)', 'sony-playstation-5', 'CFI-1218A', 2020, 'Konsol game dengan pelat samping mudah dilepas tanpa alat untuk membersihkan lubang penangkap debu dan mengakses slot SSD M.2.', ['Pendingin' => 'Kipas 120mm + Liquid Metal', 'Penyimpanan' => 'Slot ekspansi M.2 NVMe', 'Akses Debu' => '2 lubang dust catcher', 'Pelat Samping' => 'Lepas geser tanpa alat']],
+            ['console', 'sony', 'PlayStation 5', 'PlayStation 5 Slim', 'sony-playstation-5-slim', 'CFI-2000', 2023, 'Versi ramping dengan 4 panel penutup modular serta drive Blu-ray yang dapat dilepas dan dipasang tanpa alat.', ['Pendingin' => 'Kipas 120mm + Liquid Metal', 'Penyimpanan' => '1TB + Slot M.2 NVMe', 'Drive Optik' => 'Modular lepas pasang', 'Pelat Samping' => '4 panel klip']],
+            ['console', 'sony', 'PlayStation 5', 'PlayStation 5 Pro', 'sony-playstation-5-pro', 'CFI-7000', 2024, 'Konsol PS5 performa tinggi dengan pintu akses cepat baru khusus baterai CMOS di bawah pelat samping.', ['Pendingin' => 'Kipas besar + Liquid Metal', 'Penyimpanan' => '2TB + Slot M.2 NVMe', 'Baterai CMOS' => 'Pintu akses khusus mudah ganti', 'Pelat Samping' => 'Panel klip']],
+            ['console', 'sony', 'PlayStation 4', 'PlayStation 4 Pro', 'sony-playstation-4-pro', 'CUH-7218B', 2018, 'Penutup atas bisa ditarik lepas untuk membersihkan kipas secara cepat, sementara penggantian pasta termal memerlukan obeng Torx T8 Security.', ['Pendingin' => 'Blower fan internal', 'Penyimpanan' => 'HDD/SSD 2,5 inci SATA', 'Baut' => 'Torx T8 Security', 'Akses Kipas' => 'Tutup atas klip']],
+            ['console', 'sony', 'PlayStation 4', 'PlayStation 4 Slim', 'sony-playstation-4-slim', 'CUH-2218A', 2016, 'Konsol tipis dengan tray hard disk samping 1 sekrup dan akses kipas atas yang praktis.', ['Pendingin' => 'Blower fan', 'Penyimpanan' => '2,5 inci SATA mudah ganti', 'Baut' => 'Torx T8 Security', 'Akses Kipas' => 'Tutup atas klip']],
+            ['console', 'sony', 'PlayStation 4', 'PlayStation 4 (Original)', 'sony-playstation-4-original', 'CUH-1206A', 2015, 'Generasi awal PS4 yang kerap membutuhkan pembersihan debu heatsink dan penggantian pasta termal rutin.', ['Pendingin' => 'Blower fan', 'Penyimpanan' => '2,5 inci SATA', 'Baut' => 'Torx T8 Security', 'Perawatan' => 'Pasta termal & debu heatsink']],
+
+            // Nintendo Console (2 Series: Switch Series, Handheld Classics — 5 model)
+            ['console', 'nintendo', 'Switch Series', 'Nintendo Switch OLED', 'nintendo-switch-oled', 'HEG-001', 2021, 'Konsol hibrida layar OLED 7 inci. Menggunakan sekrup Tri-Point Y00 pada casing belakang serta modul analog Joy-Con yang modular.', ['Layar' => '7 inci OLED', 'Baterai' => '4.310 mAh Li-Ion', 'Baut Casing' => 'Tri-Point Y00 & Phillips #000', 'Kontroler' => 'Joy-Con modular (bisa ganti analog)']],
+            ['console', 'nintendo', 'Switch Series', 'Nintendo Switch (V2 / HAC-001-01)', 'nintendo-switch-v2', 'HAC-001(-01)', 2019, 'Konsol hibrida LCD 6,2 inci dengan slot kartu microSD modular, kipas mudah dibersihkan, dan Joy-Con lepas pasang.', ['Layar' => '6,2 inci IPS LCD', 'Baterai' => '4.310 mAh Li-Ion', 'Baut Casing' => 'Tri-Point Y00', 'Pendingin' => 'Kipas + pasta termal']],
+            ['console', 'nintendo', 'Switch Series', 'Nintendo Switch Lite', 'nintendo-switch-lite', 'HDH-001', 2019, 'Varian genggam satu bodi yang penggantian analog stick-nya memerlukan pembukaan pelat belakang.', ['Layar' => '5,5 inci IPS LCD', 'Baterai' => '3.570 mAh Li-Ion', 'Baut Casing' => 'Tri-Point Y00 & Phillips', 'Catatan Servis' => 'Analog kanan butuh angkat mainboard']],
+            ['console', 'nintendo', 'Handheld Classics', 'New Nintendo 3DS XL', 'new-nintendo-3ds-xl', 'RED-001', 2015, 'Konsol layar ganda dengan baterai yang sangat mudah diganti dari dua sekrup tutup bawah, namun kabel engsel layar atas rumit.', ['Layar' => 'Dual LCD (3D atas + Touch bawah)', 'Baterai' => '1.750 mAh (mudah dilepas)', 'Baut' => 'Phillips #00', 'Catatan Servis' => 'Hati-hati fleksibel engsel']],
+            ['console', 'nintendo', 'Handheld Classics', 'New Nintendo 2DS XL', 'new-nintendo-2ds-xl', 'JAN-001', 2017, 'Handheld ringan tanpa 3D dengan modul speaker dan tombol bahu di casing belakang.', ['Layar' => 'Dual LCD', 'Baterai' => '1.300 mAh', 'Baut' => 'Tri-Point Y00', 'Catatan Servis' => 'Buka pelat belakang perlahan']],
+
+            // Microsoft Console (2 Series: Xbox Series, Xbox One — 4 model)
+            ['console', 'microsoft', 'Xbox Series', 'Xbox Series X', 'xbox-series-x', '1882', 2020, 'Konsol menara dengan desain interior sangat rapi: 2 sekrup belakang langsung membuka akses ke kipas 130mm dan heatsink besar.', ['Pendingin' => 'Kipas 130mm + Vapor Chamber', 'Penyimpanan' => 'SSD M.2 2230 internal', 'Baut' => 'Torx T8', 'Akses Servis' => 'Sangat mudah dibersihkan']],
+            ['console', 'microsoft', 'Xbox Series', 'Xbox Series S', 'xbox-series-s', '1883', 2020, 'Konsol ringkas serba digital dengan baut berkode warna hijau untuk menandai urutan pembongkaran.', ['Pendingin' => 'Kipas atas 120mm', 'Penyimpanan' => 'SSD M.2 2230 internal', 'Baut' => 'Torx T8 berkode warna', 'PSU' => 'Internal modular']],
+            ['console', 'microsoft', 'Xbox One', 'Xbox One X', 'xbox-one-x', '1787', 2017, 'Konsol 4K dengan pendingin vapor chamber dan HDD 2,5 inci yang dapat diganti memakai obeng Torx T8/T10.', ['Pendingin' => 'Blower + Vapor Chamber', 'Penyimpanan' => 'HDD 2,5 inci SATA', 'Baut' => 'Torx T8 & T10', 'Perawatan' => 'Pasta termal rutin']],
+            ['console', 'microsoft', 'Xbox One', 'Xbox One S', 'xbox-one-s', '1681', 2016, 'Konsol ramping dengan casing klip tanpa lem dan PSU internal yang langsung dapat diangkat.', ['Pendingin' => 'Kipas atas 120mm', 'Penyimpanan' => 'HDD 2,5 inci SATA', 'Baut' => 'Torx T8 & T10', 'Akses Servis' => 'Casing klip modular']],
+
+            // Valve Console (Tanpa Series -> langsung ke model Steam Deck, 3 model)
+            ['console', 'valve', null, 'Steam Deck OLED', 'steam-deck-oled', '1030', 2023, 'PC gaming genggam paling ramah perbaikan: sekrup Torx T6 langsung ke insert logam, SSD M.2 2230, kipas, dan stik analog modular.', ['Layar' => '7,4 inci HDR OLED 90Hz', 'Penyimpanan' => 'M.2 2230 NVMe (modular)', 'Baterai' => '50 Wh', 'Baut Bawah' => '8x Torx T6 insert logam']],
+            ['console', 'valve', null, 'Steam Deck LCD (256GB / 512GB)', 'steam-deck-lcd-512', '1010', 2022, 'Handheld PC modular dengan ketersediaan suku cadang resmi luas dan pelepasan SSD, kipas, serta tombol bahu tanpa solder.', ['Layar' => '7 inci IPS LCD', 'Penyimpanan' => 'M.2 2230 NVMe', 'Baterai' => '40 Wh', 'Baut Bawah' => '8x Phillips #1']],
+            ['console', 'valve', null, 'Steam Deck LCD (64GB eMMC)', 'steam-deck-lcd-64', '1010-64', 2022, 'Model dasar yang paling sering di-upgrade ke SSD M.2 2230 kapasitas besar oleh pengguna.', ['Layar' => '7 inci IPS LCD', 'Penyimpanan' => '64GB eMMC (slot M.2 2230)', 'Baterai' => '40 Wh', 'Akses Servis' => 'Keluarkan microSD sebelum buka']],
         ];
 
-        foreach ($devices as $device) {
-            Device::updateOrCreate(['slug' => $device['slug']], $device);
+        foreach ($rows as [$catSlug, $brandSlug, $series, $name, $slug, $modelNumber, $releaseYear, $description, $specs]) {
+            if (! isset($categories[$catSlug], $brands[$brandSlug])) {
+                continue;
+            }
+
+            Device::updateOrCreate(
+                ['slug' => $slug],
+                [
+                    'device_category_id' => $categories[$catSlug],
+                    'brand_id' => $brands[$brandSlug],
+                    'series' => $series,
+                    'series_slug' => $series ? Str::slug($series) : null,
+                    'name' => $name,
+                    'model_number' => $modelNumber,
+                    'release_year' => $releaseYear,
+                    'description' => $description,
+                    'specifications' => $specs,
+                    'is_active' => true,
+                ]
+            );
         }
     }
 }

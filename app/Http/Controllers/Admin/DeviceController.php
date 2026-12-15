@@ -12,6 +12,7 @@ use App\Support\MediaStorage;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class DeviceController extends Controller
@@ -39,6 +40,7 @@ class DeviceController extends Controller
         $validated = $request->validate([
             'device_category_id' => ['required', 'exists:device_categories,id'],
             'brand_id' => ['required', 'exists:brands,id'],
+            'series' => ['nullable', 'string', 'max:120'],
             'name' => ['required', 'string', 'max:255'],
             'model_number' => ['nullable', 'string', 'max:100'],
             'release_year' => ['nullable', 'integer', 'min:1990', 'max:2100'],
@@ -48,6 +50,9 @@ class DeviceController extends Controller
             'is_active' => ['nullable', 'boolean'],
         ]);
 
+        $seriesTrimmed = trim((string) ($validated['series'] ?? ''));
+        $validated['series'] = $seriesTrimmed !== '' ? $seriesTrimmed : null;
+        $validated['series_slug'] = $validated['series'] ? Str::slug($validated['series']) : null;
         $validated['slug'] = SlugGenerator::unique(Device::class, $validated['name']);
         $validated['is_active'] = $request->boolean('is_active', true);
         $validated['specifications'] = $this->parseSpecifications($request->input('specifications_text'));
@@ -79,6 +84,7 @@ class DeviceController extends Controller
         $validated = $request->validate([
             'device_category_id' => ['required', 'exists:device_categories,id'],
             'brand_id' => ['required', 'exists:brands,id'],
+            'series' => ['nullable', 'string', 'max:120'],
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255'],
             'model_number' => ['nullable', 'string', 'max:100'],
@@ -89,6 +95,9 @@ class DeviceController extends Controller
             'is_active' => ['nullable', 'boolean'],
         ]);
 
+        $seriesTrimmed = trim((string) ($validated['series'] ?? ''));
+        $validated['series'] = $seriesTrimmed !== '' ? $seriesTrimmed : null;
+        $validated['series_slug'] = $validated['series'] ? Str::slug($validated['series']) : null;
         $slugSource = ! empty($validated['slug']) ? $validated['slug'] : $validated['name'];
         $validated['slug'] = SlugGenerator::unique(Device::class, $slugSource, $item->id);
         $validated['is_active'] = $request->boolean('is_active');

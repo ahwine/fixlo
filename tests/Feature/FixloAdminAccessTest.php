@@ -66,7 +66,7 @@ class FixloAdminAccessTest extends TestCase
         $this->actingAs($admin)->get("/admin/brands/{$brand->id}/edit")->assertOk()->assertSee($brand->name);
 
         // 3. Perangkat
-        $this->actingAs($admin)->get('/admin/devices')->assertOk()->assertSee('iPhone 13');
+        $this->actingAs($admin)->get('/admin/devices')->assertOk()->assertSee('Perangkat Gadget');
         $this->actingAs($admin)->get('/admin/devices/create')->assertOk()->assertSee('Tambah Model Perangkat');
         $this->actingAs($admin)->get("/admin/devices/{$device->id}/edit")->assertOk()->assertSee($device->name);
 

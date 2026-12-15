@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class RepairGuide extends Model
 {
@@ -52,6 +53,11 @@ class RepairGuide extends Model
     public function steps(): HasMany
     {
         return $this->hasMany(GuideStep::class)->orderBy('step_number');
+    }
+
+    public function firstStep(): HasOne
+    {
+        return $this->hasOne(GuideStep::class)->orderBy('step_number');
     }
 
     public function tools(): BelongsToMany
