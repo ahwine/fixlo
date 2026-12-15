@@ -15,6 +15,7 @@ class TroubleshootingFlowSeeder extends Seeder
         $hp = DeviceCategory::where('slug', 'handphone')->firstOrFail();
         $tablet = DeviceCategory::where('slug', 'tablet')->firstOrFail();
         $laptop = DeviceCategory::where('slug', 'laptop')->firstOrFail();
+        $categories = DeviceCategory::pluck('id', 'slug');
 
         $problems = Problem::pluck('id', 'slug');
         $guides = RepairGuide::pluck('id', 'slug');
@@ -228,6 +229,193 @@ class TroubleshootingFlowSeeder extends Seeder
                         'options' => [
                             ['label' => 'Ya, belum pernah dibersihkan', 'value' => 'never_cleaned', 'weight' => ['debu-kipas-dan-pasta-termal-kering' => 4]],
                             ['label' => 'Tidak, baru dibersihkan dalam 6 bulan terakhir', 'value' => 'recently_cleaned', 'weight' => ['kerusakan-bearing-kipas-laptop' => 2]],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'diagnosa-pc-desktop-panas-no-display',
+                'device_category_id' => $categories['pc'] ?? null,
+                'device_id' => null,
+                'problem_id' => $problems['pc-panas-atau-no-display'] ?? null,
+                'name' => 'Diagnosa PC Desktop Panas Berlebih atau Tidak Tampil (No Display)',
+                'description' => 'Memetakan apakah gangguan PC desktop berasal dari pasta termal CPU kering, kipas kotor, atau kontak RAM yang longgar.',
+                'status' => 'published',
+                'results' => [
+                    [
+                        'slug' => 'pasta-termal-pc-kering',
+                        'name' => 'Pasta Termal CPU Mengering & Debu Heatsink Menumpuk',
+                        'summary' => 'Suhu prosesor melonjak dan PC tiba-tiba mati atau melambat saat beban berat karena perpindahan panas ke cooler terhambat.',
+                        'severity' => 'low',
+                        'estimated_minutes' => 35,
+                        'estimated_cost_min' => 35000,
+                        'estimated_cost_max' => 120000,
+                        'repairability_score' => 9.2,
+                        'affected_component' => 'CPU Heatsink & Pasta Termal',
+                        'guide_slugs' => ['ganti-pasta-termal-pc-desktop-msi'],
+                        'causes' => [
+                            ['cause_name' => 'Pasta termal prosesor mengeras', 'probability' => 70, 'description' => 'Pasta termal di atas 2 tahun kehilangan daya hantar panas.'],
+                            ['cause_name' => 'Sirip heatsink dan filter debu tersumbat', 'probability' => 30, 'description' => 'Aliran udara dingin tidak mampu mendinginkan sirip aluminium.'],
+                        ],
+                    ],
+                    [
+                        'slug' => 'ram-atau-psu-pc-bermasalah',
+                        'name' => 'Modul RAM Longgar atau Gangguan Jalur Daya PSU',
+                        'summary' => 'Kipas menyala tetapi layar monitor tetap gelap sering disebabkan oksidasi pin RAM atau tegangan PSU tidak stabil.',
+                        'severity' => 'medium',
+                        'estimated_minutes' => 30,
+                        'estimated_cost_min' => 0,
+                        'estimated_cost_max' => 750000,
+                        'repairability_score' => 8.0,
+                        'affected_component' => 'Slot RAM DIMM / Power Supply',
+                        'guide_slugs' => ['ganti-pasta-termal-pc-desktop-msi'],
+                        'causes' => [
+                            ['cause_name' => 'Pin RAM kotor atau kurang rapat', 'probability' => 65, 'description' => 'Cabut dan pasang ulang keping RAM setelah mematikan PSU.'],
+                            ['cause_name' => 'Tegangan PSU drop saat start', 'probability' => 35, 'description' => 'Diperlukan pengujian menggunakan PSU pembanding.'],
+                        ],
+                    ],
+                ],
+                'questions' => [
+                    [
+                        'order_index' => 1,
+                        'question_type' => 'single_choice',
+                        'question_text' => 'Apakah layar monitor menampilkan gambar BIOS / Windows saat PC dinyalakan?',
+                        'options' => [
+                            ['label' => 'Ya tampil normal, tetapi suhu cepat panas atau mati saat gaming/kerja berat', 'value' => 'displays_but_hot', 'weight' => ['pasta-termal-pc-kering' => 3]],
+                            ['label' => 'Tidak ada tampilan sama sekali (No Signal) meski kipas berputar', 'value' => 'no_display', 'weight' => ['ram-atau-psu-pc-bermasalah' => 3]],
+                        ],
+                    ],
+                    [
+                        'order_index' => 2,
+                        'question_type' => 'single_choice',
+                        'question_text' => 'Kapan terakhir kali bagian dalam casing PC dibersihkan dan pasta termal CPU diganti?',
+                        'options' => [
+                            ['label' => 'Lebih dari 1,5 tahun atau belum pernah sama sekali', 'value' => 'never_cleaned', 'weight' => ['pasta-termal-pc-kering' => 2]],
+                            ['label' => 'Baru dirawat dalam 6 bulan terakhir', 'value' => 'recently_serviced', 'weight' => ['ram-atau-psu-pc-bermasalah' => 2]],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'diagnosa-baterai-macbook-service',
+                'device_category_id' => $categories['mac'] ?? null,
+                'device_id' => null,
+                'problem_id' => $problems['mac-baterai-service-recommended'] ?? null,
+                'name' => 'Diagnosa Kesehatan Baterai MacBook (Service Recommended)',
+                'description' => 'Memeriksa apakah status baterai MacBook cukup diganti sel baterainya atau memerlukan pemeriksaan papan daya di teknisi resmi.',
+                'status' => 'published',
+                'results' => [
+                    [
+                        'slug' => 'degradasi-baterai-macbook',
+                        'name' => 'Penurunan Kapasitas Alami Sel Baterai MacBook',
+                        'summary' => 'Siklus pengisian tinggi membuat kapasitas maksimum turun di bawah 80% dan muncul notifikasi Service Recommended.',
+                        'severity' => 'medium',
+                        'estimated_minutes' => 60,
+                        'estimated_cost_min' => 750000,
+                        'estimated_cost_max' => 1650000,
+                        'repairability_score' => 7.5,
+                        'affected_component' => 'Baterai Internal MacBook',
+                        'guide_slugs' => ['ganti-baterai-macbook-air-m1'],
+                        'causes' => [
+                            ['cause_name' => 'Cycle count melampaui 800-1000 siklus', 'probability' => 85, 'description' => 'Penggantian baterai memakai strip perekat tarik memulihkan durasi pakai.'],
+                            ['cause_name' => 'Kalibrasi manajemen daya baterai menyimpang', 'probability' => 15, 'description' => 'Daya drop tiba-tiba pada persentase rendah.'],
+                        ],
+                    ],
+                    [
+                        'slug' => 'baterai-macbook-kembung-bahaya',
+                        'name' => 'Indikasi Baterai MacBook Menggembung (Wajib Teknisi)',
+                        'summary' => 'Trackpad sulit diklik atau casing bawah tidak rata menandakan pembengkakan sel baterai Li-Polymer.',
+                        'severity' => 'high',
+                        'estimated_minutes' => 90,
+                        'estimated_cost_min' => 1200000,
+                        'estimated_cost_max' => 2500000,
+                        'repairability_score' => 3.0,
+                        'affected_component' => 'Baterai & Top Case',
+                        'guide_slugs' => [],
+                        'causes' => [
+                            ['cause_name' => 'Pembengkakan gas sel Li-Polymer', 'probability' => 95, 'description' => 'Hentikan pemakaian dan bawa ke Apple Authorized Service Provider terdekat.'],
+                        ],
+                    ],
+                ],
+                'questions' => [
+                    [
+                        'order_index' => 1,
+                        'question_type' => 'single_choice',
+                        'question_text' => 'Apakah trackpad MacBook terasa keras/tidak bisa diklik atau bodi bawah terasa goyang di meja datar?',
+                        'options' => [
+                            ['label' => 'Ya, trackpad mulai terangkat atau bodi tidak rata', 'value' => 'swollen_mac', 'weight' => ['baterai-macbook-kembung-bahaya' => 5]],
+                            ['label' => 'Tidak, bodi dan trackpad masih datar normal', 'value' => 'flat_mac', 'weight' => ['degradasi-baterai-macbook' => 2]],
+                        ],
+                    ],
+                    [
+                        'order_index' => 2,
+                        'question_type' => 'single_choice',
+                        'question_text' => 'Bagaimana kondisi baterai saat diperiksa di Pengaturan Sistem > Baterai?',
+                        'options' => [
+                            ['label' => 'Kapasitas maksimum di bawah 80% atau tertulis Service Recommended', 'value' => 'service_rec', 'weight' => ['degradasi-baterai-macbook' => 3]],
+                            ['label' => 'Daya cepat drop drastis dan mesin hangat terus-menerus', 'value' => 'rapid_drop', 'weight' => ['degradasi-baterai-macbook' => 2, 'baterai-macbook-kembung-bahaya' => 1]],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'diagnosa-konsol-panas-kipas-bising',
+                'device_category_id' => $categories['console'] ?? null,
+                'device_id' => null,
+                'problem_id' => $problems['console-overheat-atau-drift'] ?? null,
+                'name' => 'Diagnosa Konsol Game Overheat, Kipas Bising, atau Stik Drift',
+                'description' => 'Membedakan apakah konsol cukup dibersihkan debu ventilasinya atau membutuhkan penggantian modul analog / servis teknisi.',
+                'status' => 'published',
+                'results' => [
+                    [
+                        'slug' => 'debu-ventilasi-konsol',
+                        'name' => 'Penumpukan Debu pada Kipas & Lubang Dust Catcher Konsol',
+                        'summary' => 'Aliran udara tersumbat debu membuat kipas berputar maksimal dan memicu peringatan suhu tinggi saat bermain.',
+                        'severity' => 'low',
+                        'estimated_minutes' => 30,
+                        'estimated_cost_min' => 0,
+                        'estimated_cost_max' => 100000,
+                        'repairability_score' => 8.5,
+                        'affected_component' => 'Kipas Pendingin Konsol',
+                        'guide_slugs' => ['bersihkan-debu-kipas-playstation-5'],
+                        'causes' => [
+                            ['cause_name' => 'Debu menyumbat kisi kipas & heatsink', 'probability' => 85, 'description' => 'Pembersihan berkala lewat pelat samping menurunkan suhu secara drastis.'],
+                            ['cause_name' => 'Sirkulasi ruang rak konsol terlalu sempit', 'probability' => 15, 'description' => 'Udara panas kembali terhisap ke dalam mesin.'],
+                        ],
+                    ],
+                    [
+                        'slug' => 'servis-liquid-metal-atau-hardware-konsol',
+                        'name' => 'Perlu Pemeriksaan Liquid Metal / Board Daya oleh Teknisi',
+                        'summary' => 'Konsol mati total mendadak setelah 5 menit meski kipas bersih menandakan dry-spot liquid metal atau gangguan PSU internal.',
+                        'severity' => 'high',
+                        'estimated_minutes' => 120,
+                        'estimated_cost_min' => 450000,
+                        'estimated_cost_max' => 1500000,
+                        'repairability_score' => 3.5,
+                        'affected_component' => 'APU Thermal Interface / PSU',
+                        'guide_slugs' => [],
+                        'causes' => [
+                            ['cause_name' => 'Dry-spot liquid metal APU atau gangguan PSU', 'probability' => 90, 'description' => 'Penanganan liquid metal membutuhkan peralatan presisi teknisi.'],
+                        ],
+                    ],
+                ],
+                'questions' => [
+                    [
+                        'order_index' => 1,
+                        'question_type' => 'single_choice',
+                        'question_text' => 'Gejala apa yang paling dominan saat konsol dimainkan?',
+                        'options' => [
+                            ['label' => 'Suara kipas sangat keras dan muncul peringatan terlalu panas setelah bermain agak lama', 'value' => 'loud_fan_hot', 'weight' => ['debu-ventilasi-konsol' => 3]],
+                            ['label' => 'Konsol langsung mati total seketika tanpa peringatan meski baru dinyalakan 5 menit', 'value' => 'instant_shutdown', 'weight' => ['servis-liquid-metal-atau-hardware-konsol' => 4]],
+                        ],
+                    ],
+                    [
+                        'order_index' => 2,
+                        'question_type' => 'single_choice',
+                        'question_text' => 'Apakah ventilasi samping/belakang konsol sudah dibersihkan dari debu dalam 1 tahun terakhir?',
+                        'options' => [
+                            ['label' => 'Belum pernah dibersihkan dan terlihat debu di lubang udara', 'value' => 'dusty', 'weight' => ['debu-ventilasi-konsol' => 3]],
+                            ['label' => 'Sudah dibersihkan bersih namun tetap mati mendadak', 'value' => 'clean_still_shuts', 'weight' => ['servis-liquid-metal-atau-hardware-konsol' => 3]],
                         ],
                     ],
                 ],

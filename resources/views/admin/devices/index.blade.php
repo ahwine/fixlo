@@ -40,6 +40,9 @@
                         </td>
                         <td class="px-6 py-4 text-xs font-semibold text-[#3e4a5c]">
                             <span class="text-[#101a2c] font-bold">{{ $item->brand?->name ?? '-' }}</span> · {{ $item->category?->name ?? '-' }}
+                            @if($item->series)
+                                <span class="block text-[11px] font-bold text-[#7c4a00] mt-0.5">Seri: {{ $item->series }}</span>
+                            @endif
                         </td>
                         <td class="px-6 py-4 font-mono text-xs text-[#3e4a5c]">
                             {{ $item->model_number ?: '-' }}

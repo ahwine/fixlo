@@ -31,10 +31,11 @@ Route::get('/media/{path}', [MediaController::class, 'show'])->where('path', '.*
 
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 
-// Alur Guide utama: Kategori > Brand > Model > Guide
+// Alur Guide utama: Kategori > Brand > Series (opsional) > Model > Guide
 Route::get('/guides', [GuideExplorerController::class, 'index'])->name('guides.index');
 Route::get('/guides/{category_slug}', [GuideExplorerController::class, 'category'])->name('guides.category');
 Route::get('/guides/{category_slug}/{brand_slug}', [GuideExplorerController::class, 'brand'])->name('guides.brand');
+Route::get('/guides/{category_slug}/{brand_slug}/series/{series_slug}', [GuideExplorerController::class, 'series'])->name('guides.series');
 Route::get('/guides/{category_slug}/{brand_slug}/{device_slug}', [GuideExplorerController::class, 'model'])->name('guides.model');
 
 // Self-Service Essentials (edukasi peralatan dasar servis)

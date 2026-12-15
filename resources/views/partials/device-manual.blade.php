@@ -22,6 +22,10 @@
                 <span aria-hidden="true">/</span>
                 <a href="{{ route('guides.brand', [$category->slug, $brand->slug]) }}" class="font-bold text-[#245cd7] hover:underline">{{ $brand->name }}</a>
             @endif
+            @if($category && $brand && $device->series && $device->series_slug)
+                <span aria-hidden="true">/</span>
+                <a href="{{ route('guides.series', [$category->slug, $brand->slug, $device->series_slug]) }}" class="font-bold text-[#245cd7] hover:underline">{{ $device->series }}</a>
+            @endif
             <span aria-hidden="true">/</span>
             <span>{{ $device->name }}</span>
         </nav>

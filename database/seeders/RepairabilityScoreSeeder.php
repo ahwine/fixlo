@@ -72,6 +72,34 @@ class RepairabilityScoreSeeder extends Seeder
                 ['component_name' => 'Analog Joy-Con', 'score' => 8.0, 'reason' => 'Modul analog terpasang dengan baut tanpa solder.'],
                 ['component_name' => 'Baterai', 'score' => 7.0, 'reason' => 'Akses dari penutup belakang, namun perekat baterai agak kuat.'],
             ],
+            'iphone-15' => [
+                ['component_name' => 'Kaca Belakang', 'score' => 8.5, 'reason' => 'Arsitektur dual-entry memungkinkan penggantian kaca belakang terpisah tanpa membuka layar depan.'],
+                ['component_name' => 'Baterai', 'score' => 7.5, 'reason' => 'Mudah diakses dari sisi belakang menggunakan strip perekat tarik.'],
+            ],
+            'samsung-galaxy-s24-ultra' => [
+                ['component_name' => 'Baterai', 'score' => 8.5, 'reason' => 'Dilengkapi kantong penarik (pull-pouch) sehingga pelepasan aman tanpa pelarut berlebih.'],
+                ['component_name' => 'Port USB-C', 'score' => 8.5, 'reason' => 'Berada di daughterboard bawah modular dengan baut Phillips standar.'],
+            ],
+            'acer-nitro-5-an515-58' => [
+                ['component_name' => 'RAM & SSD', 'score' => 9.5, 'reason' => 'Dua slot RAM SO-DIMM, dua slot M.2 NVMe, dan satu bay SATA 2,5 inci mudah diakses dari 11 baut bawah.'],
+                ['component_name' => 'Kipas Ganda & Pasta Termal', 'score' => 8.5, 'reason' => 'Penutup bawah mudah dibuka dan modul pendingin tersusun terbuka.'],
+            ],
+            'lenovo-thinkpad-t14-gen-4' => [
+                ['component_name' => 'Baterai & SSD', 'score' => 9.0, 'reason' => 'Penutup bawah memakai captive screws dan seluruh komponen utama modular.'],
+                ['component_name' => 'Keyboard', 'score' => 8.5, 'reason' => 'Dapat dilepas langsung dari bagian atas setelah membuka dua baut penahan.'],
+            ],
+            'macbook-pro-14-m3-pro' => [
+                ['component_name' => 'Baterai', 'score' => 7.5, 'reason' => 'Baterai menggunakan strip perekat tarik di seluruh selnya.'],
+                ['component_name' => 'Port Samping', 'score' => 8.5, 'reason' => 'Port MagSafe, Thunderbolt, dan audio bersifat modular.'],
+            ],
+            'xbox-series-x' => [
+                ['component_name' => 'Kipas & Heatsink', 'score' => 9.0, 'reason' => 'Dua sekrup belakang langsung membuka ruang kipas utama 130mm untuk pembersihan rutin.'],
+                ['component_name' => 'PSU Internal', 'score' => 8.5, 'reason' => 'Tersambung tanpa kabel rumit sehingga dapat diangkat sebagai modul utuh.'],
+            ],
+            'steam-deck-oled' => [
+                ['component_name' => 'SSD & Analog Stick', 'score' => 9.5, 'reason' => 'Sekrup Torx T6 langsung ke ulir logam; SSD M.2 2230, kipas, dan analog modular tanpa solder.'],
+                ['component_name' => 'Layar OLED', 'score' => 7.5, 'reason' => 'Dapat diganti setelah melepas penutup belakang dan perekat tepi layar.'],
+            ],
         ];
 
         foreach ($scoresBySlug as $slug => $items) {
