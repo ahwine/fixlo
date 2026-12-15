@@ -11,17 +11,19 @@
 
     <section class="space-y-4">
         <h2 class="text-xl font-bold text-slate-900">Kategori Gadget</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             @forelse($categories as $category)
-                <a href="{{ route('devices.category', $category->slug) }}" class="fixlo-card-interactive p-6 flex items-start gap-4 group">
-                    <div class="fixlo-card-media w-14 h-14 bg-blue-50 text-blue-700 rounded-none flex items-center justify-center flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                        <span class="text-lg font-black">{{ strtoupper(substr($category->name, 0, 2)) }}</span>
+                <a href="{{ route('devices.category', $category->slug) }}" class="fixlo-card-interactive overflow-hidden flex flex-col justify-between group">
+                    <div class="p-2.5 pb-0">
+                        <div class="fixlo-card-media h-[132px] bg-white border border-[#e8ecf2] p-2">
+                            <x-device-svg-illustration :category="$category->slug" />
+                        </div>
                     </div>
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{{ $category->name }}</h3>
-                        <p class="text-xs font-semibold text-slate-600 mt-0.5">{{ $category->devices_count }} perangkat terdaftar</p>
+                    <div class="p-4">
+                        <h3 class="text-base font-extrabold text-[#101a2c] group-hover:text-[#245cd7] transition-colors">{{ $category->name }}</h3>
+                        <p class="text-xs font-semibold text-[#4b5668] mt-0.5">{{ $category->devices_count }} perangkat terdaftar</p>
                         @if($category->description)
-                            <p class="text-xs text-slate-600 mt-2">{{ $category->description }}</p>
+                            <p class="text-xs text-[#4b5668] mt-2 line-clamp-2">{{ $category->description }}</p>
                         @endif
                     </div>
                 </a>

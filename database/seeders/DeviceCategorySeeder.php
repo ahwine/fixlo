@@ -23,27 +23,21 @@ class DeviceCategorySeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'Laptop',
-                'slug' => 'laptop',
-                'description' => 'Panduan pembersihan kipas, penggantian pasta termal, baterai, SSD, dan perawatan laptop Windows.',
-                'is_active' => true,
-            ],
-            [
-                'name' => 'PC',
-                'slug' => 'pc',
-                'description' => 'Panduan perawatan desktop PC, manajemen termal prosesor, PSU, RAM, dan komponen internal.',
+                'name' => 'Laptop & PC',
+                'slug' => 'laptop-pc',
+                'description' => 'Panduan pembersihan kipas, penggantian pasta termal, baterai, RAM, SSD, hingga perawatan desktop PC.',
                 'is_active' => true,
             ],
             [
                 'name' => 'Mac',
                 'slug' => 'mac',
-                'description' => 'Panduan servis khusus ekosistem MacBook Air, MacBook Pro, dan iMac dengan obeng Pentalobe.',
+                'description' => 'Panduan servis khusus ekosistem MacBook Air, MacBook Pro, iMac, dan Mac mini/Studio.',
                 'is_active' => true,
             ],
             [
                 'name' => 'Console',
                 'slug' => 'console',
-                'description' => 'Panduan pembersihan debu, perbaikan drift stik, serta penggantian thermal pad konsol game.',
+                'description' => 'Panduan pembersihan debu, perbaikan drift stik, serta perawatan sistem pendingin konsol game.',
                 'is_active' => true,
             ],
         ];

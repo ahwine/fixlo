@@ -33,6 +33,10 @@ Route::get('/search', [SearchController::class, 'index'])->name('search');
 
 // Alur Guide utama: Kategori > Brand > Series (opsional) > Model > Guide
 Route::get('/guides', [GuideExplorerController::class, 'index'])->name('guides.index');
+Route::redirect('/guides/laptop', '/guides/laptop-pc', 301);
+Route::redirect('/guides/pc', '/guides/laptop-pc', 301);
+Route::get('/guides/laptop/{rest}', fn (string $rest) => redirect('/guides/laptop-pc/' . $rest, 301))->where('rest', '.*');
+Route::get('/guides/pc/{rest}', fn (string $rest) => redirect('/guides/laptop-pc/' . $rest, 301))->where('rest', '.*');
 Route::get('/guides/{category_slug}', [GuideExplorerController::class, 'category'])->name('guides.category');
 Route::get('/guides/{category_slug}/{brand_slug}', [GuideExplorerController::class, 'brand'])->name('guides.brand');
 Route::get('/guides/{category_slug}/{brand_slug}/series/{series_slug}', [GuideExplorerController::class, 'series'])->name('guides.series');

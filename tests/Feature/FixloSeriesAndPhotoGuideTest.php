@@ -13,43 +13,51 @@ class FixloSeriesAndPhotoGuideTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_brand_with_series_displays_series_layer_and_drills_down_to_models(): void
+    public function test_legacy_laptop_and_pc_urls_redirect_and_series_layer_drills_down_to_models(): void
     {
         $this->seed(DatabaseSeeder::class);
 
-        // Laptop > Acer has 4 Series: Acer Nitro, Acer Predator, Acer Aspire, Acer Swift
-        $this->get('/guides/laptop/acer')
+        // Legacy /guides/laptop* and /guides/pc* redirect 301 to /guides/laptop-pc*
+        $this->get('/guides/laptop')->assertRedirect('/guides/laptop-pc');
+        $this->get('/guides/pc')->assertRedirect('/guides/laptop-pc');
+        $this->get('/guides/laptop/acer')->assertRedirect('/guides/laptop-pc/acer');
+
+        // Laptop & PC > Acer has 4 Series with official product cutouts
+        $this->get('/guides/laptop-pc/acer')
             ->assertOk()
             ->assertSee('Pilih Seri Acer')
             ->assertSee('Acer Nitro')
             ->assertSee('Acer Aspire')
             ->assertSee('Acer Swift')
             ->assertSee('Acer Predator')
-            ->assertSee('/guides/laptop/acer/series/acer-nitro');
+            ->assertSee('images/devices/gaming-laptop-nitro.webp')
+            ->assertSee('/guides/laptop-pc/acer/series/acer-nitro');
 
         // Clicking Acer Nitro opens Series page with models inside Acer Nitro
-        $this->get('/guides/laptop/acer/series/acer-nitro')
+        $this->get('/guides/laptop-pc/acer/series/acer-nitro')
             ->assertOk()
             ->assertSee('Acer Nitro 5 (AN515-58)')
             ->assertSee('Acer Nitro V 15')
             ->assertSee('Acer Nitro 16');
 
-        // Model page breadcrumb includes the Series link
-        $this->get('/guides/laptop/acer/acer-nitro-5-an515-58')
+        // Model page breadcrumb includes the Series link and shows published guides (never empty)
+        $this->get('/guides/laptop-pc/acer/acer-nitro-v-15')
             ->assertOk()
-            ->assertSee('/guides/laptop/acer/series/acer-nitro')
-            ->assertSee('Acer Nitro 5 (AN515-58)');
+            ->assertSee('/guides/laptop-pc/acer/series/acer-nitro')
+            ->assertDontSee('Belum ada panduan untuk model ini.')
+            ->assertSee('2 prosedur terbit');
     }
 
-    public function test_brand_without_series_skips_series_layer_directly_to_models(): void
+    public function test_brand_without_series_skips_series_layer_directly_to_models_with_product_images(): void
     {
         $this->seed(DatabaseSeeder::class);
 
-        // Handphone > Apple has null series -> renders iPhone models directly
+        // Handphone > Apple has null series -> renders iPhone models directly with official product images
         $this->get('/guides/handphone/apple')
             ->assertOk()
             ->assertDontSee('Kelompok Seri Model')
             ->assertSee('iPhone 16 Pro')
+            ->assertSee('images/devices/iphone-16-pro.webp')
             ->assertSee('iPhone 13')
             ->assertSee('/guides/handphone/apple/iphone-13');
 
@@ -57,18 +65,20 @@ class FixloSeriesAndPhotoGuideTest extends TestCase
         $this->get('/guides/console/valve')
             ->assertOk()
             ->assertDontSee('Kelompok Seri Model')
-            ->assertSee('Steam Deck OLED');
+            ->assertSee('Steam Deck OLED')
+            ->assertSee('images/devices/steam-deck.webp');
     }
 
-    public function test_all_six_categories_have_expected_vendors_models_and_diagnostic_flows(): void
+    public function test_all_five_categories_have_expected_vendors_images_guides_and_diagnostic_flows(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $categories = DeviceCategory::all()->keyBy('slug');
-        $this->assertCount(6, $categories);
+        $this->assertCount(5, $categories);
+        $this->assertTrue($categories->has('laptop-pc'));
 
-        // Handphone, Tablet, Laptop, PC, Console each have 4 distinct brands; Mac has Apple with 4 series
-        foreach (['handphone', 'tablet', 'laptop', 'pc', 'console'] as $slug) {
+        // Handphone, Tablet, Laptop & PC, Console each have 4 distinct brands; Mac has Apple with 4 series
+        foreach (['handphone', 'tablet', 'laptop-pc', 'console'] as $slug) {
             $brandCount = Device::where('device_category_id', $categories[$slug]->id)
                 ->distinct('brand_id')
                 ->count('brand_id');
@@ -81,7 +91,15 @@ class FixloSeriesAndPhotoGuideTest extends TestCase
             ->count('series_slug');
         $this->assertSame(4, $macSeriesCount);
 
-        // Every one of the 6 categories has at least 1 published troubleshooting flow
+        // Every single active device has a product image AND at least 2 published repair guides
+        $this->assertSame(0, Device::whereNull('image')->count(), 'Every device should have an official product image');
+        $this->assertSame(
+            0,
+            Device::whereDoesntHave('repairGuides', fn ($q) => $q->where('status', 'published'))->count(),
+            'Every device should have published repair guides'
+        );
+
+        // Every one of the 5 categories has at least 1 published troubleshooting flow
         foreach ($categories as $slug => $category) {
             $this->assertGreaterThanOrEqual(
                 1,

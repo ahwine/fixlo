@@ -102,24 +102,105 @@ class RepairabilityScoreSeeder extends Seeder
             ],
         ];
 
-        foreach ($scoresBySlug as $slug => $items) {
-            $device = Device::where('slug', $slug)->first();
-            if (! $device) {
-                continue;
-            }
+        $now = now();
+        $devices = Device::with(['category', 'brand'])->where('is_active', true)->get();
+        $upserts = [];
 
+        foreach ($devices as $device) {
+            $items = $scoresBySlug[$device->slug] ?? $this->defaultScoresFor($device);
             foreach ($items as $item) {
-                RepairabilityScore::updateOrCreate(
-                    [
-                        'device_id' => $device->id,
-                        'component_name' => $item['component_name'],
-                    ],
-                    [
-                        'score' => $item['score'],
-                        'reason' => $item['reason'],
-                    ]
-                );
+                $upserts[] = [
+                    'device_id' => $device->id,
+                    'component_name' => $item['component_name'],
+                    'score' => $item['score'],
+                    'reason' => $item['reason'],
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
             }
         }
+
+        RepairabilityScore::whereIn('device_id', $devices->pluck('id')->all())->delete();
+
+        foreach (array_chunk($upserts, 200) as $chunk) {
+            RepairabilityScore::insert($chunk);
+        }
+    }
+
+    private function defaultScoresFor(Device $device): array
+    {
+        $cat = $device->category?->slug ?? 'handphone';
+        $brand = $device->brand?->slug ?? '';
+        $specs = is_array($device->specifications) ? $device->specifications : [];
+        $blob = strtolower(json_encode($specs) . ' ' . $device->name);
+
+        if ($cat === 'handphone') {
+            if (str_contains($blob, 'foldable')) {
+                return [
+                    ['component_name' => 'Baterai Sel Ganda', 'score' => 4.5, 'reason' => 'Terdapat dua sel baterai terpisah dengan perekat kuat di dekat engsel.'],
+                    ['component_name' => 'Port USB-C', 'score' => 7.0, 'reason' => 'Sub-board terpisah namun perlu membuka penutup belakang kaca terlebih dahulu.'],
+                    ['component_name' => 'Layar Lipat Internal', 'score' => 2.5, 'reason' => 'Panel AMOLED fleksibel sangat sensitif dan disarankan ditangani teknisi resmi.'],
+                ];
+            }
+            if ($brand === 'apple') {
+                $backMod = str_contains($device->slug, '15') || str_contains($device->slug, '16');
+                return [
+                    ['component_name' => 'Baterai', 'score' => $backMod ? 8.0 : 7.0, 'reason' => $backMod ? 'Akses kaca belakang modular mempermudah pelepasan baterai.' : 'Dilengkapi strip perekat tarik setelah layar dibuka dengan obeng Pentalobe P2.'],
+                    ['component_name' => 'Modul Layar', 'score' => 7.0, 'reason' => 'Konektor layar modular setelah membuka dua sekrup bawah dan seal tahan air.'],
+                ];
+            }
+            $clip = str_contains($blob, 'polikarbonat') || str_contains($blob, 'klip');
+            return [
+                ['component_name' => 'Baterai', 'score' => $clip ? 8.5 : 7.5, 'reason' => $clip ? 'Penutup belakang klip memudahkan akses langsung ke baterai.' : 'Akses baterai terbuka rapi setelah memanaskan penutup belakang.'],
+                ['component_name' => 'Sub-Board Port USB-C', 'score' => 8.5, 'reason' => 'Papan pengisian bawah bersifat modular dengan baut Phillips #000 seragam.'],
+            ];
+        }
+
+        if ($cat === 'tablet') {
+            $backClip = str_contains($blob, 'penutup belakang');
+            return [
+                ['component_name' => 'Modul Layar', 'score' => $backClip ? 7.0 : 5.0, 'reason' => $backClip ? 'Pembukaan dari panel belakang mengurangi risiko retak layar saat servis.' : 'Perekat bezel sekeliling layar membutuhkan pemanasan merata.'],
+                ['component_name' => 'Baterai Internal', 'score' => $backClip ? 7.5 : 5.5, 'reason' => 'Konektor baterai modular setelah ruang dalam terbuka.'],
+            ];
+        }
+
+        if ($cat === 'laptop-pc') {
+            $isPc = isset($specs['Form Factor']) || str_contains($blob, 'desktop') || str_contains($blob, 'tower') || str_contains($blob, 'mini pc');
+            if ($isPc) {
+                return [
+                    ['component_name' => 'RAM & SSD NVMe', 'score' => 9.5, 'reason' => 'Panel sasis mudah dibuka dengan akses langsung ke slot memori dan M.2.'],
+                    ['component_name' => 'Pendingin CPU & Kipas', 'score' => 9.0, 'reason' => 'Ruang sirkulasi dan dudukan heatsink mudah dijangkau untuk perawatan rutin.'],
+                ];
+            }
+            return [
+                ['component_name' => 'Kipas & Pasta Termal', 'score' => 8.5, 'reason' => 'Penutup bawah bersekrup memberi akses penuh ke modul kipas dan heatpipe.'],
+                ['component_name' => 'SSD NVMe & Baterai', 'score' => 9.0, 'reason' => 'Baterai terpasang baut tanpa lem dan slot penyimpanan M.2 bersifat modular.'],
+            ];
+        }
+
+        if ($cat === 'mac') {
+            if (str_contains($device->slug, 'imac')) {
+                return [
+                    ['component_name' => 'Kipas Internal', 'score' => 6.0, 'reason' => 'Mudah dibersihkan setelah membuka strip perekat panel layar depan.'],
+                    ['component_name' => 'Panel Layar Retina', 'score' => 5.0, 'reason' => 'Memerlukan strip perekat pengganti presisi setiap kali layar dibuka.'],
+                ];
+            }
+            if (str_contains($device->slug, 'mac-mini') || str_contains($device->slug, 'mac-studio')) {
+                return [
+                    ['component_name' => 'Kipas Blower & Ventilasi', 'score' => 8.0, 'reason' => 'Akses dari penutup dasar bawah memungkinkan pembersihan debu secara berkala.'],
+                    ['component_name' => 'Memori Terpadu', 'score' => 1.5, 'reason' => 'RAM terintegrasi langsung pada paket chip Apple Silicon.'],
+                ];
+            }
+            return [
+                ['component_name' => 'Baterai Internal', 'score' => 7.5, 'reason' => 'Sel baterai memakai strip perekat tarik di balik penutup Pentalobe P5.'],
+                ['component_name' => 'Port USB-C / MagSafe', 'score' => 8.5, 'reason' => 'Papan port samping bersifat modular dan dapat diganti terpisah dari logic board.'],
+            ];
+        }
+
+        // Console
+        return [
+            ['component_name' => 'Kipas & Pembersihan Debu', 'score' => 8.5, 'reason' => 'Penutup sasis dirancang untuk memudahkan perawatan sirkulasi udara rutin.'],
+            ['component_name' => 'Penyimpanan / Modul Kontrol', 'score' => 8.5, 'reason' => 'Komponen utama menggunakan sekrup modular tanpa penyolderan permanen.'],
+        ];
     }
 }

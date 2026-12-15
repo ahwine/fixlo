@@ -42,22 +42,22 @@
 
             <div class="flex flex-wrap items-center gap-2">
                 @if($brand)
-                    <span class="inline-block bg-white border border-[#cfd6e0] text-[#101a2c] text-xs font-extrabold px-2.5 py-1 rounded-[2px]">
+                    <span class="inline-block bg-white border border-[#cfd6e0] text-[#101a2c] text-xs font-extrabold px-2.5 py-1 rounded-none">
                         {{ $brand->name }}
                     </span>
                 @endif
                 @if($device->model_number)
-                    <span class="inline-block bg-white border border-[#cfd6e0] text-[#3e4a5c] text-xs font-bold px-2.5 py-1 rounded-[2px]">
+                    <span class="inline-block bg-white border border-[#cfd6e0] text-[#3e4a5c] text-xs font-bold px-2.5 py-1 rounded-none">
                         Model {{ $device->model_number }}
                     </span>
                 @endif
                 @if($device->release_year)
-                    <span class="inline-block bg-white border border-[#cfd6e0] text-[#3e4a5c] text-xs font-bold px-2.5 py-1 rounded-[2px]">
+                    <span class="inline-block bg-white border border-[#cfd6e0] text-[#3e4a5c] text-xs font-bold px-2.5 py-1 rounded-none">
                         Rilis {{ $device->release_year }}
                     </span>
                 @endif
                 @if($overallScore !== null)
-                    <span class="inline-block bg-[#fff3db] border border-[#f2d291] text-[#7c4a00] text-xs font-extrabold px-2.5 py-1 rounded-[2px]">
+                    <span class="inline-block bg-[#fff3db] border border-[#f2d291] text-[#7c4a00] text-xs font-extrabold px-2.5 py-1 rounded-none">
                         Skor Kemudahan Perbaikan: {{ number_format($overallScore, 1) }}/10
                     </span>
                 @endif
@@ -70,15 +70,15 @@
 
     <!-- Panel Atas Model Asimetris 5:7 (Sudut Tegas Mikro 3px) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div class="lg:col-span-5 min-h-[210px] sm:min-h-[240px] border border-[#dfe4ec] rounded-[3px] bg-[#f1f4f8] flex items-center justify-center overflow-hidden">
+        <div class="lg:col-span-5 min-h-[210px] sm:min-h-[240px] border border-[#dfe4ec] rounded-none bg-white flex items-center justify-center overflow-hidden">
             @if($imgUrl)
                 <img src="{{ $imgUrl }}" alt="{{ $device->name }}" width="420" height="240" fetchpriority="high" class="w-full h-full object-contain p-4 bg-white">
             @else
-                <x-schematic-placeholder :slug="$catSlug" label="BELUM ADA FOTO" />
+                <x-device-svg-illustration :category="$catSlug" :brand="$brand?->slug" class="w-full h-48" />
             @endif
         </div>
 
-        <div class="lg:col-span-7 p-6 sm:p-7 bg-white border border-[#dfe4ec] rounded-[3px] flex flex-col items-start justify-between">
+        <div class="lg:col-span-7 p-6 sm:p-7 bg-white border border-[#dfe4ec] rounded-none flex flex-col items-start justify-between">
             <div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#101a2c] tracking-tight">
                     Bantuan perbaikan {{ $device->name }}
@@ -90,10 +90,10 @@
 
             <div class="w-full pt-5 mt-5 border-t border-[#e8ecf2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <a href="{{ $diagUrl }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
+                    <a href="{{ $diagUrl }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-none bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
                         Cek gejala
                     </a>
-                    <a href="{{ route('community.index') }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-white hover:bg-[#f4f6f9] border border-[#cfd6e0] text-[#101a2c] font-extrabold text-sm transition-colors">
+                    <a href="{{ route('community.index') }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-none bg-white hover:bg-[#f4f6f9] border border-[#cfd6e0] text-[#101a2c] font-extrabold text-sm transition-colors">
                         Diskusi perangkat
                     </a>
                 </div>
@@ -128,7 +128,7 @@
                 @endforeach
             </div>
         @else
-            <div class="border border-[#dfe4ec] rounded-[3px] p-8 text-center space-y-3 bg-[#fafbfc]">
+            <div class="border border-[#dfe4ec] rounded-none p-8 text-center space-y-3 bg-[#fafbfc]">
                 <p class="text-sm sm:text-[15px] font-extrabold text-[#101a2c]">
                     Belum ada panduan untuk model ini.
                 </p>
@@ -136,7 +136,7 @@
                     Pernah memperbaiki {{ $device->name }}? Bagikan panduan langkah demi langkahmu agar dapat membantu pengguna lain setelah ditinjau Admin.
                 </p>
                 <div>
-                    <a href="{{ route('community.guides.create', ['device' => $device->id]) }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-[3px] bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
+                    <a href="{{ route('community.guides.create', ['device' => $device->id]) }}" class="px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-none bg-[#ffad20] hover:bg-[#f2a012] text-[#101a2c] font-extrabold text-sm transition-colors">
                         Tulis panduan pertama
                     </a>
                 </div>
@@ -148,7 +148,7 @@
     @if($problems->isNotEmpty() || $device->repairabilityScores->isNotEmpty() || (is_array($device->specifications) && !empty($device->specifications)))
         <section class="space-y-3">
             @if($problems->isNotEmpty())
-                <details class="border border-[#dfe4ec] rounded-[3px] bg-white group">
+                <details class="border border-[#dfe4ec] rounded-none bg-white group">
                     <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-4 px-5 py-4 min-h-[44px] text-sm sm:text-[15px] font-extrabold text-[#101a2c] hover:bg-[#f4f6f9] transition-colors">
                         <span>Daftar gejala umum pada {{ $device->name }} ({{ $problems->count() }})</span>
                         <svg class="w-4 h-4 text-[#4b5668] transition-transform group-open:rotate-180 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -180,7 +180,7 @@
             @endif
 
             @if($device->repairabilityScores->isNotEmpty() || (is_array($device->specifications) && !empty($device->specifications)))
-                <details class="border border-[#dfe4ec] rounded-[3px] bg-white group">
+                <details class="border border-[#dfe4ec] rounded-none bg-white group">
                     <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-4 px-5 py-4 min-h-[44px] text-sm sm:text-[15px] font-extrabold text-[#101a2c] hover:bg-[#f4f6f9] transition-colors">
                         <span>Rincian skor perbaikan per komponen & spesifikasi teknis</span>
                         <svg class="w-4 h-4 text-[#4b5668] transition-transform group-open:rotate-180 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

@@ -576,7 +576,7 @@
                     class="bg-white text-[#101a2c] border-b border-[#cfd6e0] shadow-xl will-change-transform"
                 >
                     <div class="w-full max-w-[1400px] mx-auto px-8 pt-6 pb-7">
-                        <div class="grid grid-cols-6 gap-6">
+                        <div class="grid grid-cols-5 gap-6">
                             @foreach($navCategories as $navCat)
                                 <div class="flex flex-col">
                                     <a

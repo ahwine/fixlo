@@ -100,13 +100,13 @@
     </div>
 
     @if($categories->isNotEmpty())
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
             @foreach($categories as $category)
                 @php $guideCount = (int) ($publishedGuideCounts[$category->id] ?? 0); @endphp
                 <a href="{{ route('guides.category', $category->slug) }}" class="group fixlo-card-interactive overflow-hidden flex flex-col justify-between">
                     <div class="p-2.5 pb-0">
-                        <div class="fixlo-card-media h-[120px] sm:h-[130px] border border-[#e8ecf2]">
-                            <x-schematic-placeholder :slug="$category->slug" label="SKEMATIK" />
+                        <div class="fixlo-card-media h-[132px] sm:h-[148px] bg-white border border-[#e8ecf2] p-2">
+                            <x-device-svg-illustration :category="$category->slug" />
                         </div>
                     </div>
                     <div class="p-3.5">
